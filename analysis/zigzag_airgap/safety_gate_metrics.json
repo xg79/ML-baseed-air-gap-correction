@@ -1,0 +1,322 @@
+[
+  {
+    "prefix_lines": 1,
+    "metrics": {
+      "roc_auc": 0.824,
+      "nll": 0.43418601043918853,
+      "brier": 0.1453361697448847,
+      "ece": 0.11683814866415762,
+      "temperatures": [
+        1.4256423658211388,
+        1.3519521651676916,
+        1.1049736740420755,
+        1.3681055247988696,
+        1.0000034972115646
+      ],
+      "safety_thresholds": [
+        0.29304413368184323,
+        0.2256648399578175,
+        0.24185816254408007,
+        0.25865673589882615,
+        0.24543828492228362
+      ],
+      "calibration_gap_counts": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "fixed_0_5": {
+        "gap_recall": 0.84,
+        "good_contact_specificity": 0.8,
+        "false_safe_rate": 0.16
+      },
+      "calibration_min_policy": {
+        "gap_recall": 0.96,
+        "good_contact_specificity": 0.0,
+        "false_safe_rate": 0.04
+      }
+    }
+  },
+  {
+    "prefix_lines": 2,
+    "metrics": {
+      "roc_auc": 0.88,
+      "nll": 0.3340216951555306,
+      "brier": 0.10867097052502032,
+      "ece": 0.1373347629044673,
+      "temperatures": [
+        1.230118516382339,
+        1.2425660812527597,
+        1.056995370204114,
+        1.2314975820778635,
+        1.0000034972115646
+      ],
+      "safety_thresholds": [
+        0.25877409295501286,
+        0.2020124156778674,
+        0.22187702937511222,
+        0.2842457578761546,
+        0.215387949329906
+      ],
+      "calibration_gap_counts": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "fixed_0_5": {
+        "gap_recall": 0.84,
+        "good_contact_specificity": 0.8,
+        "false_safe_rate": 0.16
+      },
+      "calibration_min_policy": {
+        "gap_recall": 0.96,
+        "good_contact_specificity": 0.4,
+        "false_safe_rate": 0.04
+      }
+    }
+  },
+  {
+    "prefix_lines": 3,
+    "metrics": {
+      "roc_auc": 0.9520000000000001,
+      "nll": 0.2504925389290384,
+      "brier": 0.08172971011066267,
+      "ece": 0.03741608580938396,
+      "temperatures": [
+        1.0701790614259432,
+        1.1174206094443275,
+        1.0000034972115646,
+        1.0000034972115646,
+        1.0000034972115646
+      ],
+      "safety_thresholds": [
+        0.2049711877355277,
+        0.2742534241246156,
+        0.2582658438038262,
+        0.28290466274292897,
+        0.2697143565501411
+      ],
+      "calibration_gap_counts": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "fixed_0_5": {
+        "gap_recall": 0.88,
+        "good_contact_specificity": 0.8,
+        "false_safe_rate": 0.12
+      },
+      "calibration_min_policy": {
+        "gap_recall": 1.0,
+        "good_contact_specificity": 0.8,
+        "false_safe_rate": 0.0
+      }
+    }
+  },
+  {
+    "prefix_lines": 4,
+    "metrics": {
+      "roc_auc": 0.9600000000000001,
+      "nll": 0.2174150891150904,
+      "brier": 0.06937152989184711,
+      "ece": 0.08729510555004083,
+      "temperatures": [
+        1.0189803688861299,
+        1.1434505663060734,
+        1.0000034972115646,
+        1.0000034972115646,
+        1.0000034972115646
+      ],
+      "safety_thresholds": [
+        0.14158609243590906,
+        0.3271162958875565,
+        0.2693034189076274,
+        0.28734102727067046,
+        0.23702452460130166
+      ],
+      "calibration_gap_counts": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "fixed_0_5": {
+        "gap_recall": 0.92,
+        "good_contact_specificity": 0.8,
+        "false_safe_rate": 0.08
+      },
+      "calibration_min_policy": {
+        "gap_recall": 0.96,
+        "good_contact_specificity": 0.8,
+        "false_safe_rate": 0.04
+      }
+    }
+  },
+  {
+    "prefix_lines": 5,
+    "metrics": {
+      "roc_auc": 0.984,
+      "nll": 0.18241804689991137,
+      "brier": 0.05273231026466841,
+      "ece": 0.037389428119327314,
+      "temperatures": [
+        1.0181658871892245,
+        1.0000034972115646,
+        1.0000034972115646,
+        1.0000034972115646,
+        1.0000034972115646
+      ],
+      "safety_thresholds": [
+        0.06264843885483765,
+        0.3800641959254214,
+        0.0924583843305719,
+        0.1199646109216613,
+        0.10073288192799824
+      ],
+      "calibration_gap_counts": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "fixed_0_5": {
+        "gap_recall": 0.96,
+        "good_contact_specificity": 0.8,
+        "false_safe_rate": 0.04
+      },
+      "calibration_min_policy": {
+        "gap_recall": 0.96,
+        "good_contact_specificity": 0.6,
+        "false_safe_rate": 0.04
+      }
+    }
+  },
+  {
+    "prefix_lines": 6,
+    "metrics": {
+      "roc_auc": 0.976,
+      "nll": 0.18179916232126966,
+      "brier": 0.050735182855939656,
+      "ece": 0.06606372000001144,
+      "temperatures": [
+        1.1111927317540673,
+        1.0000034972115646,
+        1.0778569877855266,
+        1.0189303096758047,
+        1.0000034972115646
+      ],
+      "safety_thresholds": [
+        0.060749654498672936,
+        0.3454589023109612,
+        0.07389305499212293,
+        0.08924199200089762,
+        0.08177585598861307
+      ],
+      "calibration_gap_counts": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "fixed_0_5": {
+        "gap_recall": 0.96,
+        "good_contact_specificity": 0.8,
+        "false_safe_rate": 0.04
+      },
+      "calibration_min_policy": {
+        "gap_recall": 0.96,
+        "good_contact_specificity": 0.6,
+        "false_safe_rate": 0.04
+      }
+    }
+  },
+  {
+    "prefix_lines": 7,
+    "metrics": {
+      "roc_auc": 0.992,
+      "nll": 0.11592359684442463,
+      "brier": 0.03750172058444456,
+      "ece": 0.08227760094901025,
+      "temperatures": [
+        1.0000034972115646,
+        1.0000034972115646,
+        1.0000034972115646,
+        1.0000034972115646,
+        1.0000034972115646
+      ],
+      "safety_thresholds": [
+        0.2114828725263816,
+        0.37717808347088416,
+        0.3026151043141755,
+        0.35338285700071626,
+        0.3147307589603593
+      ],
+      "calibration_gap_counts": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "fixed_0_5": {
+        "gap_recall": 0.96,
+        "good_contact_specificity": 1.0,
+        "false_safe_rate": 0.04
+      },
+      "calibration_min_policy": {
+        "gap_recall": 0.96,
+        "good_contact_specificity": 0.8,
+        "false_safe_rate": 0.04
+      }
+    }
+  },
+  {
+    "prefix_lines": 8,
+    "metrics": {
+      "roc_auc": 1.0,
+      "nll": 0.08217205033868934,
+      "brier": 0.022564719740251295,
+      "ece": 0.06642415684802833,
+      "temperatures": [
+        1.0000034972115646,
+        1.0000034972115646,
+        1.0000034972115646,
+        1.0000034972115646,
+        1.0000034972115646
+      ],
+      "safety_thresholds": [
+        0.5047567382297501,
+        0.4266979983720428,
+        0.3538361710786102,
+        0.5589942475699874,
+        0.6035687248568803
+      ],
+      "calibration_gap_counts": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "fixed_0_5": {
+        "gap_recall": 1.0,
+        "good_contact_specificity": 1.0,
+        "false_safe_rate": 0.0
+      },
+      "calibration_min_policy": {
+        "gap_recall": 0.96,
+        "good_contact_specificity": 1.0,
+        "false_safe_rate": 0.04
+      }
+    }
+  }
+]

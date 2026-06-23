@@ -1,3 +1,7 @@
 numpy
 scipy
 torch
+matplotlib
+scikit-learn
+requests
+flask
