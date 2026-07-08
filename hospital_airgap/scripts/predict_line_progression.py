@@ -89,19 +89,21 @@ def main():
     parser.add_argument("surface_pattern_npz")
     parser.add_argument(
         "--model-dir",
-        default="hospital_airgap/models/linear_stats_by_line",
+        default="hospital_airgap/models/zigzag8_linear_stats_by_line",
     )
     parser.add_argument("--output", default="")
-    parser.add_argument("--max-lines", type=int, default=22)
+    parser.add_argument("--pattern-prefix", default="pattern_zigzag8_first")
+    parser.add_argument("--model-prefix", default="pattern_zigzag8_first")
+    parser.add_argument("--max-lines", type=int, default=8)
     args = parser.parse_args()
 
     data = np.load(args.surface_pattern_npz, allow_pickle=True)
     rows = []
     for line_count in range(1, args.max_lines + 1):
-        key = f"measured_first_{line_count}_lines"
+        key = f"{args.pattern_prefix}_{line_count}_lines"
         model_path = (
             Path(args.model_dir)
-            / f"model__binary__measured_first_{line_count}_lines__stats.pt"
+            / f"model__binary__{args.model_prefix}_{line_count}_lines__stats.pt"
         )
         if key not in data.files or not model_path.exists():
             continue

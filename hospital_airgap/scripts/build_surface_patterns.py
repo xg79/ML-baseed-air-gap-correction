@@ -183,6 +183,32 @@ def make_line_pattern(surface, x_axis, y_axis, line_summary, n_lines, points_per
     return sampled.reshape(surface.shape[0], n_available, points_per_line), sample_xy
 
 
+def make_fixed_zigzag_pattern(surface, x_axis, y_axis, total_lines, prefix_lines, points_per_line, margin_fraction):
+    if total_lines <= 0:
+        raise ValueError("fixed_zigzag_total_lines_must_be_positive")
+    n_available = min(prefix_lines, total_lines)
+    if n_available <= 0:
+        raise ValueError("fixed_zigzag_prefix_lines_must_be_positive")
+
+    x_span = float(x_axis[-1] - x_axis[0])
+    y_span = float(y_axis[-1] - y_axis[0])
+    x_start = float(x_axis[0] + x_span * margin_fraction)
+    x_end = float(x_axis[-1] - x_span * margin_fraction)
+    y_start = float(y_axis[0] + y_span * margin_fraction)
+    y_end = float(y_axis[-1] - y_span * margin_fraction)
+
+    xs_forward = np.linspace(x_start, x_end, points_per_line)
+    y_levels = np.linspace(y_start, y_end, total_lines)
+    all_xy = []
+    for idx, y in enumerate(y_levels[:n_available]):
+        xs = xs_forward if idx % 2 == 0 else xs_forward[::-1]
+        ys = np.full(points_per_line, y, dtype=np.float64)
+        all_xy.append(np.column_stack([xs, ys]))
+    sample_xy = np.vstack(all_xy)
+    sampled = bilinear_sample(surface, x_axis, y_axis, sample_xy)
+    return sampled.reshape(surface.shape[0], n_available, points_per_line), sample_xy
+
+
 def unique_average(x, values):
     order = np.argsort(x)
     x_sorted = np.asarray(x[order], dtype=np.float64)
@@ -292,6 +318,20 @@ def process_scan(row, label_dir, out_dir, args, requested_features):
         output[f"pattern_grid_{grid_size}"] = pattern
         output[f"pattern_grid_{grid_size}_xy"] = xy.astype(np.float32)
 
+    for total_lines in args.fixed_zigzag_patterns:
+        for n_lines in range(1, total_lines + 1):
+            pattern, xy = make_fixed_zigzag_pattern(
+                surface,
+                x_axis,
+                y_axis,
+                total_lines,
+                n_lines,
+                args.points_per_line,
+                args.fixed_zigzag_margin_fraction,
+            )
+            output[f"pattern_zigzag{total_lines}_first_{n_lines}_lines"] = pattern.astype(np.float32)
+            output[f"pattern_zigzag{total_lines}_first_{n_lines}_lines_xy"] = xy.astype(np.float32)
+
     line_summary = np.asarray(data["line_summary"], dtype=np.float64)
     for n_lines in args.line_patterns:
         pattern, xy = make_line_pattern(surface, x_axis, y_axis, line_summary, n_lines, args.points_per_line)
@@ -328,6 +368,8 @@ def main():
     parser.add_argument("--features", default=",".join(DEFAULT_FEATURES))
     parser.add_argument("--grid-patterns", default="16,32")
     parser.add_argument("--line-patterns", default="1,2,4,8")
+    parser.add_argument("--fixed-zigzag-patterns", default="8")
+    parser.add_argument("--fixed-zigzag-margin-fraction", type=float, default=0.0)
     parser.add_argument("--points-per-line", type=int, default=128)
     parser.add_argument("--max-scans", type=int, default=None)
     args = parser.parse_args()
@@ -335,6 +377,7 @@ def main():
     requested_features = [part.strip() for part in args.features.split(",") if part.strip()]
     args.grid_patterns = parse_csv_ints(args.grid_patterns)
     args.line_patterns = parse_csv_ints(args.line_patterns)
+    args.fixed_zigzag_patterns = parse_csv_ints(args.fixed_zigzag_patterns)
 
     rows = [row for row in read_csv(args.labels) if truthy(row.get("training_use", "true"))]
     if args.max_scans:
