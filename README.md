@@ -21,6 +21,21 @@ Using the current 31 scans, the best pilot model is the 1-edge LSTM:
 
 This result is promising but not final, because the holdout set currently has only one sample per class.
 
+## Hospital Fixed-Pattern Follow-Up
+
+A newer hospital-data experiment is available in:
+
+```text
+hospital_airgap/
+```
+
+It includes bilingual documentation, manual-label curation notes, fixed zigzag scan-prefix evaluation, line-by-line binary early prediction, and selected baseline models.
+
+Start here:
+
+- English: `hospital_airgap/README_EN.md`
+- 中文: `hospital_airgap/README_ZH.md`
+
 ## Intended Use
 
 The model should be used to guide adaptive scanning, not to generate fake THz measurements. A practical workflow is:
