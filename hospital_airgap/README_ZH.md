@@ -4,6 +4,27 @@
 
 这个仓库里**不包含**医院原始 `.npz`、实拍照片、endoscope 图片、完整 surface tensor。
 
+## 空间 GP 后续实验
+
+目前已经在相同的 127 个扫描上完成了一个避免未来信息泄漏的空间 Gaussian Process 基线。GP 只能读取已经完成的实测线，预测剩余实测线，并且按完整采集日期进行留出评估。
+
+8 条线后的主要结果：
+
+```text
+GP 留出实测线 RMSE:       0.221
+普通线性插值 RMSE:        0.225
+gap recall:               93.0%
+specificity:              71.4%
+balanced accuracy:        82.2%
+```
+
+GP 最主要的价值是连续 surface 重建和基于 uncertainty 决定是否继续扫描。目前所有非 global gap 的精确 3x3 位置准确率只有 56.4%，所以 11 类输出只能作为探索结果，还不能用于机器人方向控制。
+
+完整中英文总结：
+
+- [Spatial GP baseline (English)](results/GP_SPATIAL_BASELINE_EN.md)
+- [空间 GP 基线（中文）](results/GP_SPATIAL_BASELINE_ZH.md)
+
 ## 修正后的目标
 
 正确的流程应该是：
@@ -132,6 +153,7 @@ scripts/
   build_surface_patterns.py
   train_surface_pattern_baselines.py
   predict_line_progression.py
+  evaluate_spatial_gp.py
 
 results/
   surface_zigzag8_progression_best_binary.csv
@@ -142,4 +164,3 @@ models/
   ...
   zigzag8_linear_stats_by_line/model__binary__pattern_zigzag8_first_8_lines__stats.pt
 ```
-

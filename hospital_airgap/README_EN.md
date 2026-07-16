@@ -4,6 +4,32 @@ This folder contains the hospital-data follow-up experiment for THz air-gap earl
 
 Raw hospital `.npz` files, photos, endoscope images, and full surface tensors are **not included** in this repository.
 
+## Spatial GP Follow-Up
+
+A leakage-controlled spatial Gaussian-process baseline has now been evaluated on
+the same 127 scans. It uses only completed measured lines, predicts the remaining
+measured lines, and holds out complete acquisition dates.
+
+Key result after eight lines:
+
+```text
+GP held-out-line RMSE:       0.221
+linear interpolation RMSE:  0.225
+gap recall:                  93.0%
+specificity:                 71.4%
+balanced accuracy:           82.2%
+```
+
+The GP is useful mainly for continuous field reconstruction and uncertainty-aware
+scan continuation. Current exact 3x3 localization is only 56.4% across all
+non-global gaps, so an 11-class output is exploratory and is not ready for robot
+direction control.
+
+Full bilingual summaries:
+
+- [Spatial GP baseline (English)](results/GP_SPATIAL_BASELINE_EN.md)
+- [空间 GP 基线（中文）](results/GP_SPATIAL_BASELINE_ZH.md)
+
 ## Corrected Goal
 
 The intended workflow is:
@@ -132,6 +158,7 @@ scripts/
   build_surface_patterns.py
   train_surface_pattern_baselines.py
   predict_line_progression.py
+  evaluate_spatial_gp.py
 
 results/
   surface_zigzag8_progression_best_binary.csv
@@ -142,4 +169,3 @@ models/
   ...
   zigzag8_linear_stats_by_line/model__binary__pattern_zigzag8_first_8_lines__stats.pt
 ```
-

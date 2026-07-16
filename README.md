@@ -29,12 +29,14 @@ A newer hospital-data experiment is available in:
 hospital_airgap/
 ```
 
-It includes bilingual documentation, manual-label curation notes, fixed zigzag scan-prefix evaluation, line-by-line binary early prediction, and selected baseline models.
+It includes bilingual documentation, manual-label curation notes, fixed zigzag scan-prefix evaluation, line-by-line binary early prediction, a spatial Gaussian-process baseline, and selected baseline models.
 
 Start here:
 
 - English: `hospital_airgap/README_EN.md`
 - 中文: `hospital_airgap/README_ZH.md`
+- GP result: `hospital_airgap/results/GP_SPATIAL_BASELINE_EN.md`
+- GP 结果: `hospital_airgap/results/GP_SPATIAL_BASELINE_ZH.md`
 
 ## Intended Use
 
