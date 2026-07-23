@@ -4,3 +4,19 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Private hospital inputs and patient-linked generated outputs
+analysis/hospital_data/
+data/hospital_processed/
+hospital_airgap_gp/results/figures/
+hospital_airgap_gp/results/gp_outputs/
+hospital_airgap_gp/results/inspection/
+hospital_airgap_gp/results/tables/gp_reconstruction_per_scan.csv
+hospital_airgap_gp/results/route_experiment/
+hospital_airgap_gp/results/hospital_route_replay/*per_scan.csv
+hospital_airgap_gp/results/hospital_route_replay/*errors.csv
+
+# Large reproducible synthetic arrays and machine-local metadata
+hospital_airgap_gp/results/synthetic_thz/*.npz
+hospital_airgap_gp/results/**/run_metadata.json
+hospital_airgap_gp/results/**/experiment_metadata.json

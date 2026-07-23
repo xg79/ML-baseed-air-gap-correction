@@ -1,0 +1,3 @@
+route,description,length_mm,sample_point_count,vertex_count
+zigzag_12,continuous 12-pass boustrophedon,284.9999999999999,573,24
+spiral_outer_in,continuous outer-to-inner rectangular spiral,281.8334935823367,575,23
