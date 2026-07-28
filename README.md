@@ -30,6 +30,7 @@ Start with the complete bilingual study:
 
 - [English](hospital_airgap_gp/README_EN.md)
 - [中文](hospital_airgap_gp/README_ZH.md)
+- [Standalone GP setup](hospital_airgap_gp/README_GP_SETUP_EN.md)
 - [Short summary](hospital_airgap_gp/README.md)
 
 ## Repository Stages

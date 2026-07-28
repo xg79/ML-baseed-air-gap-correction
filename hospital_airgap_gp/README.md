@@ -1,6 +1,7 @@
 # THz Air-Gap Spatial GP and Continuous-Route Study
 
-[English](README_EN.md) | [中文](README_ZH.md)
+[English](README_EN.md) | [中文](README_ZH.md) |
+[Standalone GP setup](README_GP_SETUP_EN.md)
 
 ## Result At A Glance
 
