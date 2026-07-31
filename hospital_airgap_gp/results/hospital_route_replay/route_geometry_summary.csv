@@ -1,0 +1,6 @@
+route,route_design,n_scans,mean_full_route_length_mm,mean_measured_raster_path_length_mm,mean_route_fraction_of_measured_raster,mean_nominal_pitch_mm,mean_spot_coverage_fraction,worst_maximum_distance_to_path_mm,spot_size_mm,simulated_from_full_raster
+hybrid_perimeter_zigzag,continuous_outer_perimeter_then_interior_zigzag,127,257.99045954108874,490.4230309903233,0.5263078106988465,2.6641616836151116,1.0,1.3747542255934224,3.0,1
+spiral_3mm,continuous_outer_to_inner_aggressive_nominal_spot_pitch,127,200.85038118888744,490.4230309903233,0.40970779912125704,3.0,0.9877071379293636,2.112612790658252,3.0,1
+spiral_overlap,continuous_outer_to_inner_same_overlap_as_zigzag_12,127,287.05863643061815,490.4230309903233,0.5877453315595492,1.926116084659961,1.0,1.1572043319598033,3.0,1
+zigzag_12,continuous_boustrophedon_full_coverage_baseline,127,285.36435604940255,490.4230309903233,0.5841968863180543,1.926116084659961,1.0,1.018929878307625,3.0,1
+zigzag_8,continuous_boustrophedon_aggressive_spot_spacing,127,197.30532967668822,490.4230309903233,0.403864487196163,3.026753847322797,0.9774919242807261,1.5716632710908092,3.0,1

@@ -1,0 +1,17 @@
+{
+  "generated_utc": "2026-07-31T15:00:32.184540+00:00",
+  "scans": 127,
+  "patients": 64,
+  "regions": [
+    "control",
+    "roi"
+  ],
+  "excised_scan_count": 0,
+  "pairs_per_scan": 100000,
+  "bootstrap_replicates": 2000,
+  "bootstrap_unit": "patient_id_with_scan_id_fallback",
+  "seed": 20260731,
+  "target": "within-scan standardized combined_severity",
+  "interpretation": "empirical spatial association of rule-derived severity; not clinical air-gap truth and not evidence that gap locations transfer between scans",
+  "contains_per_scan_or_patient_identifiers": false
+}

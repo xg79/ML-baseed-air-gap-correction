@@ -9,9 +9,11 @@ from gp_common import (
     describe_predicted_field,
     describe_reference_field,
     descriptor_comparison,
+    direction_from_descriptor,
     fit_gp_predict,
     interpolate_baselines,
     regression_metrics,
+    weighted_centroid,
 )
 
 
@@ -103,6 +105,32 @@ def rectangular_spiral_vertices(bounds, pitch_mm):
     return np.asarray(vertices, dtype=np.float64)
 
 
+def perimeter_then_zigzag_vertices(bounds, maximum_pitch_mm):
+    left, right, bottom, top = [float(value) for value in bounds]
+    height = top - bottom
+    interval_count = max(2, int(math.ceil(height / maximum_pitch_mm)))
+    line_positions = np.linspace(top, bottom, interval_count + 1)[1:-1]
+    vertices = [
+        (left, top),
+        (right, top),
+        (right, bottom),
+        (left, bottom),
+        (left, top),
+    ]
+    for index, y_value in enumerate(line_positions):
+        if index % 2 == 0:
+            start = (left, float(y_value))
+            end = (right, float(y_value))
+        else:
+            start = (right, float(y_value))
+            end = (left, float(y_value))
+        if vertices[-1] != start:
+            vertices.append(start)
+        vertices.append(end)
+    actual_pitch = height / interval_count
+    return np.asarray(vertices, dtype=np.float64), float(actual_pitch)
+
+
 def build_routes(coords, route_config, spot_size_mm):
     coords = np.asarray(coords, dtype=np.float64)
     minimum = np.min(coords, axis=0)
@@ -115,6 +143,14 @@ def build_routes(coords, route_config, spot_size_mm):
     full_passes = int(route_config["full_coverage_zigzag_passes"])
     aggressive_passes = int(route_config["aggressive_zigzag_passes"])
     overlap_pitch = height / max(full_passes - 1, 1)
+    hybrid_vertices, hybrid_pitch = perimeter_then_zigzag_vertices(
+        bounds,
+        float(
+            route_config.get(
+                "hybrid_interior_max_pitch_mm", spot_size_mm
+            )
+        ),
+    )
 
     specifications = [
         (
@@ -140,6 +176,12 @@ def build_routes(coords, route_config, spot_size_mm):
             rectangular_spiral_vertices(bounds, float(spot_size_mm)),
             float(spot_size_mm),
             "continuous_outer_to_inner_aggressive_nominal_spot_pitch",
+        ),
+        (
+            "hybrid_perimeter_zigzag",
+            hybrid_vertices,
+            hybrid_pitch,
+            "continuous_outer_perimeter_then_interior_zigzag",
         ),
     ]
     routes = {}
@@ -250,12 +292,48 @@ def reconstruct_route_prefix(
     return reconstructions
 
 
+def top_mean(values, count=5):
+    values = np.asarray(values, dtype=np.float64)
+    count = min(max(1, int(count)), len(values))
+    return float(np.mean(np.partition(values, -count)[-count:]))
+
+
+def direct_observation_descriptor(
+    query_coords,
+    observed_points,
+    observed_values,
+    evaluation_config,
+):
+    observed_values = np.asarray(observed_values, dtype=np.float64)
+    threshold = float(evaluation_config["severity_threshold"])
+    gap_mask = observed_values > threshold
+    excess = np.maximum(observed_values - threshold, 0.0)
+    centroid = weighted_centroid(observed_points, excess)
+    gap_fraction = float(np.mean(gap_mask))
+    direction = direction_from_descriptor(
+        query_coords,
+        centroid,
+        gap_fraction,
+        float(evaluation_config["min_gap_area_fraction"]),
+        float(evaluation_config["global_gap_area_fraction"]),
+        float(evaluation_config["center_tolerance"]),
+    )
+    return {
+        "centroid": centroid,
+        "direction": direction,
+        "gap_fraction": gap_fraction,
+        "gap_point_count": int(np.sum(gap_mask)),
+        "top5_mean_severity": top_mean(observed_values, 5),
+    }
+
+
 def evaluate_route_reconstruction(
     dataset,
     route,
     distance_budget_mm,
     checkpoint_label,
     traversed_points,
+    traversed_values,
     observed_points,
     observed_values,
     coverage,
@@ -320,7 +398,20 @@ def evaluate_route_reconstruction(
         ],
         "route_sample_count": len(traversed_points),
         "model_observation_count": len(observed_points),
-        "observed_max_severity": float(np.max(observed_values)),
+        "observed_max_severity": float(np.max(traversed_values)),
+        "observed_gap_point_count": int(
+            np.sum(
+                np.asarray(traversed_values)
+                > float(evaluation_config["severity_threshold"])
+            )
+        ),
+        "observed_gap_fraction": float(
+            np.mean(
+                np.asarray(traversed_values)
+                > float(evaluation_config["severity_threshold"])
+            )
+        ),
+        "direct_top5_mean_severity": top_mean(traversed_values, 5),
         "severity_threshold": float(
             evaluation_config["severity_threshold"]
         ),
@@ -357,6 +448,99 @@ def evaluate_route_reconstruction(
         "mean_gap_probability": float(
             np.mean(predicted["probability"])
         ),
+        "simulated_from_full_raster": 1,
+    }
+
+
+def evaluate_direct_observations(
+    dataset,
+    route,
+    distance_budget_mm,
+    checkpoint_label,
+    traversed_points,
+    traversed_values,
+    coverage,
+    evaluation_config,
+    zigzag_12_length_mm,
+):
+    reference = describe_reference_field(
+        dataset["coords"], dataset["severity"], evaluation_config
+    )
+    direct = direct_observation_descriptor(
+        dataset["coords"],
+        traversed_points,
+        traversed_values,
+        evaluation_config,
+    )
+    predicted = {
+        "centroid": direct["centroid"],
+        "direction": direct["direction"],
+    }
+    comparison = descriptor_comparison(reference, predicted)
+    metadata = dataset.get("metadata", {})
+    actual_distance = float(min(distance_budget_mm, route.length_mm))
+    return {
+        "scan_id": dataset["scan_id"],
+        "patient_id": metadata.get("patient_id", ""),
+        "region_type": metadata.get("region_type", ""),
+        "route": route.name,
+        "route_design": route.design,
+        "checkpoint": checkpoint_label,
+        "method": "direct",
+        "actual_distance_mm": actual_distance,
+        "route_full_length_mm": route.length_mm,
+        "distance_fraction_of_route": actual_distance / route.length_mm,
+        "distance_fraction_of_zigzag_12": (
+            actual_distance / zigzag_12_length_mm
+        ),
+        "nominal_pitch_mm": route.nominal_pitch_mm,
+        "spot_coverage_fraction": coverage["coverage_fraction"],
+        "maximum_distance_to_path_mm": coverage[
+            "maximum_uncovered_distance_mm"
+        ],
+        "route_sample_count": len(traversed_points),
+        "model_observation_count": len(traversed_points),
+        "observed_max_severity": float(np.max(traversed_values)),
+        "observed_gap_point_count": direct["gap_point_count"],
+        "observed_gap_fraction": direct["gap_fraction"],
+        "direct_top5_mean_severity": direct["top5_mean_severity"],
+        "severity_threshold": float(
+            evaluation_config["severity_threshold"]
+        ),
+        "full_field_mae": "",
+        "full_field_rmse": "",
+        "full_field_r2": "",
+        "full_field_nlpd": "",
+        "full_field_coverage_95": "",
+        "uncovered_point_count": int(
+            np.sum(
+                coverage["distance_to_path"]
+                > float(evaluation_config.get("spot_size_mm", 3.0)) / 2.0
+            )
+        ),
+        "uncovered_mae": "",
+        "uncovered_rmse": "",
+        "uncovered_r2": "",
+        "uncovered_coverage_95": "",
+        "reference_gap_area_fraction": reference["gap_area_fraction"],
+        "predicted_gap_area_fraction": direct["gap_fraction"],
+        "reference_direction": reference["direction"],
+        "predicted_direction": direct["direction"],
+        "reference_centroid_x": ""
+        if reference["centroid"] is None
+        else float(reference["centroid"][0]),
+        "reference_centroid_y": ""
+        if reference["centroid"] is None
+        else float(reference["centroid"][1]),
+        "predicted_centroid_x": ""
+        if direct["centroid"] is None
+        else float(direct["centroid"][0]),
+        "predicted_centroid_y": ""
+        if direct["centroid"] is None
+        else float(direct["centroid"][1]),
+        **comparison,
+        "maximum_gap_probability": "",
+        "mean_gap_probability": "",
         "simulated_from_full_raster": 1,
     }
 
@@ -431,7 +615,9 @@ def summarize_route_rows(rows):
                 ),
                 "mean_full_field_rmse": float(
                     np.mean(values("full_field_rmse"))
-                ),
+                )
+                if len(values("full_field_rmse"))
+                else "",
                 "mean_uncovered_rmse": float(
                     np.mean(values("uncovered_rmse"))
                 )
@@ -464,10 +650,10 @@ def summarize_route_rows(rows):
     return summary
 
 
-def derive_positive_stop_rows(rows, policy_config):
+def derive_positive_stop_rows(rows, policy_config, method="gp"):
     groups = {}
     for row in rows:
-        if row["method"] != "gp":
+        if row["method"] != method:
             continue
         groups.setdefault((row["scan_id"], row["route"]), []).append(row)
 
@@ -475,7 +661,13 @@ def derive_positive_stop_rows(rows, policy_config):
     required_stability = int(policy_config["stable_checkpoints"])
     minimum_distance = float(policy_config["minimum_distance_mm"])
     probability_threshold = float(
-        policy_config["minimum_peak_gap_probability"]
+        policy_config.get("minimum_peak_gap_probability", 0.95)
+    )
+    direct_threshold = float(
+        policy_config.get("minimum_direct_top5_severity", 2.0)
+    )
+    direct_gap_points = int(
+        policy_config.get("minimum_direct_gap_points", 5)
     )
     for (scan_id, route_name), group in sorted(groups.items()):
         ordered = sorted(
@@ -491,9 +683,19 @@ def derive_positive_stop_rows(rows, policy_config):
                 and direction in ACTION_DIRECTIONS
                 and float(row["observed_max_severity"])
                 > float(row.get("severity_threshold", 2.0))
-                and float(row["maximum_gap_probability"])
-                >= probability_threshold
             )
+            if method == "gp":
+                candidate = candidate and (
+                    float(row["maximum_gap_probability"])
+                    >= probability_threshold
+                )
+            elif method == "direct":
+                candidate = candidate and (
+                    float(row["direct_top5_mean_severity"])
+                    >= direct_threshold
+                    and int(row["observed_gap_point_count"])
+                    >= direct_gap_points
+                )
             if candidate and direction == previous_direction:
                 stable_count += 1
             elif candidate:
@@ -525,6 +727,7 @@ def derive_positive_stop_rows(rows, policy_config):
                 "patient_id": selected["patient_id"],
                 "region_type": selected["region_type"],
                 "route": route_name,
+                "method": method,
                 "reference_direction": reference,
                 "selected_direction": predicted,
                 "early_positive_stop": int(triggered),
@@ -565,9 +768,9 @@ def derive_positive_stop_rows(rows, policy_config):
 def summarize_positive_stop_rows(rows):
     groups = {}
     for row in rows:
-        groups.setdefault(row["route"], []).append(row)
+        groups.setdefault((row["route"], row["method"]), []).append(row)
     summary = []
-    for route, group in sorted(groups.items()):
+    for (route, method), group in sorted(groups.items()):
         action = [
             row
             for row in group
@@ -587,6 +790,7 @@ def summarize_positive_stop_rows(rows):
         summary.append(
             {
                 "route": route,
+                "method": method,
                 "n_scans": len(group),
                 "mean_selected_distance_mm": mean("selected_distance_mm"),
                 "mean_distance_fraction_of_route": mean(

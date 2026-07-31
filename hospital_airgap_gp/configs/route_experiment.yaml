@@ -10,6 +10,7 @@ sensor:
 routes:
   full_coverage_zigzag_passes: 12
   aggressive_zigzag_passes: 8
+  hybrid_interior_max_pitch_mm: 3.0
   path_sample_spacing_mm: 0.5
   progress_step_mm: 50.0
 
@@ -39,24 +40,40 @@ early_positive_stop:
   minimum_distance_mm: 50.0
   stable_checkpoints: 2
   minimum_peak_gap_probability: 0.95
+  minimum_direct_top5_severity: 2.0
+  minimum_direct_gap_points: 5
 
 early_positive_stop_sweep:
-  - name: stable2_min50
+  - name: permissive_stable1_min50
+    minimum_distance_mm: 50.0
+    stable_checkpoints: 1
+    minimum_peak_gap_probability: 0.90
+    minimum_direct_top5_severity: 1.5
+    minimum_direct_gap_points: 5
+  - name: balanced_stable2_min50
     minimum_distance_mm: 50.0
     stable_checkpoints: 2
     minimum_peak_gap_probability: 0.95
-  - name: stable2_min100
+    minimum_direct_top5_severity: 2.0
+    minimum_direct_gap_points: 5
+  - name: balanced_stable2_min100
     minimum_distance_mm: 100.0
     stable_checkpoints: 2
     minimum_peak_gap_probability: 0.95
-  - name: stable3_min50
-    minimum_distance_mm: 50.0
-    stable_checkpoints: 3
-    minimum_peak_gap_probability: 0.95
-  - name: stable3_min100
+    minimum_direct_top5_severity: 2.0
+    minimum_direct_gap_points: 5
+  - name: strict_stable3_min100
     minimum_distance_mm: 100.0
     stable_checkpoints: 3
-    minimum_peak_gap_probability: 0.95
+    minimum_peak_gap_probability: 0.99
+    minimum_direct_top5_severity: 2.5
+    minimum_direct_gap_points: 5
+  - name: very_strict_stable3_min150
+    minimum_distance_mm: 150.0
+    stable_checkpoints: 3
+    minimum_peak_gap_probability: 0.99
+    minimum_direct_top5_severity: 3.0
+    minimum_direct_gap_points: 5
 
 runtime:
   progress_every: 5

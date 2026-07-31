@@ -1,0 +1,2 @@
+route_instance_id,timestamp_s,x_mm,y_mm,z_mm,cumulative_distance_mm,route_progress_fraction,stage_velocity_mm_s,waveform_index,checkpoint_id,stage_status
+ROUTE_INSTANCE_ID,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,start,ready

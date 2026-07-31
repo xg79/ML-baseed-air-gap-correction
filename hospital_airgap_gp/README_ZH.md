@@ -4,6 +4,28 @@
 
 ## 一眼看到结论
 
+### 2026 年 7 月医院回放更新
+
+最新分析加入了医院 direct baseline、连续的外圈优先 hybrid、病人聚类
+bootstrap、Pareto 前沿、paired method contrast 和空间相关性检查。
+
+- 在 200 mm 时，spiral GP 的 balanced operational accuracy 为 `88.2%`，
+  比同一路线 direct 高 `5.9` 个百分点，paired 95% CI 为 `0.5-11.7`。
+- 完整 direct zigzag 比完整 zigzag GP 更好，分别为 `92.3%` 和 `88.2%`，
+  因此 GP 并不普遍占优。
+- 严格 spiral policy 中，GP 比同一路线 direct 提前 `10.7 mm` 做决定，
+  paired 95% CI 为提前 `4.9-16.3 mm`，但准确度差值的 CI 包含 0。
+- Hybrid 在平均 `258.0 mm` 内达到名义 3 mm spot 全覆盖，比 zigzag 12
+  短约 `9.6%`，但没有进入回顾性全局 checkpoint Pareto 前沿。
+- 严重度相关性从 0.75 mm 内的 `0.903` 降到 7-10 mm 的 `0.044`。GP 适合
+  局部插值，不能推断远处孤立 gap。
+
+这些数值仍然使用完整规则型 THz 严重度场作为伪参考。详细结果和采集计划：
+
+- [最新路线结果](results/route_tradeoff/ROUTE_TRADEOFF_RESULTS_ZH.md)
+- [下周数据采集计划](NEXT_WEEK_DATA_COLLECTION_PLAN_ZH.md)
+- [数据 schema](data_collection_templates/README.md)
+
 ### 1. 不用 GP 怎么判断？
 
 不用 GP 也不是只看一个原始幅值或随机猜测。最终合成实验中的直接判断流程是：
@@ -82,7 +104,8 @@ GP 与 direct 的停止距离基本相同。真正省下 stage 距离的是：
 然后不跳跃地进入 zig-zag interior
 ```
 
-这个 hybrid 是下一步建议，还没有在真实 stage 上验证。
+这个 hybrid 已完成回顾性回放，但还没有在真实 stage 上进行 prospective
+验证。
 
 ### 4. GP 现在究竟有什么用？
 
@@ -203,6 +226,10 @@ GP 输入只有 `(x,y)`，target 是测得点的 `combined_severity`。GP 不直
 - [gp_reconstruction_summary.csv](results/hospital_sparse_gp/gp_reconstruction_summary.csv)
 
 ## 医院连续路线回放
+
+下面记录的是较早的四路线回放。当前路线结论应以包含 direct、hybrid、病人
+bootstrap 和 Pareto 的[最新结果](results/route_tradeoff/ROUTE_TRADEOFF_RESULTS_ZH.md)
+为准。
 
 Sparse-line 比较把“线数”当作时间代理，但真实系统耗时主要来自 stage 移动。
 因此第二步将医院完整 raster 构成回放表面，再测试连续路线。

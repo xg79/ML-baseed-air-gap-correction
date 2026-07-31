@@ -1,0 +1,17 @@
+{
+  "generated_utc": "2026-07-31T15:11:43.754346+00:00",
+  "bootstrap_unit": "patient_id_with_scan_id_fallback",
+  "bootstrap_replicates": 2000,
+  "seed": 20260731,
+  "methods": [
+    "direct",
+    "gp"
+  ],
+  "balanced_operational_accuracy": "mean(exact_action_direction_rate, no_action_specificity)",
+  "reference": "complete measured rule-derived THz severity field",
+  "route_source": "retrospective replay from complete hospital raster",
+  "clinical_or_robot_ground_truth": false,
+  "contains_per_scan_or_patient_identifiers": false,
+  "progress_rows_read": 6702,
+  "policy_rows_read": 6350
+}

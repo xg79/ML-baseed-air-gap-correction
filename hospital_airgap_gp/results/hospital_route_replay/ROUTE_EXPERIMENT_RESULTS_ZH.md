@@ -1,5 +1,9 @@
 # 连续 Stage 路线实验结果
 
+> **更新说明：** 本文件保留较早的 GP-only 四路线分析。包含 direct baseline、
+> 连续 hybrid、病人 bootstrap、paired contrast 和 Pareto 前沿的当前结果见
+> [最新中英文路线报告](../route_tradeoff/ROUTE_TRADEOFF_RESULTS_ZH.md)。
+
 ## 实验问题
 
 这次不再把“使用了多少条扫描线”直接当作节省时间，而是计算 stage

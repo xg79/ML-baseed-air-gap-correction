@@ -15,6 +15,9 @@ hospital_airgap_gp/results/tables/gp_reconstruction_per_scan.csv
 hospital_airgap_gp/results/route_experiment/
 hospital_airgap_gp/results/hospital_route_replay/*per_scan.csv
 hospital_airgap_gp/results/hospital_route_replay/*errors.csv
+hospital_airgap_gp/results/route_tradeoff/*per_scan.csv
+hospital_airgap_gp/results/route_tradeoff/**/*per_scan.csv
+hospital_airgap_gp/results/spatial_correlation/*per_scan.csv
 
 # Large reproducible synthetic arrays and machine-local metadata
 hospital_airgap_gp/results/synthetic_thz/*.npz

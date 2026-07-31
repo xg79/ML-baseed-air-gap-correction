@@ -1,0 +1,2 @@
+setup_id,route_instance_id,timestamp_s,trigger_distance_mm,policy_name,model_version,predicted_action,decision_score,uncertainty_score,human_approved,applied_roll_deg,applied_pitch_deg,applied_x_mm,applied_y_mm,visual_gap_area_before,visual_gap_area_after,thz_severity_before,thz_severity_after,outcome,abort_reason
+SETUP_ID,ROUTE_INSTANCE_ID,TIMESTAMP,TRIGGER_DISTANCE,POLICY_NAME,MODEL_VERSION,no_action,DECISION_SCORE,UNCERTAINTY_SCORE,no,0.0,0.0,0.0,0.0,VISUAL_BEFORE,VISUAL_AFTER,THZ_BEFORE,THZ_AFTER,not_applied,

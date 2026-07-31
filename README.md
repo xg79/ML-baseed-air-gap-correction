@@ -6,30 +6,45 @@ physics-based synthetic THz study.
 
 ## Latest Result
 
-The latest result is not that a Gaussian Process magically finds an unmeasured
-air gap.
+The latest hospital replay compares direct measured evidence with GP at the
+same continuous stage distance, adds a perimeter-first hybrid route, and uses
+patient-cluster confidence intervals.
 
-- A direct non-GP rule can stop after measured point probabilities become
-  strongly gap-like.
-- In synthetic positive cases, direct stopping saves `74.9%` of the outer-in
-  route and `69.3%` of the 12-pass zig-zag.
-- GP saves essentially the same distance: `74.9%` and `68.9%`.
-- Outer-in scanning finds edge gaps earlier but delays center gaps.
-- GP improves 2D field RMSE, but its nominal 95% uncertainty currently covers
-  only about `55-76%` and is not controller-ready.
+- The analysis includes 127 control/ROI scans from 64 patients; `excised=0`.
+- The hybrid provides nominal full 3 mm spot coverage in `258.0 mm`, about
+  `9.6%` shorter than the 12-pass zig-zag, but it is not on the current global
+  checkpoint Pareto frontier.
+- At 200 mm, spiral GP reaches `88.2%` balanced operational accuracy. Its
+  patient-paired improvement over direct spiral is `+5.9` percentage points
+  (95% CI `+0.5 to +11.7`).
+- GP is not universally better. Complete direct zig-zag reaches `92.3%`
+  balanced accuracy versus `88.2%` for GP.
+- Under the strict spiral policy, GP selects `10.7 mm` earlier than direct
+  (paired 95% CI `4.9-16.3 mm` earlier), with no demonstrated accuracy
+  difference.
+- Severity correlation falls from `0.903` below 0.75 mm to `0.044` at
+  7-10 mm. GP supports local interpolation, not arbitrary hidden-gap discovery.
+
+These accuracy values use the complete rule-derived THz severity field as a
+pseudo-reference. They are not visual correctability labels or robot-action
+outcomes.
 
 Current route recommendation:
 
 ```text
-known edge/actionable-gap prior: outer perimeter first
-unknown location/full coverage: 12-pass zig-zag
-next physical experiment: outer perimeter followed by zig-zag interior
+primary physical comparison: zigzag_12 vs matched-overlap outer-in
+practical candidate: outer perimeter followed by zig-zag interior
+required endpoint: measured improvement after the robot action
 ```
 
 Start with the complete bilingual study:
 
 - [English](hospital_airgap_gp/README_EN.md)
 - [中文](hospital_airgap_gp/README_ZH.md)
+- [Latest route trade-off](hospital_airgap_gp/results/route_tradeoff/ROUTE_TRADEOFF_RESULTS.md)
+- [最新路线结果（中文）](hospital_airgap_gp/results/route_tradeoff/ROUTE_TRADEOFF_RESULTS_ZH.md)
+- [Next-week collection plan](hospital_airgap_gp/NEXT_WEEK_DATA_COLLECTION_PLAN.md)
+- [下周采集计划](hospital_airgap_gp/NEXT_WEEK_DATA_COLLECTION_PLAN_ZH.md)
 - [Standalone GP setup](hospital_airgap_gp/README_GP_SETUP_EN.md)
 - [Short summary](hospital_airgap_gp/README.md)
 
@@ -56,12 +71,16 @@ prefix models, and first spatial GP baseline:
 - 127 control/ROI hospital scans with `excised=0`;
 - sparse-line GP reconstruction and simple interpolation baselines;
 - continuous zig-zag and outer-in route replay using stage distance;
+- a map-free direct hospital baseline and continuous perimeter-first hybrid;
+- patient-bootstrap time/accuracy, Pareto, and paired method contrasts;
+- empirical within-scan severity spatial-correlation analysis;
 - air-reference-calibrated multilayer THz simulation;
 - explicit `quartz -> air gap -> skin` physics;
 - frequency-dependent 2D spot averaging;
 - dry-skin versus air-gap point modeling;
 - direct, nearest, RBF, and GP positive stopping on 160 synthetic scenarios;
-- bilingual limitations and next experiments.
+- bilingual limitations and next experiments;
+- prospective manifest, trajectory, action, and ground-truth templates.
 
 Hospital raw data, photographs, calibration files, patient-linked outputs, and
 large generated arrays are intentionally excluded.

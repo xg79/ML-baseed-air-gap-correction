@@ -4,6 +4,32 @@
 
 ## Conclusions First
 
+### July 2026 hospital replay update
+
+The latest analysis adds a direct hospital baseline, a continuous
+perimeter-first hybrid, patient-cluster bootstrap intervals, Pareto analysis,
+paired method contrasts, and an empirical spatial-correlation check.
+
+- At 200 mm, spiral GP has `88.2%` balanced operational accuracy and improves
+  over direct on the same route by `5.9` points (paired 95% CI `0.5-11.7`).
+- Complete direct zig-zag is better than complete zig-zag GP (`92.3%` versus
+  `88.2%`), so GP does not dominate.
+- Under the strict spiral policy, GP selects `10.7 mm` earlier than direct on
+  the same route (paired 95% CI `4.9-16.3 mm`), while the accuracy-difference
+  interval crosses zero.
+- The hybrid covers the measured footprint within the nominal 3 mm spot radius
+  in `258.0 mm`, about `9.6%` shorter than zig-zag 12, but is not on the
+  retrospective global checkpoint Pareto frontier.
+- Severity correlation is `0.903` below 0.75 mm and `0.044` at 7-10 mm. GP is
+  locally defensible but cannot infer a distant isolated gap.
+
+These values still use the complete rule-derived THz severity field as a
+pseudo-reference. Detailed results and the prospective plan are here:
+
+- [Route trade-off](results/route_tradeoff/ROUTE_TRADEOFF_RESULTS.md)
+- [Next-week collection plan](NEXT_WEEK_DATA_COLLECTION_PLAN.md)
+- [Collection schemas](data_collection_templates/README.md)
+
 ### 1. How does the system decide without a GP?
 
 The non-GP method is not a raw-amplitude guess. The final synthetic experiment
@@ -85,7 +111,8 @@ Therefore:
 one outer perimeter, followed by a zig-zag interior
 ```
 
-The hybrid is a proposed experiment, not a validated result.
+The hybrid has now been evaluated retrospectively, but it has not been
+physically or prospectively validated.
 
 ### 4. What does GP contribute?
 
@@ -210,6 +237,10 @@ Detailed aggregate outputs:
 - [gp_reconstruction_summary.csv](results/hospital_sparse_gp/gp_reconstruction_summary.csv)
 
 ## Hospital Continuous-Route Replay
+
+The section below records the earlier four-route replay. The newer direct,
+hybrid, patient-bootstrap, and Pareto analysis supersedes it for current
+route-selection claims: [latest route trade-off](results/route_tradeoff/ROUTE_TRADEOFF_RESULTS.md).
 
 Sparse-line work used line count as a rough time proxy, while stage travel
 dominates the real system. The next experiment replayed continuous paths over a

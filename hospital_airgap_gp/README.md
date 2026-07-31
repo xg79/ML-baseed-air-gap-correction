@@ -5,27 +5,41 @@
 
 ## Result At A Glance
 
-- A scan can stop early **without a GP**: convert each newly measured THz
-  waveform to an air-gap probability, then stop when the mean of the five
-  strongest measured probabilities exceeds a validation-selected threshold.
-- In the final synthetic test, GP did **not** reduce route distance beyond this
-  direct rule. Direct and GP saved about `74.9%` on the outer-in spiral and
-  `69%` on the 12-pass zig-zag, conditional on a gap being present.
-- The outer-in spiral finds edge gaps earlier, but finds center gaps later.
-  There is no universally best route.
-- GP's measurable benefit is lower 2D field-reconstruction RMSE, not earlier
-  discovery of an unmeasured gap.
-- Nominal 95% GP intervals cover only about `55-76%` of the synthetic field.
-  The uncertainty is not calibrated for robot control.
+- Hospital replay: 127 control/ROI scans from 64 patients, `excised=0`.
+- A direct hospital baseline now derives direction from traversed severity
+  samples only; it does not create a 2D map.
+- At 200 mm, spiral GP has `88.2%` balanced operational accuracy and improves
+  over direct spiral by `5.9` points (paired 95% CI `0.5-11.7`).
+- GP is route-specific, not universally better. Complete direct zig-zag reaches
+  `92.3%`, compared with `88.2%` for complete zig-zag GP.
+- Strict spiral GP selects `10.7 mm` earlier than strict direct on the same
+  route (paired 95% CI `4.9-16.3 mm`), without a demonstrated accuracy change.
+- The perimeter-first hybrid is continuous and achieves nominal full 3 mm spot
+  coverage in `258.0 mm`, but it is not on the retrospective checkpoint Pareto
+  frontier.
+- Local severity correlation supports GP within several millimetres; it is
+  nearly absent at `7-10 mm`.
+
+The earlier synthetic result remains important: direct and GP stop at almost
+the same distance, while GP uncertainty is under-calibrated. Neither the
+hospital pseudo-reference nor the simulator result is robot-control ground
+truth.
 
 Recommended interpretation:
 
 ```text
-edge/actionable-gap screening: outer perimeter first is promising
-complete coverage or unknown gap location: 12-pass zig-zag is safer
-next route to test physically: one outer perimeter, then zig-zag interior
+primary physical comparison: zig-zag vs matched-overlap spiral
+practical candidate: outer perimeter followed by zig-zag interior
+required endpoint: measured improvement after robot action
 ```
 
-The detailed bilingual reports begin with the same conclusions and then cover
-the hospital-data GP, continuous-stage routes, synthetic THz physics, direct
-non-GP stopping, baselines, limitations, and reproduction commands.
+Latest outputs:
+
+- [Route trade-off (English)](results/route_tradeoff/ROUTE_TRADEOFF_RESULTS.md)
+- [路线结果（中文）](results/route_tradeoff/ROUTE_TRADEOFF_RESULTS_ZH.md)
+- [Next-week data plan](NEXT_WEEK_DATA_COLLECTION_PLAN.md)
+- [下周数据采集计划](NEXT_WEEK_DATA_COLLECTION_PLAN_ZH.md)
+- [Collection templates](data_collection_templates/README.md)
+
+The detailed bilingual reports also cover sparse hospital GP, synthetic THz
+physics, uncertainty limits, and reproduction commands.

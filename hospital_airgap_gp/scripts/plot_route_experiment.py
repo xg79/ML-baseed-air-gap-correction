@@ -14,17 +14,24 @@ ROUTE_LABELS = {
     "zigzag_8": "Zig-zag 8 (aggressive)",
     "spiral_overlap": "Outer-in spiral (overlap)",
     "spiral_3mm": "Outer-in spiral (3 mm)",
+    "hybrid_perimeter_zigzag": "Perimeter + interior zig-zag",
 }
 
 
 def plot_route_geometry(dataset, routes, output_path):
+    column_count = 3
+    row_count = int(np.ceil(len(routes) / column_count))
     figure, axes = plt.subplots(
-        2, 2, figsize=(14, 11), constrained_layout=True
+        row_count,
+        column_count,
+        figsize=(5.5 * column_count, 5.2 * row_count),
+        constrained_layout=True,
+        squeeze=False,
     )
     coords = dataset["coords"]
     severity = dataset["severity"]
     low, high = np.quantile(severity, [0.01, 0.99])
-    for axis, route_name in zip(axes.ravel(), ROUTE_LABELS):
+    for axis, route_name in zip(axes.ravel(), routes):
         route = routes[route_name]
         background = axis.scatter(
             coords[:, 0],
@@ -85,6 +92,8 @@ def plot_route_geometry(dataset, routes, output_path):
             aspect="equal",
         )
         axis.legend(loc="best", fontsize=8)
+    for axis in axes.ravel()[len(routes):]:
+        axis.set_visible(False)
     figure.suptitle(
         f"{dataset['scan_id']}: simulated continuous route replay",
         fontsize=13,
@@ -174,12 +183,17 @@ def plot_route_progress_summary(summary_rows, output_path):
 
 
 def plot_positive_stop_summary(policy_summary, output_path):
-    rows = sorted(policy_summary, key=lambda row: row["route"])
+    rows = sorted(
+        policy_summary, key=lambda row: (row["route"], row["method"])
+    )
     def numeric(row, field):
         value = row.get(field, "")
         return np.nan if value in {"", None} else float(value)
 
-    labels = [ROUTE_LABELS.get(row["route"], row["route"]) for row in rows]
+    labels = [
+        f"{ROUTE_LABELS.get(row['route'], row['route'])}\n{row['method']}"
+        for row in rows
+    ]
     distances = [float(row["mean_selected_distance_mm"]) for row in rows]
     early_rates = [float(row["early_positive_stop_rate"]) for row in rows]
     correct_rates = [

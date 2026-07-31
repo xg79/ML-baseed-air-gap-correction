@@ -18,6 +18,7 @@ from route_common import (
     build_routes,
     derive_positive_stop_rows,
     evenly_subsample,
+    evaluate_direct_observations,
     evaluate_route_reconstruction,
     prefix_indices,
     reconstruct_route_prefix,
@@ -101,6 +102,43 @@ def mean_field(rows, name):
     return float(np.mean(values)) if values else float("nan")
 
 
+def summarize_geometry_rows(rows):
+    groups = {}
+    for row in rows:
+        groups.setdefault(row["route"], []).append(row)
+    summary = []
+    for route, group in sorted(groups.items()):
+        summary.append(
+            {
+                "route": route,
+                "route_design": group[0]["route_design"],
+                "n_scans": len(group),
+                "mean_full_route_length_mm": mean_field(
+                    group, "full_route_length_mm"
+                ),
+                "mean_measured_raster_path_length_mm": mean_field(
+                    group, "measured_raster_path_length_mm"
+                ),
+                "mean_route_fraction_of_measured_raster": mean_field(
+                    group, "route_fraction_of_measured_raster"
+                ),
+                "mean_nominal_pitch_mm": mean_field(
+                    group, "nominal_pitch_mm"
+                ),
+                "mean_spot_coverage_fraction": mean_field(
+                    group, "full_spot_coverage_fraction"
+                ),
+                "worst_maximum_distance_to_path_mm": max(
+                    float(row["maximum_distance_to_path_mm"])
+                    for row in group
+                ),
+                "spot_size_mm": mean_field(group, "spot_size_mm"),
+                "simulated_from_full_raster": 1,
+            }
+        )
+    return summary
+
+
 def write_results_report(path, geometry, summary, policy_summary, scan_count):
     def formatted(row, field, digits=3):
         value = row.get(field, "")
@@ -122,10 +160,17 @@ def write_results_report(path, geometry, summary, policy_summary, scan_count):
         for row in summary
         if row["checkpoint"] == "200"
         and row["method"] == "gp"
-        and row["route"] in {"zigzag_12", "spiral_overlap"}
+        and row["route"]
+        in {
+            "zigzag_12",
+            "spiral_overlap",
+            "hybrid_perimeter_zigzag",
+        }
     ]
     equal_distance_rows.sort(key=lambda row: row["route"])
-    policy_summary = sorted(policy_summary, key=lambda row: row["route"])
+    policy_summary = sorted(
+        policy_summary, key=lambda row: (row["route"], row["method"])
+    )
 
     lines = [
         "# Continuous Route Experiment",
@@ -200,18 +245,20 @@ def write_results_report(path, geometry, summary, policy_summary, scan_count):
             "",
             "The policy never declares good contact early. It stops only after "
             "two consecutive checkpoints predict the same actionable "
-            "direction, an observed sample exceeds the fixed severity "
-            "threshold, and peak GP gap probability is at least 0.95.",
+            "direction and measured severity exceeds the fixed threshold. "
+            "The GP policy additionally requires peak gap probability of at "
+            "least 0.95; the direct policy requires at least five gap-like "
+            "points and a top-five mean severity of at least 2.0.",
             "",
-            "| Route | Mean selected distance (mm) | Early stop | "
+            "| Route | Method | Mean selected distance (mm) | Early stop | "
             "Correct early / action scans | Wrong early / action scans | "
             "False early / no-action scans |",
-            "|---|---:|---:|---:|---:|---:|",
+            "|---|---|---:|---:|---:|---:|---:|",
         ]
     )
     for row in policy_summary:
         lines.append(
-            f"| {row['route']} | "
+            f"| {row['route']} | {row['method']} | "
             f"{formatted(row, 'mean_selected_distance_mm', 1)} | "
             f"{formatted(row, 'early_positive_stop_rate')} | "
             f"{formatted(row, 'correct_early_action_rate_among_actions')} | "
@@ -348,6 +395,7 @@ def main():
                         traversed_indices, max_observations
                     )
                     traversed_points = route.points[traversed_indices]
+                    traversed_values = route_values[traversed_indices]
                     observed_points = route.points[model_indices]
                     observed_values = route_values[model_indices]
                     coverage = route_coverage(
@@ -374,6 +422,7 @@ def main():
                                 budget,
                                 checkpoint,
                                 traversed_points,
+                                traversed_values,
                                 observed_points,
                                 observed_values,
                                 coverage,
@@ -383,6 +432,19 @@ def main():
                                 zigzag_12_length,
                             )
                         )
+                    metric_rows.append(
+                        evaluate_direct_observations(
+                            dataset,
+                            route,
+                            budget,
+                            checkpoint,
+                            traversed_points,
+                            traversed_values,
+                            coverage,
+                            evaluation_config,
+                            zigzag_12_length,
+                        )
+                    )
         except Exception as exc:
             errors.append(
                 {
@@ -406,11 +468,21 @@ def main():
             )
 
     progress_summary = summarize_route_rows(metric_rows)
-    policy_rows = derive_positive_stop_rows(
-        metric_rows, config["early_positive_stop"]
-    )
+    policy_rows = []
+    for method in ("direct", "gp"):
+        policy_rows.extend(
+            derive_positive_stop_rows(
+                metric_rows,
+                config["early_positive_stop"],
+                method=method,
+            )
+        )
     policy_summary = summarize_positive_stop_rows(policy_rows)
+    geometry_summary = summarize_geometry_rows(geometry_rows)
     write_csv(table_dir / "route_geometry.csv", geometry_rows)
+    write_csv(
+        table_dir / "route_geometry_summary.csv", geometry_summary
+    )
     write_csv(table_dir / "route_progress_per_scan.csv", metric_rows)
     write_csv(
         table_dir / "route_progress_summary.csv", progress_summary
@@ -422,25 +494,68 @@ def main():
         table_dir / "positive_stop_summary.csv", policy_summary
     )
     policy_sweep_summary = []
+    policy_sweep_per_scan = []
     for policy_variant in config.get(
         "early_positive_stop_sweep", []
     ):
-        variant_rows = derive_positive_stop_rows(
-            metric_rows, policy_variant
-        )
-        for row in summarize_positive_stop_rows(variant_rows):
-            sweep_row = dict(row)
-            sweep_row["policy"] = policy_variant["name"]
-            sweep_row["stable_checkpoints"] = policy_variant[
-                "stable_checkpoints"
-            ]
-            sweep_row["minimum_distance_mm"] = policy_variant[
-                "minimum_distance_mm"
-            ]
-            sweep_row[
-                "minimum_peak_gap_probability"
-            ] = policy_variant["minimum_peak_gap_probability"]
-            policy_sweep_summary.append(sweep_row)
+        for method in ("direct", "gp"):
+            variant_rows = derive_positive_stop_rows(
+                metric_rows, policy_variant, method=method
+            )
+            for row in variant_rows:
+                per_scan_row = dict(row)
+                per_scan_row["policy"] = policy_variant["name"]
+                per_scan_row["stable_checkpoints"] = policy_variant[
+                    "stable_checkpoints"
+                ]
+                per_scan_row["minimum_distance_mm"] = policy_variant[
+                    "minimum_distance_mm"
+                ]
+                per_scan_row[
+                    "minimum_peak_gap_probability"
+                ] = policy_variant.get(
+                    "minimum_peak_gap_probability", ""
+                )
+                per_scan_row[
+                    "minimum_direct_top5_severity"
+                ] = policy_variant.get(
+                    "minimum_direct_top5_severity", ""
+                )
+                per_scan_row[
+                    "minimum_direct_gap_points"
+                ] = policy_variant.get(
+                    "minimum_direct_gap_points", ""
+                )
+                policy_sweep_per_scan.append(per_scan_row)
+            for row in summarize_positive_stop_rows(variant_rows):
+                sweep_row = dict(row)
+                sweep_row["policy"] = policy_variant["name"]
+                sweep_row["stable_checkpoints"] = policy_variant[
+                    "stable_checkpoints"
+                ]
+                sweep_row["minimum_distance_mm"] = policy_variant[
+                    "minimum_distance_mm"
+                ]
+                sweep_row[
+                    "minimum_peak_gap_probability"
+                ] = policy_variant.get(
+                    "minimum_peak_gap_probability", ""
+                )
+                sweep_row[
+                    "minimum_direct_top5_severity"
+                ] = policy_variant.get(
+                    "minimum_direct_top5_severity", ""
+                )
+                sweep_row[
+                    "minimum_direct_gap_points"
+                ] = policy_variant.get(
+                    "minimum_direct_gap_points", ""
+                )
+                policy_sweep_summary.append(sweep_row)
+    write_csv(
+        table_dir / "positive_stop_policy_per_scan.csv",
+        policy_sweep_per_scan,
+    )
     write_csv(
         table_dir / "positive_stop_policy_sweep.csv",
         policy_sweep_summary,
@@ -484,6 +599,10 @@ def main():
         "max_model_observations": max_observations,
         "replay_interpolation": "linear_with_nearest_boundary_fill",
         "action_reference": "complete_measured_thz_severity_field",
+        "decision_methods": {
+            "direct": "descriptor_from_traversed_measurements_only_no_map",
+            "gp": "matern_5_2_field_reconstruction_from_same_route_prefix",
+        },
         "policy_sweep": [
             variant["name"]
             for variant in config.get(

@@ -1,0 +1,28 @@
+{
+  "session_id": "SESSION_ID",
+  "setup_id": "SETUP_ID",
+  "physical_contact": {
+    "condition_class": "visible_air_gap",
+    "gap_position": "left",
+    "grid_3x3_label": "middle_left",
+    "centroid_x_mm": null,
+    "centroid_y_mm": null,
+    "gap_thickness_mm": 1.0,
+    "mask_file": null,
+    "external_image_ids": [],
+    "endoscope_image_ids": []
+  },
+  "action_reference": {
+    "correctability": "yes",
+    "intended_action": "left",
+    "annotator_codes": [],
+    "adjudication_required": false,
+    "notes": ""
+  },
+  "action_outcome": {
+    "action_applied": false,
+    "contact_change": "not_measured",
+    "human_accepted": null,
+    "confirmation_scan_id": null
+  }
+}
