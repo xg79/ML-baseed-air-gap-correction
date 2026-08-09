@@ -1,0 +1,47 @@
+{
+  "artifact_version": 1,
+  "artifact_name": "online_severity_gp_matern52_v1",
+  "artifact_type": "online_gp_configuration",
+  "contains_fitted_weights": false,
+  "research_status": "retrospective_replay_only_not_validated_for_autonomous_robot_control",
+  "feature": {
+    "frequency_low_thz": 0.1,
+    "frequency_high_thz": 1.0,
+    "epsilon": 1e-12,
+    "amplitude_error": "log(sqrt(mean((abs(impedance_response)-1)^2))+epsilon)",
+    "phase_error": "log(sqrt(mean(angle(impedance_response)^2))+epsilon)",
+    "target": "max(-amplitude_error,-phase_error)"
+  },
+  "gp": {
+    "kernel": "anisotropic_matern_5_2",
+    "lengthscale_x_normalized": 0.2,
+    "lengthscale_y_normalized": 0.2,
+    "signal_std_normalized": 1.0,
+    "noise_std_normalized": 0.08,
+    "jitter": 1e-6,
+    "optimize_kernel_online": false,
+    "max_observations": 192
+  },
+  "decision": {
+    "severity_threshold": 2.0,
+    "gap_probability_cutoff": 0.5,
+    "minimum_gap_area_fraction": 0.01,
+    "global_gap_area_fraction": 0.35,
+    "center_tolerance_normalized": 0.15,
+    "minimum_peak_gap_probability_for_stop": 0.95,
+    "minimum_distance_mm_for_stop": 50.0,
+    "stable_checkpoints_for_stop": 2
+  },
+  "route": {
+    "name": "rectangular_spiral_overlap",
+    "design": "continuous_outer_to_inner_rectangular_spiral",
+    "reference_full_coverage_zigzag_passes": 12,
+    "checkpoint_distance_mm": 50.0,
+    "spot_size_mm": 3.0
+  },
+  "provenance": {
+    "source_config": "hospital_airgap_gp/configs/route_experiment.yaml",
+    "source_experiment": "hospital_airgap_gp/results/route_experiment",
+    "training_note": "The GP kernel was fixed before evaluation. Each live scan conditions a new posterior on its own measured prefix; there are no reusable patient-specific GP weights."
+  }
+}

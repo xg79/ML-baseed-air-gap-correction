@@ -1,0 +1,27 @@
+{
+  "manifest_version": 1,
+  "scope": "table_scan GP kernel training and outer-in evaluation",
+  "excluded_scans": [
+    {
+      "source_group": "table_scan2",
+      "scan_id": "plane_x_000deg_20260805_161831_thz",
+      "angle_deg": 0,
+      "reason": "User-confirmed invalid acquisition; exclude from training and evaluation",
+      "evidence": "Reference waveform differs from the rest of table_scan2 and the original-client rule marks 59.7% of the reconstructed plane as air-like at nominal 0 degrees"
+    },
+    {
+      "source_group": "table_scan2",
+      "scan_id": "plane_x_004deg_20260805_162359_thz",
+      "angle_deg": 4,
+      "reason": "User-confirmed invalid acquisition; exclude from training and evaluation",
+      "evidence": "Amplitude and phase maps contain a narrow scan-line-like horizontal response and are not accepted as a valid physical contact field"
+    },
+    {
+      "source_group": "table_scan2",
+      "scan_id": "plane_x_008deg_20260805_162927_thz",
+      "angle_deg": 8,
+      "reason": "User-confirmed invalid acquisition; exclude from training and evaluation",
+      "evidence": "Amplitude and phase maps contain a narrow scan-line-like horizontal response and are not accepted as a valid physical contact field"
+    }
+  ]
+}

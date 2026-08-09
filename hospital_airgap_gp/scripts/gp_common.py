@@ -6,7 +6,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-import yaml
+
+try:
+    import yaml
+except ModuleNotFoundError:  # Config-free GP helpers do not require PyYAML.
+    yaml = None
 from scipy.interpolate import (
     LinearNDInterpolator,
     NearestNDInterpolator,
@@ -48,9 +52,15 @@ class GPFit:
     mean: np.ndarray
     std: np.ndarray
     parameters: dict
+    latent_std: np.ndarray = None
 
 
 def load_config(path):
+    if yaml is None:
+        raise ModuleNotFoundError(
+            "PyYAML is required to load YAML configs; install pyyaml or pass "
+            "configuration directly to the GP helper functions."
+        )
     with open(path) as f:
         return yaml.safe_load(f)
 
@@ -470,8 +480,12 @@ def fit_gp_predict(train_coords, train_values, query_coords, gp_config):
     )
     train_x = normalize_coords(train_coords, minimum, span)
     query_x = normalize_coords(query_coords, minimum, span)
-    target_mean = float(np.mean(train_values))
-    target_std = float(np.std(train_values))
+    target_mean = float(
+        gp_config.get("target_mean", np.mean(train_values))
+    )
+    target_std = float(
+        gp_config.get("target_std", np.std(train_values))
+    )
     if target_std < 1e-6:
         target_std = 1.0
     train_y = (np.asarray(train_values) - target_mean) / target_std
@@ -534,6 +548,7 @@ def fit_gp_predict(train_coords, train_values, query_coords, gp_config):
     )
     predictive_variance = latent_variance + noise_std**2
     mean = target_mean + target_std * mean_normalized
+    latent_std = target_std * np.sqrt(latent_variance)
     std = target_std * np.sqrt(predictive_variance)
     return GPFit(
         mean=mean,
@@ -549,6 +564,7 @@ def fit_gp_predict(train_coords, train_values, query_coords, gp_config):
             "coordinate_minimum": minimum.tolist(),
             "coordinate_span": span.tolist(),
         },
+        latent_std=latent_std,
     )
 
 

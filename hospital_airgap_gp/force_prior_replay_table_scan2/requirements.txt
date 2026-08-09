@@ -1,0 +1,4 @@
+matplotlib
+numpy
+rosbags>=0.10,<0.11
+scipy

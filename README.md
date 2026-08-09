@@ -4,6 +4,13 @@ This repository records the development from a small scan-level LSTM pilot to
 hospital-data spatial reconstruction, continuous stage routes, and a
 physics-based synthetic THz study.
 
+## 2026-08-09 Deployment Backup
+
+The current dual-GP predictive-loss experiment, force-prior live client,
+deployment GUI, model JSON files, focused tests, and compact result artifacts
+are documented in [BACKUP_2026-08-09.md](BACKUP_2026-08-09.md). Raw scans,
+ROS bags, videos, and large generated surfaces are intentionally excluded.
+
 ## Latest Result
 
 The latest hospital replay compares direct measured evidence with GP at the

@@ -1,5 +1,5 @@
 calibration:
-  path: data/private/calibration_air_reference.npz
+  path: 26.04.25/T030/calibration.npz
   trace_index_for_noise: 1000
 
 optics:

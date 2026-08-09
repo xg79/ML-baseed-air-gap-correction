@@ -1,0 +1,52 @@
+{
+  "experiment_name": "four_direction_force_gp_v2",
+  "coordinate_conventions": {
+    "thz_front_view": "+X right, +Y up",
+    "robot_xy_from_thz_xy": [[1.0, 0.0], [0.0, -1.0]],
+    "force_sensor_xy_to_thz_xy": [[1.0, 0.0], [0.0, -1.0]],
+    "stage_xy_to_thz_xy": [[0.0, -1.0], [-1.0, 0.0]],
+    "note": "The directory label gives the known gap side for offline calibration. It is not available to the deployed model. No robot correction command is inferred here."
+  },
+  "route": {
+    "name": "continuous_rectangular_outer_in",
+    "full_prediction_bounds_mm": [-11.0, 11.0, -11.0, 11.0],
+    "sample_route_bounds_mm": [-7.0, 7.0, -7.0, 7.0],
+    "pitch_mm": 4.0,
+    "inset_mm": 4.0,
+    "sample_spacing_mm": 0.5
+  },
+  "datasets": [
+    {
+      "id": "aroundx_towards_pos_y",
+      "scan_directory": "scan_aroundx_ap_towards+y",
+      "rotation_axis_robot_thz": "x",
+      "expected_gap_direction_thz": [0.0, 1.0],
+      "probe_tilt_direction_thz": [0.0, -1.0],
+      "expected_gap_direction_robot_xy": [0.0, -1.0]
+    },
+    {
+      "id": "aroundx_towards_neg_y",
+      "scan_directory": "scan_around_x_ap_towards-y",
+      "rotation_axis_robot_thz": "x",
+      "expected_gap_direction_thz": [0.0, -1.0],
+      "probe_tilt_direction_thz": [0.0, 1.0],
+      "expected_gap_direction_robot_xy": [0.0, 1.0]
+    },
+    {
+      "id": "aroundy_towards_pos_x",
+      "scan_directory": "scan_aroundy_ap_towards+x",
+      "rotation_axis_robot_thz": "y",
+      "expected_gap_direction_thz": [1.0, 0.0],
+      "probe_tilt_direction_thz": [-1.0, 0.0],
+      "expected_gap_direction_robot_xy": [1.0, 0.0]
+    },
+    {
+      "id": "aroundy_towards_neg_x",
+      "scan_directory": "scan_aroundy_ap_towards-x",
+      "rotation_axis_robot_thz": "y",
+      "expected_gap_direction_thz": [-1.0, 0.0],
+      "probe_tilt_direction_thz": [1.0, 0.0],
+      "expected_gap_direction_robot_xy": [-1.0, 0.0]
+    }
+  ]
+}
