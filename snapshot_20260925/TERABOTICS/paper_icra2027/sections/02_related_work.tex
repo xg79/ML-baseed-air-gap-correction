@@ -1,0 +1,30 @@
+\section{Related Work}
+
+Robotic contact imaging is most developed for ultrasound, where RGB-D sensing
+supports target localization and trajectory generation while force feedback
+maintains safe acoustic coupling~\cite{Jiang2023Ultrasound}. PicoBot transfers
+this architecture to THz skin sensing~\cite{Dogra2025PicoBot}. Its original
+marker localization is convenient on relatively flat skin but difficult near
+hair, wounds, and small curved regions. The face-specific extension in
+\cite{Chakraborty2026Face} uses MediaPipe landmarks for target association and
+an RGB-D point cloud for the landing normal. Our pose initializer instead
+tracks the selected image point directly with CoTracker3-Online
+~\cite{Karaev2025CoTracker3}, so the same interface applies to the face, arm,
+hand, leg, or other accessible regions.
+
+Surface normals from RGB-D point clouds are useful for initial probe placement,
+but finite sensor noise and deformable contact limit open-loop accuracy. Point
+Cloud Library routines~\cite{Rusu2011PCL} and sign-consistent quaternion
+averaging provide a stable local orientation, yet they cannot observe the
+post-contact interface. Likewise, force feedback is effective for contact and
+load regulation, but transverse force need not uniquely encode the spatial
+shape of a partial gap. Our method therefore treats the THz measurement as
+in-situ contact feedback and uses force only as an optional, quality-gated
+prior.
+
+GPs provide both continuous spatial interpolation and posterior uncertainty
+from sparse observations~\cite{Rasmussen2006GPML}. Rather than fitting kernels
+to manually thresholded masks, we hide the dense scan away from a simulated
+online route and predict the continuous held-out THz feature field. This masked
+spatial objective supplies self-supervision from the sensor data itself; the
+empirical air-gap threshold is applied only after reconstruction.

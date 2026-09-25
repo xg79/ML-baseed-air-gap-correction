@@ -1,0 +1,44 @@
+[project]
+name = "ros_api"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "EdMewes", email = "eddym386@gmail.com" }
+]
+requires-python = ">=3.8"
+dependencies = [
+    "argparse>=1.4.0",
+    "awsiotpythonsdk>=1.5.5",
+    "catkin-pkg>=1.1.0",
+    "concurrent-log-handler>=0.9.28",
+    "defusedxml>=0.7.1",
+    "netifaces>=0.11.0",
+    "numpy>=1.24.4",
+    "pathlib>=1.0.1",
+    "pydantic",
+    "pydantic-settings",
+    "pyqt5>=5.15.11",
+    "pythonnet>=3.0.5",
+    "pyyaml>=6.0.3",
+    "roslibpy>=2.0.0",
+    "rospkg>=1.6.0",
+    "tarp",
+    "tqdm>=4.67.1",
+]
+
+[project.scripts]
+server = "api:main"
+noop = "ros_api.noop:main"
+
+[build-system]
+requires = ["uv_build>=0.8.8,<0.9.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.13.2",
+]
+
+[tool.uv.sources]
+tarp = { git = "https://github.com/EdMewes/TARP", rev = "no_async" }

@@ -1,0 +1,72 @@
+\section{System Overview and Residual-Contact Problem}
+
+Experiments use PicoBot (Fig.~\ref{fig:setup}), which integrates a KUKA LBR Med
+manipulator, an eye-in-hand RealSense D435i camera, a contact THz probe, robot
+wrench feedback, and an XY stage that moves the THz spot within the probe
+window~\cite{Dogra2025PicoBot}. The complete acquisition begins when an
+operator selects a target in the RGB image. The target is reconstructed in 3-D
+and converted to a normal-aligned robot pose; the manipulator then approaches,
+detects initial contact from axial force, and regulates a chosen normal-force
+setpoint within an operating range of 0--5~N. THz acquisition starts only after
+this force-controlled contact is established.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{picobot_schematic.png}
+    \caption{PicoBot system and sensing interface. (a) Robot-assisted THz
+    acquisition with the probe, RGB camera, force--torque sensor, and control
+    computers. (b) Cross-section of the reflection-mode probe at a partially
+    contacting skin interface. The integrated borescope supports visual
+    inspection after acquisition and manual review of hospital data; it is not
+    an input to the GP or correction controller.}
+    \label{fig:setup}
+\end{figure*}
+
+Figure~\ref{fig:workflow} places the proposed loop inside this sequence. Stable
+normal force marks the \emph{input} to our method, not evidence that the full
+window is in contact. The internal stage first gathers a sparse diagnostic THz
+prefix. A supported gap leads to reorientation and verification; adequate
+contact releases the system to continue the intended THz measurement.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{system_pipeline.pdf}
+    \caption{End-to-end acquisition and residual-contact loop. The upper lane
+    summarizes target selection, markerless pose initialization, axial contact
+    detection, and regulation of the selected normal-force setpoint. The lower
+    lane is the proposed THz-native verification: sparse acquisition supports a
+    spatial contact map and uses measured support and uncertainty to decide
+    whether to hold or correct; a
+    commanded correction retracts, rotates, recontacts, and verifies.}
+    \label{fig:workflow}
+\end{figure*}
+
+The upper lane uses a markerless initializer so that an accessible body target
+does not require an adhesive marker or predefined facial landmark. The
+operator clicks an RGB pixel and CoTracker3-Online follows it
+\cite{Karaev2025CoTracker3}. Aligned depth $d$ back-projects pixel $(u,v)$ as
+\begin{equation}
+\mathbf p_c=d[(u-c_x)/f_x,\;(v-c_y)/f_y,\;1]^\top .
+\end{equation}
+For valid depth $0.15<d\leq0.8$~m, the implementation crops a local point cloud
+with XY half-width
+\begin{equation}
+\rho(d)=0.02\sqrt{1.5-d}\ \text{m}
+\end{equation}
+and a $\pm5$-mm depth band. Filtered PCL normals~\cite{Rusu2011PCL} are
+sign-aligned, converted to quaternions, and combined by the dominant eigenvector
+of their distance-weighted outer products~\cite{Gramkow2001Rotations}. Hand--eye
+calibration maps the resulting normal-aligned pose to the robot base. This
+generalizes the earlier facial-landmark approach~\cite{Chakraborty2026Face}.
+The THz stage therefore verifies the loaded interface after this initialization.
+
+The downstream interface problem can now be stated independently of how the
+initial pose was obtained. Let
+$\mathcal D_t=\{(\mathbf x_i,\mathbf y_i)\}_{i=1}^{N_t}$ be the observations
+acquired along a route prefix at stage coordinate
+$\mathbf x_i=[x_i,y_i]^\top$, where $\mathbf y_i$ contains two THz features. The
+residual-contact problem is to infer an air-gap probability field and its
+support, decide whether the direction is reliable enough to act on, and compute
+a bounded roll and pitch update. ROS carries robot state and correction commands;
+an HTTP/Flask bridge aligns THz stage coordinates with the tool frame and logs
+every decision before and after correction.

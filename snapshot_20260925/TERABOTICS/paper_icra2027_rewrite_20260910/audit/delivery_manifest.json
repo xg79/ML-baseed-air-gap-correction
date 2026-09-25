@@ -1,0 +1,21 @@
+{
+  "root.tex": "514ac05b8d86f79f54296965bf15d939fc09dc453ffe36c2e4aad9da2babe92b",
+  "references.bib": "13dca4b7d76ecea402fe47990f91703e9702c2c9098d3dd1f7ce1f32a445aa3b",
+  "ieeeconf.cls": "e87a273033bc901d404540589e5e0ec684070426d538d29a826263cb0593b902",
+  "IEEEtran.bst": "8c9f4c490a75e15f25ea52ea494e1130fbb6ac0c4d3877f486c98e4085c4a319",
+  "sections/01_introduction.tex": "44c2b418fc52c8dd7fe7230e40c3c12b113ffa9ae4053d50ca714ca08d74af27",
+  "sections/02_related_work.tex": "e17e1a9b0330658207f04a86c92ffe411c0a58ff99280e7027685ff710d98a9f",
+  "sections/03_problem_setup.tex": "9b8a7665f3be59cc5a4b1d461b73f1add969005f27f94faed4bdbf0199673085",
+  "sections/04_methods.tex": "2da91944513ec9c867a7370024ffafd0ddf7eeec92020df0c3981aacd8942689",
+  "sections/05_experiments.tex": "9dc9ecacf3f70e74e0b8d3d9a67bd4ab3d84594b73acaffb6c84aa644f9a9395",
+  "sections/06_discussion.tex": "3cc121d393b2d1132e1a0d56ee44e374d68757a65dfa902029c279666c703375",
+  "sections/07_conclusion.tex": "a497384cc9a396e7074a83ce118d6a562d56e711914bfffcffb9d6665e413617",
+  "figures/bed_results.pdf": "2336a60be7d6d97f0d7908a4624fbd3430b5f28211fc15a5f4ab5f84f6902ece",
+  "figures/contact_workflow.pdf": "750dbac28bc9a5e1e0e292dd4aa24c22b4af68978743761eb1a0484f57c0fdfe",
+  "figures/human_examples.pdf": "849c060c9e693ef436567cf80f5042b3e6565c9fb9d3e45a74c48f39ca8fbd4b",
+  "figures/route_selection.pdf": "a8ddc07bf68b401f6d83b6accdfff0100ffeb4f048b921cc954aa9f136d5d1e5",
+  "figures/runtime_gp_fields.pdf": "92c571f1004347ee7f73f43b161900749b2462200e86e817bd40177c79a8bb06",
+  "figures/setup_background_removed.png": "211cc63b934ee0374022e54c259229c2346bd8cf467a4a02b88e5decae83a5a1",
+  "figures/setup_panel.pdf": "25a1cece76e682a467d6cfdfa0c61c6a4418819d46926982a5c0c887cee40567",
+  "root.pdf": "8e40b7ebddcd5af388762ab649c2bbc791f06607ade9877c1135eaa58dabd7af"
+}

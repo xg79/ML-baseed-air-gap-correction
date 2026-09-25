@@ -1,0 +1,2 @@
+# Keep archival source snapshots byte-for-byte, including original line endings.
+snapshot_20260925/TERABOTICS/** -text

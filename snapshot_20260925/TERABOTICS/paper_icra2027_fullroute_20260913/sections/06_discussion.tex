@@ -1,0 +1,21 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The contact estimates obtained from partial scans guided effective probe
+correction. Dense scans confirmed good contact in all 17 planar contacts
+requiring correction and ten of eleven volunteer contacts. These results
+show that a complete scan is not always needed before making a useful
+correction decision.
+
+The comparisons show a trade-off between scan time and localisation
+accuracy. GP gave the smallest mean offsets at equal 80-mm travel.
+Early stopping reduced scanning while retaining estimates useful for
+correction, although full-route GP was more accurate than
+early-stopped GP. A reliable force cue further reduced scanning
+and improved localisation. When it was unreliable, prediction continued
+using THz data alone. GP uncertainty provides information for the stopping
+decision alongside the predicted gap location.
+
+The remaining failures highlight limitations of orientation correction alone. In one highly curved forehead contact, the gap fraction decreased from 43\% to 13\% after the first correction, but the residual gap moved to the opposite side of the window. Further rotation could therefore reopen the original side, and the controller correctly returned a \emph{hold} decision. More generally, a flat quartz window cannot always conform to strong curvature, uneven skin, or a local depression. In such cases, another contact position or operator intervention may be required rather than repeated tilt correction.
+
+A second limitation is that on human skin, dryness, hair, lesions, and other tissue variations can alter the THz response independently of contact geometry \cite{Young2025InVivo,Young2024Skin,Ding2024Hydration}. Future work will therefore focus on distinguishing contact-related and tissue-related responses before triggering early stopping or correction, and on identifying cases where repositioning is preferable to further rotation. Larger prospective studies will then evaluate these decisions and quantify the complete procedure, including contact adjustment, repositioning, and tissue imaging.

@@ -1,0 +1,24 @@
+metric,planar,skin,units,denominator_or_note
+initial_contacts,25,18,count,all validation contacts
+initial_gap_contacts,17,11,count,localisation cohort
+gp_early_stop_offset_mean,1.44,1.25,mm,author-confirmed aggregates
+gp_early_stop_offset_sd,0.93,0.79,mm,between-contact SD
+gp_full80_offset_mean,0.30,0.50,mm,superseding curve endpoints
+gp_full80_offset_sd,0.10,0.20,mm,superseding curve endpoints
+linear_full80_offset_mean,2.00,0.70,mm,superseding curve endpoints
+linear_full80_offset_sd,0.60,0.40,mm,superseding curve endpoints
+nearest_full80_offset_mean,3.20,1.10,mm,superseding curve endpoints
+nearest_full80_offset_sd,0.40,0.60,mm,superseding curve endpoints
+square75_offset_mean,3.17,1.75,mm,initial gap contacts
+square75_offset_sd,2.08,1.27,mm,initial gap contacts
+gp_early_stop_time,42.5,39.1,s,all contacts; author confirmed measured
+gp_full80_time,50.8,50.8,s,author confirmed measured
+square75_time,47.6,47.6,s,author confirmed measured
+dense_time,252.9,252.9,s,shared reported dense-scan mean not separate cohort means
+early_stops,19,15,count,out of 25 and 18
+force_off_early_stops,12,12,count,out of 25 and 18
+force_prior_used,16,12,count,out of 25 and 18
+good_contact_after_correction,17,10,count,out of 17 and 11
+final_gap_fraction_mean,0.66,1.18,percent,includes held human contact
+time_saving_vs_full80,16.3,22.9,percent,reported rounding retained
+time_saving_vs_square75,10.7,17.8,percent,reported rounding retained

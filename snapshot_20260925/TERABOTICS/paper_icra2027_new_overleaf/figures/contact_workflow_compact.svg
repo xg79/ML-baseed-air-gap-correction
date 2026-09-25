@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="474" viewBox="0 0 1600 474">
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#526675"/></marker>
+</defs>
+<rect width="1600" height="474" fill="white"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#203444">
+
+<rect x="30" y="12" width="1490" height="70" rx="10" fill="#f6f8fa" stroke="#9aaab5" stroke-width="1.8"/>
+<text x="50" y="55" font-size="22" font-weight="bold" fill="#547082" text-anchor="start">TRAIN</text>
+<text x="194" y="55" font-size="23" font-weight="normal" fill="#203444" text-anchor="start">Dense THz maps</text>
+<path d="M385 47 H428" fill="none" stroke="#526675" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="449" y="55" font-size="23" font-weight="normal" fill="#203444" text-anchor="start">Sparse inputs / dense targets</text>
+<path d="M816 47 H870" fill="none" stroke="#526675" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="895" y="55" font-size="23" font-weight="normal" fill="#203444" text-anchor="start">Learn amplitude and phase GP kernels</text>
+<path d="M1055 82 V105 H765 V133" fill="none" stroke="#526675" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="30" y="136" width="452" height="234" rx="10" fill="white" stroke="#9aaab5" stroke-width="1.8"/>
+<rect x="582" y="136" width="350" height="234" rx="10" fill="white" stroke="#9aaab5" stroke-width="1.8"/>
+<rect x="1032" y="136" width="488" height="234" rx="10" fill="white" stroke="#9aaab5" stroke-width="1.8"/>
+<text x="52" y="176" font-size="26" font-weight="bold" fill="#2479a5" text-anchor="start">1</text>
+<text x="90" y="176" font-size="28" font-weight="bold" fill="#203444" text-anchor="start">Measure</text>
+<text x="604" y="176" font-size="26" font-weight="bold" fill="#2479a5" text-anchor="start">2</text>
+<text x="642" y="176" font-size="28" font-weight="bold" fill="#203444" text-anchor="start">Predict</text>
+<text x="1054" y="176" font-size="26" font-weight="bold" fill="#2479a5" text-anchor="start">3</text>
+<text x="1092" y="176" font-size="28" font-weight="bold" fill="#203444" text-anchor="start">Decide</text>
+<path d="M75 220 H162 V295 H84 V231 H149 V282 H97 V244 H136 V270" fill="none" stroke="#4389b0" stroke-width="3"/>
+<circle cx="75" cy="220" r="4.5" fill="#2479a5"/>
+<text x="195" y="243" font-size="23" font-weight="normal" fill="#203444" text-anchor="start">Sparse THz samples</text>
+<text x="195" y="277" font-size="22" font-weight="normal" fill="#203444" text-anchor="start">along the inset path</text>
+<text x="53" y="341" font-size="23" font-weight="bold" fill="#203444" text-anchor="start">Force cue</text>
+<text x="185" y="341" font-size="22" font-weight="normal" fill="#203444" text-anchor="start">only if reliable</text>
+<path d="M487 234 H576" fill="none" stroke="#526675" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M487 331 H576" fill="none" stroke="#526675" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<text x="672" y="214" font-size="21" font-weight="normal" fill="#203444" text-anchor="middle">Amplitude</text>
+<rect x="619" y="226" width="21" height="21" fill="#d8eaf2" stroke="white" stroke-width="0.6"/>
+<rect x="640" y="226" width="21" height="21" fill="#d8eaf2" stroke="white" stroke-width="0.6"/>
+<rect x="661" y="226" width="21" height="21" fill="#a8ccdf" stroke="white" stroke-width="0.6"/>
+<rect x="682" y="226" width="21" height="21" fill="#a8ccdf" stroke="white" stroke-width="0.6"/>
+<rect x="703" y="226" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="619" y="247" width="21" height="21" fill="#d8eaf2" stroke="white" stroke-width="0.6"/>
+<rect x="640" y="247" width="21" height="21" fill="#a8ccdf" stroke="white" stroke-width="0.6"/>
+<rect x="661" y="247" width="21" height="21" fill="#a8ccdf" stroke="white" stroke-width="0.6"/>
+<rect x="682" y="247" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="703" y="247" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="619" y="268" width="21" height="21" fill="#a8ccdf" stroke="white" stroke-width="0.6"/>
+<rect x="640" y="268" width="21" height="21" fill="#a8ccdf" stroke="white" stroke-width="0.6"/>
+<rect x="661" y="268" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="682" y="268" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="703" y="268" width="21" height="21" fill="#377ca3" stroke="white" stroke-width="0.6"/>
+<rect x="619" y="289" width="21" height="21" fill="#a8ccdf" stroke="white" stroke-width="0.6"/>
+<rect x="640" y="289" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="661" y="289" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="682" y="289" width="21" height="21" fill="#377ca3" stroke="white" stroke-width="0.6"/>
+<rect x="703" y="289" width="21" height="21" fill="#377ca3" stroke="white" stroke-width="0.6"/>
+<text x="833" y="214" font-size="21" font-weight="normal" fill="#203444" text-anchor="middle">Phase</text>
+<rect x="780" y="226" width="21" height="21" fill="#d8eaf2" stroke="white" stroke-width="0.6"/>
+<rect x="801" y="226" width="21" height="21" fill="#a8ccdf" stroke="white" stroke-width="0.6"/>
+<rect x="822" y="226" width="21" height="21" fill="#a8ccdf" stroke="white" stroke-width="0.6"/>
+<rect x="843" y="226" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="864" y="226" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="780" y="247" width="21" height="21" fill="#a8ccdf" stroke="white" stroke-width="0.6"/>
+<rect x="801" y="247" width="21" height="21" fill="#a8ccdf" stroke="white" stroke-width="0.6"/>
+<rect x="822" y="247" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="843" y="247" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="864" y="247" width="21" height="21" fill="#377ca3" stroke="white" stroke-width="0.6"/>
+<rect x="780" y="268" width="21" height="21" fill="#a8ccdf" stroke="white" stroke-width="0.6"/>
+<rect x="801" y="268" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="822" y="268" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="843" y="268" width="21" height="21" fill="#377ca3" stroke="white" stroke-width="0.6"/>
+<rect x="864" y="268" width="21" height="21" fill="#377ca3" stroke="white" stroke-width="0.6"/>
+<rect x="780" y="289" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="801" y="289" width="21" height="21" fill="#70a6c2" stroke="white" stroke-width="0.6"/>
+<rect x="822" y="289" width="21" height="21" fill="#377ca3" stroke="white" stroke-width="0.6"/>
+<rect x="843" y="289" width="21" height="21" fill="#377ca3" stroke="white" stroke-width="0.6"/>
+<rect x="864" y="289" width="21" height="21" fill="#377ca3" stroke="white" stroke-width="0.6"/>
+<text x="757" y="343" font-size="23" font-weight="normal" fill="#203444" text-anchor="middle">Gap map + uncertainty</text>
+<path d="M938 234 H1026" fill="none" stroke="#526675" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="1054" y="216" font-size="21" font-weight="normal" fill="#203444" text-anchor="start">Certain and stable, or route complete?</text>
+<text x="1054" y="251" font-size="23" font-weight="normal" fill="#203444" text-anchor="start">No: continue sampling</text>
+<text x="1054" y="287" font-size="23" font-weight="normal" fill="#203444" text-anchor="start">Yes: keep / hold / correct</text>
+<rect x="1053" y="307" width="445" height="44" rx="6" fill="#f1f7f5" stroke="#b8ccc6" stroke-width="1.8"/>
+<text x="1064" y="336" font-size="22" font-weight="normal" fill="#203444" text-anchor="start">If correct: lift → tilt → recontact</text>
+<path d="M1521 244 H1545 V406 H295 V374" fill="none" stroke="#526675" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="770" y="398" font-size="22" font-weight="normal" fill="#203444" text-anchor="middle">Next samples</text>
+<path d="M1500 331 H1570 V451 H158 V374" fill="none" stroke="#526675" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="770" y="443" font-size="22" font-weight="normal" fill="#203444" text-anchor="middle">Check contact again</text>
+</g></svg>

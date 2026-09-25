@@ -1,0 +1,75 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ICRA 2027 working manuscript.
+% Formatting source: official PaperCept ieeeconf package, downloaded 2026-08-23.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[letterpaper,10pt,conference]{ieeeconf}
+
+\IEEEoverridecommandlockouts
+\overrideIEEEmargins
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{url}
+
+\graphicspath{{figures/}}
+
+% Keep unresolved evidence visible while drafting. Remove every \todo before
+% submission; do not use spacing or font-size tricks to meet the page limit.
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{\LARGE \bf
+Self-Supervised Air-Gap Detection and Correction for Robotic Terahertz
+Skin Sensing
+}
+
+% ICRA 2027 uses double-anonymous review.
+\author{Anonymous Authors}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+\begin{abstract}
+Terahertz (THz) sensing is being investigated for non-invasive assessment of
+skin conditions, including skin cancer. The probe window must remain in
+contact with the skin, but curvature and surface irregularities can leave
+air gaps that distort the THz response. Detecting
+these gaps with a complete scan is slow because the probe's internal XY stage
+moves slowly. We use Gaussian process regression to reconstruct a contact
+quality map from sparse measurements acquired by the installed THz sensor,
+without adding sensing hardware. Scanning stops when the predicted contact
+state is sufficiently certain and stable. If a local gap has a reliable
+correction direction, the robot lifts the probe, adjusts its orientation,
+and restores contact before checking again. In experiments on a compliant bed
+surface and two volunteers, the estimated gap fraction decreased in 10 of
+15 corrections (67\%), with six reaching the criterion for adequate contact.
+Scans that stopped early took a median of 35.9~s, 86\% lower than the median
+duration of complete dense scans in the recorded groups.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/03_system}
+\input{sections/04_method}
+\input{sections/05_experiments}
+\input{sections/07_conclusion}
+
+\section*{AI Use Disclosure}
+OpenAI Codex assisted with drafting, language editing, deterministic plotting
+of Figs.~2--6, and cropping and annotation of the original photographs; no
+subject, equipment, interface, or result was synthesized. The authors verified
+all claims, code, figures, and results.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

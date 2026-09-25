@@ -1,0 +1,34 @@
+{
+  "image_processing": "Existing crops and supplied processed images reused; no new rotations or edits.",
+  "photo_pair_order": "Before/after as confirmed by author on 2026-09-07; not asserted to be the same trial as the map pair.",
+  "numerical_inputs_changed": false,
+  "sources": {
+    "/home/xg/Documents/TERABOTICS/24.01.26/T065/_airgap_review/external_photos/Photos/IMG_4129.JPEG": "62858d381ed0be0a5ef7625c27307a58864d35a66d2c943b788eff14b66046aa",
+    "/home/xg/Documents/TERABOTICS/24.01.26/T065/_airgap_review/external_photos/control_endoscope.jpg": "337467a56b17dff347549fb7217e051f940e1c809aafc3a3eb41fe5c58bd5d8e",
+    "/home/xg/Documents/TERABOTICS/24.01.26/T065/_airgap_review/external_photos/control_endoscope_processed.jpg": "6a728c2aee7c4babb55a8c91253332c4fe9d84e8680eedfa7acd889fa03b385e",
+    "/home/xg/Documents/TERABOTICS/hospital_airgap_gp/results/hospital_original_client_comparison/maps/24.01.26__T065__control_1769255821_comparison.npz": "1b9388e1fb20a2f3a9001084ec6369cf293a419de869d80c17e4042a5ac3d3df",
+    "/home/xg/Documents/TERABOTICS/24.01.26/T067/_airgap_review/external_photos/Photos/IMG_4146.JPEG": "13542cfccbb1c37410f7fb444bacffb770ed2da7a60c5a503f627f2cde5e88ca",
+    "/home/xg/Documents/TERABOTICS/24.01.26/T067/_airgap_review/external_photos/ROI_endoscope.jpg": "714bc6a7353a504fd63c7679847d6ba0c14cfa618543ec445e8228354be4628f",
+    "/home/xg/Documents/TERABOTICS/24.01.26/T067/_airgap_review/external_photos/ROI_endoscope_processed.jpg": "2fb990348c2525498eb8a33521fb44558e104d5d16888abf7b66b8e13de12285",
+    "/home/xg/Documents/TERABOTICS/hospital_airgap_gp/results/hospital_original_client_comparison/maps/24.01.26__T067__ROI_1769266892_comparison.npz": "91c6f799e915e9ccbcbfd5a292c1626d812aa38820aba957bce1f2b07ea6b89c",
+    "/home/xg/Documents/TERABOTICS/paper_icra2027_overleaf/figures/setup_background_removed.png": "211cc63b934ee0374022e54c259229c2346bd8cf467a4a02b88e5decae83a5a1",
+    "/home/xg/Downloads/iCloud Photos/IMG_2762.JPEG": "190641495436388f24bb0ba53ef9612d407a33ea9081f14f7ada9d64d39ddda8",
+    "/home/xg/Downloads/iCloud Photos/IMG_2766.JPEG": "9f8aa3eaf269b423c86385758055c9fb27e1eaa5692661ed2cf59a03bd74fb64",
+    "/home/xg/Documents/TERABOTICS/xg2/xg/human_airgap_validation/human_airgap_validation_20260810_152307/trial_001_Sshreeya_air_gap_face/pre_correction/airgap_detection.npz": "d924d8361a188875bd35c053d5a0ed3024b177597b01fa21f483e3a812abdf61",
+    "/home/xg/Documents/TERABOTICS/xg2/xg/human_airgap_validation/human_airgap_validation_20260810_152307/trial_001_Sshreeya_air_gap_face/post_correction/airgap_detection.npz": "22d2f71c8b7442a032d5d35c7bf3307207864bcddd76787067083645c1b09705"
+  },
+  "hospital_replay": [
+    {
+      "curved_forehead_example": true,
+      "original_centroid_offset_mm": 2.0932563125459245,
+      "centroid_shown": false,
+      "gap_probability_sha256": "537eed63a53e9bfe846ef7746ea5b3ccf3523843a471e349cbde5a50c1e976ae"
+    },
+    {
+      "curved_forehead_example": false,
+      "original_centroid_offset_mm": 1.0910247536613993,
+      "centroid_shown": true,
+      "gap_probability_sha256": "8e438eafde94db666e996c4cc265ad263df003c2c32bbf496d725b4521aa31e0"
+    }
+  ]
+}

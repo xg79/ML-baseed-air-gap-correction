@@ -1,0 +1,68 @@
+{
+  "source_commit": "13637f88496010abd48765599a4aea7aa8a57216",
+  "source_commit_date": "2026-09-06T19:05:53+00:00",
+  "style_reference": "/home/xg/Downloads/Xiangyu_TAROS_paper (1).pdf",
+  "style_reference_pages_used": [
+    4,
+    5,
+    6
+  ],
+  "files": {
+    "sections/05_experiments.tex": {
+      "before_sha256": "906a141b6fd234b34f5586c782f5c60131282be42309412f44d748fb6c8a40d0",
+      "proposed_sha256": "63223cc210ea6a3aa66014197b3d0bfdb4cb7875050355d4a85a215726c954eb"
+    },
+    "sections/07_conclusion.tex": {
+      "before_sha256": "6ef4378e96b1c28c0fcdb1dba9dc35406eb7b1ac54567a35c76ce51297f4689a",
+      "proposed_sha256": "1e213534cf3f52e94d0ffdad1e39d032123e1063ab35b97266b328b724cfb85b"
+    }
+  },
+  "unchanged_front_files": {
+    "root.tex": "30c16b2f2879609f61494bbe65a76b9006f36d89caf2f7adf9d6752bebadcd5e",
+    "sections/01_introduction.tex": "502cb7372b9ebd6a6a0d3d2237563fa3cc698be301d0330531f882fa1c6e7049",
+    "sections/03_system.tex": "21419cfb3fd14d78df461767a831091458022e8ee266f3b5c9f9fd7a46a86e48",
+    "sections/04_method.tex": "257368cf5f54cbeae81ec1a13643b9744124ce191c693b6b4bd3780e299bd29d"
+  },
+  "manual_blocks": 6,
+  "optional_conclusion": true,
+  "numeric_recheck": {
+    "airgap_validation": {
+      "n": 7,
+      "improved": 4,
+      "final_adequate": 3,
+      "median_initial_minus_final": 0.06767506613275856,
+      "median_absolute_magnitude": 0.2938847149641819
+    },
+    "human_airgap_validation": {
+      "n": 8,
+      "improved": 6,
+      "final_adequate": 3,
+      "median_initial_minus_final": 0.23349059574978595,
+      "median_absolute_magnitude": 0.23349059574978595
+    }
+  },
+  "checks": [
+    "source revision and clean checkout",
+    "references",
+    "unique labels",
+    "citation keys",
+    "LaTeX environment balance",
+    "figure files",
+    "same experiment figure assets and labels",
+    "ethics unchanged",
+    "git apply --check",
+    "signed reduction recomputed from original CSVs"
+  ],
+  "overleaf_writes": false,
+  "compilation": {
+    "status": "passed",
+    "engine": "Tectonic 0.16.8",
+    "driver": "preview_source/preview_driver.tex",
+    "pdf": "preview_source/preview_driver.pdf",
+    "pages": 10,
+    "unresolved_references": false,
+    "overfull_warnings": false,
+    "remaining_warnings": ["Underfull vbox", "caption unknown document class"],
+    "preview_font_encoding": "T1; wrapper only; original root.tex unchanged"
+  }
+}

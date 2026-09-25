@@ -1,0 +1,79 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Robotic terahertz (THz) scanning is being developed for non-invasive skin
+assessment, using the sensitivity of THz signals to tissue water content
+\cite{Young2025InVivo,Young2025PicoBotImaging}. The robot holds a probe
+against the skin while measurements are collected through a flat quartz
+window. Force control helps maintain this contact, but does not ensure that
+the skin touches the whole window. Surface curvature, pose error and tissue
+deformation can leave air gaps even when the applied force is stable.
+These gaps change the reflected THz signal and can obscure the tissue
+response~\cite{Karimi2025AirGaps}. Reliable scanning therefore requires
+feedback about contact across the window, as well as control of the force.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/contact_concept.pdf}
+    \caption{Conceptual view of the contact problem and proposed response.
+    (a) After camera-based positioning and initial contact, a stable normal
+    force can coexist with a gap under the window. (b) Sparse THz samples
+    provide a contact prediction and its uncertainty. (c) A reliable gap
+    estimate guides correction after lifting, followed by another contact
+    check. The contact map is schematic; measured examples appear in
+    Figs.~\ref{fig:gp} and~\ref{fig:human}.}
+    \label{fig:setup}
+\end{figure}
+
+The difficulty is that this contact information is not immediately available.
+A camera estimates the surface before contact, whereas its shape can change
+under the probe. Force measurements describe the overall interaction, but
+do not directly reveal the spatial extent of a gap. The THz sensor can
+provide local contact information from the difference between its air and
+tissue responses. However, its internal XY stage must move the measurement
+spot across the window to build a map. Waiting for a complete map before
+every correction makes the contact check slow. This raises the question
+addressed here: \emph{can a robot decide whether and how to correct probe
+contact before it has scanned the whole interface?}
+
+Previous work provides parts of this capability. PicoBot uses camera-based
+positioning and force control to stabilise THz measurements on skin
+\cite{Dogra2025PicoBot}. In robotic ultrasound, force measurements and image
+confidence have been used to adjust probe orientation
+\cite{Jiang2021ForcePositioning,Chatelain2017Confidence,Jiang2020NormalPositioning}.
+These studies motivate using sensing quality as feedback for contact.
+For our THz probe, the spatial map itself takes time to acquire, so the
+robot must also decide how much sensing is needed before it moves.
+Prediction offers one way to reduce acquisition. For example, Rajani et al.
+used predictions of scene dynamics to guide optical coherence tomography
+(OCT) scanning~\cite{Rajani2025AdaptiveOCT}. Here the desired output is a
+contact decision and a probe adjustment from a partially measured interface.
+
+We use local spatial correlation to make that decision. A gap occupies an
+area of the window, and neighbouring THz measurements can describe the same
+opening. Gaussian process (GP) regression provides both a prediction between
+these measurements and an estimate of its uncertainty
+\cite{Rasmussen2006GPML}. This is useful because a predicted gap alone is
+not enough to justify moving a probe against a person: the robot also needs
+to check whether its location remains stable as measurements arrive.
+GPs have been used to select informative measurements and sensing paths
+\cite{Krause2008SensorPlacement,Marchant2014PathPlanning}. Our implementation
+uses a fixed sparse path and updates the stopping decision along it.
+
+The proposed contact check predicts amplitude and phase from the THz samples
+collected so far. A transverse force response supplies an initial direction
+when it passes reliability checks; otherwise prediction uses THz data alone.
+This choice accounts for weak contact cues and disturbances from the probe
+cables and optical fibres (Fig.~\ref{fig:hardware}). Scanning stops when
+the contact decision is sufficiently certain and stable. If the map gives
+a reliable correction direction, the robot lifts the probe, applies a small
+tilt and restores contact before checking again.
+
+The contribution is a contact assessment and correction procedure that
+connects partial THz measurements to both sensing and motion decisions
+(Fig.~\ref{fig:setup}). We evaluate whether it can shorten the contact
+check while retaining useful gap localisation, and whether the resulting
+rotations improve contact. Separate tests on a compliant planar surface
+and on three volunteers compare predicted gap locations and final contact
+with complete THz scans. This evaluates the complete procedure, including
+its transfer from a simple training surface to curved skin.

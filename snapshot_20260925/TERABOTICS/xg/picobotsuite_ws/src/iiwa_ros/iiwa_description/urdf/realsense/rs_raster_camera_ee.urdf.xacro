@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<robot name="realsense2_camera" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="use_nominal_extrinsics" default="false" />
+  <xacro:include filename="$(find iiwa_description)/urdf/realsense/_d435.urdf.xacro"/>
+
+  <!-- <xacro:sensor_d435 parent="tool_link" use_nominal_extrinsics="$(arg use_nominal_extrinsics)" name="camera">
+    <origin xyz="-0.0 -0.1 0.013" rpy="0 -1.57 1.57"/>
+  </xacro:sensor_d435> -->
+  
+ <!-- version3 picobot -->
+  <xacro:sensor_d435 parent="iiwa_link_ee" use_nominal_extrinsics="$(arg use_nominal_extrinsics)" name="camera">
+    <!-- <origin xyz="0.0 0.112 0.2415" rpy="0 -1.57 -1.57"/> -->  <!-- version3 -->
+    <origin xyz="0.0 0.1125 0.2125" rpy="0 -1.57 -1.57"/> <!-- version4 picobot -->
+  </xacro:sensor_d435>
+</robot>

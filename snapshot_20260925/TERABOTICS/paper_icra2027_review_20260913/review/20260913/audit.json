@@ -1,0 +1,30 @@
+{
+  "base": "69a371016d978d75adfe95911c11302eaa4aed71",
+  "word_counts_including_tex": {
+    "sections/01_introduction.tex": {
+      "before_whitespace_tokens": 782,
+      "after_whitespace_tokens": 804
+    },
+    "sections/04_methods.tex": {
+      "before_whitespace_tokens": 1293,
+      "after_whitespace_tokens": 1287
+    },
+    "sections/05_experiments.tex": {
+      "before_whitespace_tokens": 2587,
+      "after_whitespace_tokens": 1718
+    },
+    "sections/06_discussion.tex": {
+      "before_whitespace_tokens": 569,
+      "after_whitespace_tokens": 583
+    },
+    "sections/07_conclusion.tex": {
+      "before_whitespace_tokens": 198,
+      "after_whitespace_tokens": 199
+    }
+  },
+  "checks": "passed",
+  "pages": {
+    "before": 10,
+    "after": 9
+  }
+}

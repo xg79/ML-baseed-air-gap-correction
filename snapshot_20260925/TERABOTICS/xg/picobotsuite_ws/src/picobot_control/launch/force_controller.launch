@@ -1,0 +1,40 @@
+<launch>
+    <arg name="desired_force" default="3.0"/>
+    <arg name="auto_ramp_force" default="false"/>
+    <arg name="ramp_start_force" default="0.0"/>
+    <arg name="ramp_max_force" default="3.0"/>
+    <arg name="force_ramp_rate" default="0.2"/>
+    <arg name="max_dZ" default="0.0002"/>
+    <arg name="max_travel_m" default="0.12"/>
+    <arg name="orientation_mode" default="0"/>
+    <arg name="enable_thz_orientation" default="false"/>
+
+  <!-- <node
+    pkg="picobot_control"
+    type="force_controller"
+    name="force_controller"
+    output="screen"  /> -->
+
+    <!-- <node
+    pkg="rqt_reconfigure"
+    type="rqt_reconfigure"
+    name="rqt_reconfigure"
+    output="screen"  /> -->
+
+
+    <node pkg="picobot_control" type="force_controller" name="force_controller" output="screen">
+      <rosparam file="$(find picobot_control)/cfg/force_controller.yaml" command="load"/>
+      <param name="desired_force" value="$(arg desired_force)"/>
+      <param name="auto_ramp_force" value="$(arg auto_ramp_force)"/>
+      <param name="ramp_start_force" value="$(arg ramp_start_force)"/>
+      <param name="ramp_max_force" value="$(arg ramp_max_force)"/>
+      <param name="force_ramp_rate" value="$(arg force_ramp_rate)"/>
+      <param name="max_dZ" value="$(arg max_dZ)"/>
+      <param name="max_travel_m" value="$(arg max_travel_m)"/>
+      <param name="orientation_mode" value="$(arg orientation_mode)"/>
+      <param name="enable_thz_orientation" value="$(arg enable_thz_orientation)"/>
+    </node>
+
+
+
+</launch>

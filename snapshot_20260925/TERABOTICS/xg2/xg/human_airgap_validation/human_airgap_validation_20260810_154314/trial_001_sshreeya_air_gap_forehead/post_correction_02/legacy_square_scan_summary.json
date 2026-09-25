@@ -1,0 +1,18 @@
+{
+  "data_file": "/home/picobothz/Recordings/human_airgap_validation/human_airgap_validation_20260810_154314/trial_001_sshreeya_air_gap_forehead/post_correction_02/legacy_square_scan.npz",
+  "legacy_air_count": 95,
+  "legacy_air_fraction": 0.30844155844155846,
+  "legacy_air_gap_centroid_mm": [
+    0.17783052631578963,
+    -6.510775789473683
+  ],
+  "legacy_air_gap_detected": true,
+  "processing_source": "/home/picobothz/Videos/air_gap_client_original.py",
+  "reference_source": "/home/picobothz/Recordings/human_airgap_validation/human_airgap_validation_20260810_154314/trial_001_sshreeya_air_gap_forehead/post_correction_02/airgap_detection.npz",
+  "returned_home": true,
+  "sample_count": 308,
+  "scan_completed_wall": 1786373393.6524274,
+  "scan_duration_s": 33.77970600128174,
+  "scan_mode": "client_original_no_gp_square",
+  "scan_started_wall": 1786373359.8727214
+}

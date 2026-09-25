@@ -1,0 +1,14 @@
+<launch>
+  <arg name="config" default="$(find picobot_experiments)/config/angle_force_thz_sweep.yaml"/>
+  <arg name="dry_run" default="false"/>
+  <arg name="single_angle_deg" default="-1"/>
+
+  <rosparam command="load" file="$(arg config)" ns="angle_force_thz_sweep"/>
+  <param name="angle_force_thz_sweep/dry_run" value="$(arg dry_run)"/>
+  <param name="angle_force_thz_sweep/single_angle_deg" value="$(arg single_angle_deg)"/>
+
+  <node pkg="picobot_experiments"
+        type="angle_force_thz_sweep.py"
+        name="angle_force_thz_sweep"
+        output="screen"/>
+</launch>

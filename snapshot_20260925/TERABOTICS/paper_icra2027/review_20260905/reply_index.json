@@ -1,0 +1,416 @@
+[
+  {
+    "number": 1,
+    "thread_id": "6a971ab272472f4e6c000001",
+    "blocks": [
+      "A1"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "The abstract now starts with skin curvature and surface irregularities as the cause of residual contact gaps. I have removed the comparison with additional distance and contact imaging sensors and framed the question around obtaining contact feedback before a complete scan.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 2,
+    "thread_id": "6a971bc126debd3f02000001",
+    "blocks": [
+      "A1",
+      "I3",
+      "I5"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have made the technical contribution explicit: GP regression predicts the spatial contact field, its uncertainty and decision stability determine early stopping, and the estimated gap direction guides robot orientation correction.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 3,
+    "thread_id": "6a971c5ded95a027ec000001",
+    "blocks": [
+      "A1",
+      "I1"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "中等",
+    "reply": "I have added that residual gaps distort the measured THz response and can degrade image quality or confound its interpretation.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 4,
+    "thread_id": "6a971cbfa812b6707a000001",
+    "blocks": [
+      "A1",
+      "I5"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "待核对",
+    "reply": "I agree that the abstract should focus on the method and findings. I have removed the platform integration sentence there and described previous work through citations in the main text. The submission version will also need a separate check of identifying text, figures, and study details under the RAS double-anonymous rules.",
+    "note": "高亮丢失。可能针对摘要平台句、身份信息或其他内容。A1 只能处理摘要措辞，不能算完成匿名审查。请核对高亮；不要把本条标为 fully addressed。",
+    "posted": false
+  },
+  {
+    "number": 5,
+    "thread_id": "6a98524f1bdb6574c2000001",
+    "blocks": [
+      "A1",
+      "I1",
+      "E3"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have replaced 'footprint' with 'probe window' or 'interface between the window and skin', depending on the sentence, and added a pointer to the quartz window in Fig. 1(b).",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 6,
+    "thread_id": "6a98528fae9c9c3c2d000001",
+    "blocks": [
+      "A1"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "待核对",
+    "reply": "I have removed the additional-sensor comparison and the platform integration detail from the abstract so that it focuses on the problem, GP method, and results.",
+    "note": "高亮丢失，无法知道应移入 discussion 的究竟是哪一句。下面回复只适用于高亮指向额外传感器比较/平台整合时；如果指向其他内容，先不发送。",
+    "posted": false
+  },
+  {
+    "number": 7,
+    "thread_id": "6a9852bdae33cc2089000001",
+    "blocks": [
+      "A1",
+      "I4",
+      "S2"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have rewritten the sequence explicitly: establish contact, perform a sparse THz scan, estimate the gap, lift and tilt the probe when a reliable local direction is available, restore contact force, and reassess contact. I have also removed the undefined phrase 'supported correction'.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 8,
+    "thread_id": "6a98535e12287922b0000001",
+    "blocks": [
+      "A1",
+      "E4"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have simplified the abstract to report the scan-time reduction and its practical meaning: a shorter delay before contact assessment and correction. The 86% figure compares recorded median scan durations. I have not converted this into patients per session because total examination time was not measured.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 9,
+    "thread_id": "6a985ea7cfb12d4211000001",
+    "blocks": [
+      "I1"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have defined the flat quartz window at its first introduction and explicitly referred the reader to Fig. 1(b), where the window is labelled.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 10,
+    "thread_id": "6a985efeee36902a55000001",
+    "blocks": [
+      "I2",
+      "S1"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have clarified that this is the force and torque feedback available on the robot. I now explain how axial force establishes and maintains contact, cite ultrasound work combining image confidence and force measurements for orientation control, and distinguish the sequential spatial acquisition required by our THz stage.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 11,
+    "thread_id": "6a9864b0eb2d4060f4000001",
+    "blocks": [
+      "I3",
+      "E4"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have explained the delay directly: waiting for a complete scan postpones gap identification, and correction requires a new measurement at the adjusted pose. This motivates assessing contact and deciding on correction earlier.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 12,
+    "thread_id": "6a9864e5ff667f6f11000001",
+    "blocks": [
+      "A1",
+      "I3"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "Gaussian process (GP) is now expanded at first use in the abstract and again at first use in the main text.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 13,
+    "thread_id": "6a9865000ba5094a26000001",
+    "blocks": [
+      "I3"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I now state directly that we formulate contact mapping as a spatial prediction problem using GP regression, and explain the local correlation that makes this prediction possible.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 14,
+    "thread_id": "6a986513db58904cdc000001",
+    "blocks": [
+      "I3"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "待核对",
+    "reply": "I have rewritten the transition to state the spatial prediction problem and explain how GP prediction supports both early stopping and probe orientation correction. Could you confirm whether this addresses the phrase you marked?",
+    "note": "只有问号，没有可恢复的对象。建议在原线程用下面回复确认；不能把 I3 推断成确定答案。",
+    "posted": false
+  },
+  {
+    "number": 15,
+    "thread_id": "6a98653dd28dac3a7f000001",
+    "blocks": [
+      "I4",
+      "M2"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have introduced amplitude and phase as complementary indicators of an air gap before describing the two GPs and their combined contact estimate.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 16,
+    "thread_id": "6a986a4a0c966b3aaa000001",
+    "blocks": [
+      "I4",
+      "S2",
+      "S3",
+      "M8"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have made the stopping logic explicit in the overview: the GP uncertainty bounds are used together with stability of the contact state and gap direction to decide when scanning can stop. The numerical conditions remain in the Methods section.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 17,
+    "thread_id": "6a986a78a2518b6378000001",
+    "blocks": [
+      "A1",
+      "I4",
+      "S3"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have standardized the overall action as 'probe orientation correction' and described lifting, tilting, and restoring contact force as its steps. Lifting is needed to avoid sliding the loaded window over skin; force regulation is the separate step that restores and maintains the contact load.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 18,
+    "thread_id": "6a986ad6cee4172538000001",
+    "blocks": [
+      "I5",
+      "M1"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have rewritten the contribution around the robot decisions enabled by the method: when to stop the stage and how to correct probe orientation from incomplete THz measurements. The markerless initializer is retained as a short secondary contribution.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 19,
+    "thread_id": "6a99ae258da5cf1fc4000001",
+    "blocks": [
+      "S1",
+      "S6"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "待核对",
+    "reply": "Here I mean the measured force and torque at the probe, so I have replaced 'wrench feedback' with 'force and torque feedback'. The target pose computation and coordinate transformation are described separately.",
+    "note": "只有 kinematics 提问，没有高亮。下面回复适用于指向 wrench feedback 的情况；若指向三维姿态生成，改用下方备用回复。",
+    "posted": false
+  },
+  {
+    "number": 20,
+    "thread_id": "6a99ae6d53ce5f2766000001",
+    "blocks": [
+      "S1",
+      "S2",
+      "M3"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have replaced 'complete acquisition' with 'measurement procedure' for the overall workflow. I now use 'complete dense scan' for the full zig-zag, 'sparse scan' for the shorter diagnostic path, and 'scan prefix' for the part acquired so far. The workflow description explicitly includes early stopping.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 21,
+    "thread_id": "6a99af478617df194f000001",
+    "blocks": [
+      "S1",
+      "S2"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have defined this as the axial contact force maintained by the existing robot force controller after initial contact. The text now gives its direction and selected operating range before introducing THz contact assessment.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 22,
+    "thread_id": "6a99af6b4d583d66c7000001",
+    "blocks": [
+      "S3",
+      "S4"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have replaced the standalone 'upper lane' wording with the named markerless pose initialization step in Fig. 2. The caption now explicitly refers to the top and bottom rows of that figure.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 23,
+    "thread_id": "6a99afb110f17427c1000001",
+    "blocks": [
+      "I5",
+      "S5"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "中等",
+    "reply": "I have replaced 'earlier' with 'previously reported' and kept the reference immediately next to the method being discussed.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 24,
+    "thread_id": "6a99afd924ab163049000001",
+    "blocks": [
+      "A1",
+      "I4",
+      "S2"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have removed 'supported gap' from the introductory workflow. The text now says that a local gap requires a reliable correction direction. The precise definition of measurement support is introduced later, together with the GP decision rule.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 25,
+    "thread_id": "6a99b01524a0323af6000001",
+    "blocks": [
+      "I3",
+      "S6"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have made the problem statement explicit: complete spatial scans are slow, and axial force alone does not provide the gap location needed for probe positioning. The method seeks enough contact information to stop scanning and select a bounded orientation correction.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 26,
+    "thread_id": "6a99b0569da60a01d4000001",
+    "blocks": [
+      "S6",
+      "M1"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "中等",
+    "reply": "I have marked the start of the proposed method with a Methods section and grouped the THz features, sparse path, GP kernel optimization, early stopping, and correction under it. The preceding section now defines the platform, initialization, and problem inputs.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 27,
+    "thread_id": "6a99b07ed934de73ce000001",
+    "blocks": [
+      "M3",
+      "M4",
+      "E1"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have moved the existing scanning-path figure to the Methods section and cited it when the patterns are first introduced. The caption distinguishes the 200-mm candidate-path comparison from the final 80-mm deployed path.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 28,
+    "thread_id": "6a99b09cf3d20325c9000001",
+    "blocks": [
+      "M3",
+      "M5",
+      "E4"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have standardized the scan terminology and defined it at the start of the path subsection. In particular, a complete dense scan and completion of the shorter sparse path are now named separately, so the early-stopping comparison is clear.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 29,
+    "thread_id": "6a99b0caafa84a53d7000001",
+    "blocks": [
+      "M3",
+      "M4",
+      "M5"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "待核对",
+    "reply": "I have rewritten this passage to describe the actual stage path, what its length measures, how candidate paths were compared, and how the final shorter path was obtained.",
+    "note": "Unclear 没有对象。按相邻评论推测位于路径长度/选择段；请核对后再用下面回复。",
+    "posted": false
+  },
+  {
+    "number": 30,
+    "thread_id": "6a99b10ffbca585e7c000001",
+    "blocks": [
+      "M4",
+      "M6",
+      "M7",
+      "E2"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "较高",
+    "reply": "I have replaced the loose 'GP fitting' description with 'GP kernel optimization' for the training stage. I also explain separately that deployment uses the learned kernels for GP regression as new measurements arrive.",
+    "note": "",
+    "posted": false
+  },
+  {
+    "number": 31,
+    "thread_id": "6a99b13f02b13266a7000001",
+    "blocks": [
+      "M2",
+      "M3",
+      "M5",
+      "M6",
+      "M7"
+    ],
+    "anchor_status": "inferred; export has no anchors",
+    "confidence": "待核对",
+    "reply": "I have simplified the subsection names and introduced each quantity through its physical meaning before using the term. The training description now starts with sparse inputs and withheld dense measurements, followed by the definition of self-supervised kernel optimization.",
+    "note": "SO MANY TERMS 没有对象。按顺序推测涉及方法开头/路线/训练；替换包已有统一简化，但请核对实际高亮。",
+    "posted": false
+  }
+]

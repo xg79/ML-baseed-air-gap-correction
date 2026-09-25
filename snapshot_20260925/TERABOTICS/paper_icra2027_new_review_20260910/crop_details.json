@@ -1,0 +1,16 @@
+{
+  "original_page": [
+    0.0,
+    0.0,
+    960.0,
+    540.0
+  ],
+  "cropped_box": [
+    0.0,
+    60.5,
+    852.0,
+    421.5
+  ],
+  "padding_pt": 5.0,
+  "method": "native PDF CropBox; no image resampling"
+}

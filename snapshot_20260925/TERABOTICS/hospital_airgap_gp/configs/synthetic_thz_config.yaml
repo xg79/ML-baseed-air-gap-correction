@@ -1,0 +1,78 @@
+calibration:
+  path: 26.04.25/T030/calibration.npz
+  trace_index_for_noise: 1000
+
+optics:
+  incidence_angle_deg: 8.8
+  quartz_thickness_m: 0.002059
+  processing_band_thz:
+    - 0.15
+    - 1.20
+  spot_fwhm_mm_at_reference: 3.0
+  spot_reference_frequency: calibration_power_weighted
+  spot_frequency_scaling: inverse_frequency
+  spot_frequency_bins: 16
+
+skin_profiles:
+  count: 10
+  H0_range:
+    - 0.15
+    - 0.35
+  H1_range:
+    - 0.50
+    - 0.70
+  H2_range:
+    - 0.60
+    - 0.80
+  d0_um_range:
+    - 20.0
+    - 50.0
+  d1_um_range:
+    - 70.0
+    - 100.0
+  dry_H0_range:
+    - 0.05
+    - 0.15
+
+air_gap:
+  library_min_um: 0.0
+  library_max_um: 2000.0
+  library_step_um: 25.0
+  visible_max_mm_choices:
+    - 0.50
+    - 0.75
+    - 1.00
+    - 1.50
+    - 2.00
+  sensitivity_max_mm_choices:
+    - 0.05
+    - 0.10
+    - 0.20
+
+field:
+  width_mm: 22.0
+  height_mm: 21.0
+  grid_spacing_mm: 0.5
+
+routes:
+  zigzag_passes: 12
+  spiral_pitch_mm: 1.91
+  path_sample_spacing_mm: 0.5
+  checkpoint_step_mm: 25.0
+
+dataset:
+  random_seed: 20260723
+  scenario_count: 160
+  train_fraction: 0.60
+  validation_fraction: 0.20
+  waveform_examples_per_scenario: 8
+  spectral_feature_frequencies: 32
+  spectral_noise_scale: 1.0
+
+gp:
+  max_observations: 192
+  lengthscale_x: 0.20
+  lengthscale_y: 0.20
+  signal_std: 1.0
+  noise_std: 0.08
+  optimize_kernel: false

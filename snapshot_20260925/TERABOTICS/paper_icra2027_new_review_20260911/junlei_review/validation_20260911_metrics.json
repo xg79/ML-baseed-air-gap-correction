@@ -1,0 +1,89 @@
+{
+  "source_status": "Summary data supplied by the experimenter; not re-extracted from raw acquisition files.",
+  "seconds_per_mm": 0.6346153846153846,
+  "bed_offset": {
+    "n": 17,
+    "mean": 1.4352941176470588,
+    "sample_sd": 0.9306860214853532,
+    "median": 1.4,
+    "min": 0.2,
+    "max": 3.4
+  },
+  "human_offset": {
+    "n": 11,
+    "mean": 1.2545454545454546,
+    "sample_sd": 0.7878624706935042,
+    "median": 1.1,
+    "min": 0.2,
+    "max": 2.6
+  },
+  "bed_final_gap_percent": {
+    "n": 17,
+    "mean": 0.6647058823529413,
+    "sample_sd": 1.293706485485883,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 4.0
+  },
+  "bed_zero_final_gap_count": 13,
+  "human_initial_gap_percent": {
+    "n": 11,
+    "mean": 22.0,
+    "sample_sd": 9.787747442593725,
+    "median": 20.0,
+    "min": 9.0,
+    "max": 43.0
+  },
+  "human_final_gap_percent": {
+    "n": 11,
+    "mean": 1.1818181818181819,
+    "sample_sd": 3.919647479510927,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 13.0
+  },
+  "human_zero_final_gap_count": 10,
+  "human_final_below_5_count": 10,
+  "human_final_below_5_percent": 90.9090909090909,
+  "human_executed_rotations": 12,
+  "human_mean_reduction_percentage_points": 20.818181818181817,
+  "bed_early_stop_percent": 76.0,
+  "human_early_stop_percent": 83.33333333333333,
+  "bed_all_travel": {
+    "n": 25,
+    "mean": 67.0,
+    "sample_sd": 10.63014581273465,
+    "median": 66.0,
+    "min": 51.0,
+    "max": 80.0
+  },
+  "bed_early_travel": {
+    "n": 19,
+    "mean": 62.89473684210526,
+    "sample_sd": 8.74893477225215,
+    "median": 59.0,
+    "min": 51.0,
+    "max": 79.0
+  },
+  "human_all_mean_travel_mm": 61.666666666666664,
+  "human_early_mean_travel_mm": 58,
+  "times_s": {
+    "square_estimate": 47.59615384615385,
+    "full_gp_route_estimate": 50.76923076923077,
+    "bed_all_estimate": 42.51923076923077,
+    "bed_early_estimate": 39.91396761133603,
+    "human_all_estimate": 39.13461538461538,
+    "human_early_estimate": 36.80769230769231,
+    "dense_measured_mean": 252.9
+  },
+  "bed_reduction_percent": {
+    "vs_full_gp_route": 16.249999999999996,
+    "vs_square": 10.666666666666668,
+    "estimated_time_vs_measured_dense_mean": 83.18733461082215
+  },
+  "human_reduction_percent": {
+    "vs_full_gp_route": 22.916666666666675,
+    "vs_square": 17.777777777777782,
+    "estimated_time_vs_measured_dense_mean": 84.52565623384129
+  }
+}

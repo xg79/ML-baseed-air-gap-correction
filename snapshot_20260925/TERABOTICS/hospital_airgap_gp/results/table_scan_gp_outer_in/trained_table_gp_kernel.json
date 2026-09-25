@@ -1,0 +1,99 @@
+{
+  "artifact_version": 1,
+  "artifact_name": "table_scan_amplitude_phase_matern52",
+  "artifact_type": "shared_gp_kernel_hyperparameters",
+  "contains_fitted_weights": false,
+  "training": {
+    "scan_count": 13,
+    "input_groups": [
+      "/home/xg/Documents/TERABOTICS/table_scan",
+      "/home/xg/Documents/TERABOTICS/table_scan2"
+    ],
+    "preprocessing_order": "raw_waveform_spatial_interpolation_then_original_client_features",
+    "surface_grid_spacing_mm": 0.5,
+    "training_grid_size": 17,
+    "kernel": "isotropic_matern_5_2",
+    "known_measured_tilt_direction": "image_-Y_only",
+    "rotation_augmentation_deg": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "rotation_copy_count_per_scan": 4,
+    "rotation_augmentation_note": "Deterministic symmetry augmentation; not independent physical acquisitions",
+    "optimize_kernel": true,
+    "optimizer_maxiter": 80,
+    "optimizer_restarts": 3,
+    "validation": "leave_one_scan_out"
+  },
+  "features": {
+    "amplitude_error_log": "log(sqrt(mean((abs(impedance_response)-1)^2)))",
+    "phase_error_log": "log(sqrt(mean(angle(impedance_response)^2)))",
+    "base_threshold": -1.5,
+    "air_rule": "amplitude_error_log <= base_threshold OR phase_error_log <= base_threshold"
+  },
+  "kernels": {
+    "amplitude_error_log": {
+      "feature": "amplitude_error_log",
+      "lengthscale_x": 0.13338675238824235,
+      "lengthscale_y": 0.13338675238824235,
+      "signal_std": 1.0822955226695798,
+      "noise_std": 0.26058414150037473,
+      "lengthscale_x_mm": 2.934508552541332,
+      "lengthscale_y_mm": 2.934508552541332,
+      "kernel": "isotropic_matern_5_2",
+      "rotation_augmentation_deg": "0;90;180;270",
+      "rotation_copy_count_per_scan": 4,
+      "optimizer_success": true,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "optimized_nll": 8278.556025736956,
+      "fixed_nll": 33349.52558185367,
+      "nll_improvement": 25070.96955611671,
+      "optimized_nll_per_target_value": 0.7075688910886287,
+      "fixed_nll_per_target_value": 2.8503868018678347,
+      "nll_improvement_per_target_value": 2.142817910779206,
+      "training_scan_count": 13,
+      "augmented_surface_count": 52,
+      "training_point_count_per_scan": 225,
+      "optimizer_evaluations": 56,
+      "optimize_kernel": true
+    },
+    "phase_error_log": {
+      "feature": "phase_error_log",
+      "lengthscale_x": 0.1912955284564132,
+      "lengthscale_y": 0.1912955284564132,
+      "signal_std": 0.9655224605087396,
+      "noise_std": 0.3316176464571621,
+      "lengthscale_x_mm": 4.20850162604109,
+      "lengthscale_y_mm": 4.20850162604109,
+      "kernel": "isotropic_matern_5_2",
+      "rotation_augmentation_deg": "0;90;180;270",
+      "rotation_copy_count_per_scan": 4,
+      "optimizer_success": true,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "optimized_nll": 7547.8032026440715,
+      "fixed_nll": 34142.47265428117,
+      "nll_improvement": 26594.6694516371,
+      "optimized_nll_per_target_value": 0.6451113848413736,
+      "fixed_nll_per_target_value": 2.9181600559214673,
+      "nll_improvement_per_target_value": 2.273048671080094,
+      "training_scan_count": 13,
+      "augmented_surface_count": 52,
+      "training_point_count_per_scan": 225,
+      "optimizer_evaluations": 56,
+      "optimize_kernel": true
+    }
+  },
+  "online_prediction": {
+    "optimize_kernel_online": false,
+    "pitch_mm": 4.0,
+    "route": "continuous_rectangular_outer_in",
+    "route_spacing_mm": 0.5,
+    "checkpoint_step_mm": 25.0,
+    "max_observations": 192,
+    "air_probability": "1-(1-P_amplitude_air)*(1-P_phase_air)",
+    "feature_gp_independence_assumption": true
+  },
+  "research_status": "retrospective_table_scan_replay_not_robot_validated"
+}

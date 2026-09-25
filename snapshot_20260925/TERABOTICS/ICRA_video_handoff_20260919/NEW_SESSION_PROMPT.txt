@@ -1,0 +1,7 @@
+这是我之前机器人THz air-gap项目的交接包。论文我已提交，接下来准备ICRA accompanying video，不要默认重写论文。
+
+请先阅读START_HERE.md、PROJECT_MEMORY.md、RESULTS_AND_PROVENANCE.md、VIDEO_HANDOFF.md和ASSETS_AND_PATHS.md。这不是完整聊天记录，但整理了已确认方法、数据和容易混淆的历史更正。
+
+特别注意：cdf07ac只是另一台电脑最后同步的论文版本，不一定是实际提交稿；不要把早期医院/markerless工作恢复成当前论文主贡献。完整80mm结果以作者最后确认的曲线端点为准。人体是10/11修正至good contact，另一次43%→13%后hold，不是11/11成功。不能编造数据、实拍或同步关系。
+
+先核对VIDEO_HANDOFF中的AI和匿名政策要求，再确认允许的协作范围。未经许可不要处理正在审稿的保密内容、登录远端、改论文、push或上传视频。先告诉我你理解的研究故事、可用素材和缺哪些素材，再在允许范围内帮我安排视频。文字要自然简洁，少术语，逻辑连贯。原始视频和最终稿我会按需另行提供。

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=PicoBot_GUI
+Icon=/home/picobothz/Pictures/kuka.jpg
+Exec=/home/picobothz/picobotsuite_ws/src/ros_api/start.sh"
+Terminal=true
+Type=Application

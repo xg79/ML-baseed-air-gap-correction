@@ -1,0 +1,18 @@
+<launch>
+  <arg name="file" default="experiment"/>
+  <arg name="record_pointcloud" default="false"/>
+  <arg name="record_realsense_images" default="false"/>
+  <arg name="stop_after_contact_s" default="10.0"/>
+  <arg name="max_duration_s" default="45.0"/>
+  <node pkg="picobot_experiments"
+        type="experiment_bag_recorder.py"
+        name="experiment_bag_recorder"
+        output="screen">
+    <param name="file" value="$(arg file)"/>
+    <param name="record_pointcloud" value="$(arg record_pointcloud)"/>
+    <param name="record_realsense_images"
+           value="$(arg record_realsense_images)"/>
+    <param name="stop_after_contact_s" value="$(arg stop_after_contact_s)"/>
+    <param name="max_duration_s" value="$(arg max_duration_s)"/>
+  </node>
+</launch>

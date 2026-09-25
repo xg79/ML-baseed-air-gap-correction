@@ -1,0 +1,27 @@
+\section{Related Work}
+
+Contact estimation is used in several areas of robotics. Camurri et al.
+estimated contact probabilities and detected impacts for quadruped state
+estimation~\cite{Camurri2017Contact}. Learning methods can also represent
+contact behaviour: ContactNets learns contact geometry and dynamics from
+observed motion~\cite{Pfrommer2021ContactNets}. These methods address contact
+states or mechanical interactions. Our task is to estimate where a probe
+window is separated from a compliant surface using a small number of THz
+samples. We choose GP regression because it provides an explicit spatial
+model and prediction uncertainty~\cite{Rasmussen2006GPML}. Its kernel
+parameters can be learned from dense scans of a repeatable surface, without
+requiring manually labelled contact maps for every training scan.
+
+In medical robotics, contact feedback has been used to improve ultrasound
+probe positioning. Jiang et al. estimated the surface normal from force
+measurements collected during two probe rotations
+\cite{Jiang2021ForcePositioning}. Other methods combine force control with
+image confidence to adjust the probe orientation
+\cite{Chatelain2017Confidence,Jiang2020NormalPositioning}.
+We also tested whether the force measured during initial contact could
+indicate an air gap. It sometimes provided a useful direction, but did not
+consistently locate the gap or describe its extent. We therefore use force
+as an initial directional cue and update the contact estimate with THz
+measurements. Unlike an ultrasound image acquired as a frame, the spatial
+THz map is built through stage motion. Deciding when enough of this map has
+been measured is central to reducing the delay before robot correction.

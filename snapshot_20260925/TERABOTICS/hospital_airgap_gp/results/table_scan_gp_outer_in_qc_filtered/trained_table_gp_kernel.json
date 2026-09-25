@@ -1,0 +1,108 @@
+{
+  "artifact_version": 1,
+  "artifact_name": "table_scan_amplitude_phase_matern52",
+  "artifact_type": "shared_gp_kernel_hyperparameters",
+  "contains_fitted_weights": false,
+  "training": {
+    "scan_count": 10,
+    "available_complete_scan_count": 13,
+    "quality_excluded_scan_count": 3,
+    "quality_exclusion_manifest": "/home/xg/Documents/TERABOTICS/hospital_airgap_gp/configs/table_scan_exclusions.json",
+    "quality_excluded_scan_ids": [
+      "table_scan2/plane_x_000deg_20260805_161831_thz",
+      "table_scan2/plane_x_004deg_20260805_162359_thz",
+      "table_scan2/plane_x_008deg_20260805_162927_thz"
+    ],
+    "input_groups": [
+      "/home/xg/Documents/TERABOTICS/table_scan",
+      "/home/xg/Documents/TERABOTICS/table_scan2"
+    ],
+    "preprocessing_order": "raw_waveform_spatial_interpolation_then_original_client_features",
+    "surface_grid_spacing_mm": 0.5,
+    "training_grid_size": 17,
+    "kernel": "isotropic_matern_5_2",
+    "known_measured_tilt_direction": "image_-Y_only",
+    "rotation_augmentation_deg": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "rotation_copy_count_per_scan": 4,
+    "rotation_augmentation_note": "Deterministic symmetry augmentation; not independent physical acquisitions",
+    "optimize_kernel": true,
+    "optimizer_maxiter": 80,
+    "optimizer_restarts": 3,
+    "validation": "leave_one_scan_out"
+  },
+  "features": {
+    "amplitude_error_log": "log(sqrt(mean((abs(impedance_response)-1)^2)))",
+    "phase_error_log": "log(sqrt(mean(angle(impedance_response)^2)))",
+    "base_threshold": -1.5,
+    "air_rule": "amplitude_error_log <= base_threshold OR phase_error_log <= base_threshold"
+  },
+  "kernels": {
+    "amplitude_error_log": {
+      "feature": "amplitude_error_log",
+      "lengthscale_x": 0.2640543158646995,
+      "lengthscale_y": 0.2640543158646995,
+      "signal_std": 1.6590344980462999,
+      "noise_std": 0.2768161277307425,
+      "lengthscale_x_mm": 5.809194949023389,
+      "lengthscale_y_mm": 5.809194949023389,
+      "kernel": "isotropic_matern_5_2",
+      "rotation_augmentation_deg": "0;90;180;270",
+      "rotation_copy_count_per_scan": 4,
+      "optimizer_success": true,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "optimized_nll": 4843.22711176555,
+      "fixed_nll": 17984.085531700744,
+      "nll_improvement": 13140.858419935194,
+      "optimized_nll_per_target_value": 0.5381363457517278,
+      "fixed_nll_per_target_value": 1.9982317257445272,
+      "nll_improvement_per_target_value": 1.4600953799927994,
+      "training_scan_count": 10,
+      "augmented_surface_count": 40,
+      "training_point_count_per_scan": 225,
+      "optimizer_evaluations": 56,
+      "optimize_kernel": true
+    },
+    "phase_error_log": {
+      "feature": "phase_error_log",
+      "lengthscale_x": 0.2693936334468721,
+      "lengthscale_y": 0.2693936334468721,
+      "signal_std": 1.1209308790491632,
+      "noise_std": 0.33951904684165074,
+      "lengthscale_x_mm": 5.926659935831187,
+      "lengthscale_y_mm": 5.926659935831187,
+      "kernel": "isotropic_matern_5_2",
+      "rotation_augmentation_deg": "0;90;180;270",
+      "rotation_copy_count_per_scan": 4,
+      "optimizer_success": true,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "optimized_nll": 5351.940710438724,
+      "fixed_nll": 26152.06213183996,
+      "nll_improvement": 20800.121421401236,
+      "optimized_nll_per_target_value": 0.594660078937636,
+      "fixed_nll_per_target_value": 2.9057846813155512,
+      "nll_improvement_per_target_value": 2.311124602377915,
+      "training_scan_count": 10,
+      "augmented_surface_count": 40,
+      "training_point_count_per_scan": 225,
+      "optimizer_evaluations": 80,
+      "optimize_kernel": true
+    }
+  },
+  "online_prediction": {
+    "optimize_kernel_online": false,
+    "pitch_mm": 4.0,
+    "route": "continuous_rectangular_outer_in",
+    "route_spacing_mm": 0.5,
+    "checkpoint_step_mm": 25.0,
+    "max_observations": 192,
+    "air_probability": "1-(1-P_amplitude_air)*(1-P_phase_air)",
+    "feature_gp_independence_assumption": true,
+    "primary_output": "continuous centroid and signed offset from complete-surface original-client centroid"
+  },
+  "research_status": "retrospective_table_scan_replay_not_robot_validated"
+}

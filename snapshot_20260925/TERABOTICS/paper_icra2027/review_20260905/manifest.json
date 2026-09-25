@@ -1,0 +1,31 @@
+{
+  "source_commit": "c669a5b2aa02d54973e9ff0d6d286fd59920ddef",
+  "export_file": "/home/xg/Downloads/overleaf_comments_ICRA_2027_2026-09-05T11-04-18-523Z.json",
+  "export_sha256": "dbe4d68ea83e679e556533a40ad724684a8071fe7f998749ef9947d029f793ee",
+  "threads": 31,
+  "messages": 32,
+  "exact_comment_anchors_available": false,
+  "proposed_edits": 28,
+  "source_hashes": {
+    "root.tex": "bb7ca63cb3fbdb66edb3ed2c5acbffc315b770da2eee6680b2b0f1ebe9e0bcc1",
+    "sections/01_introduction.tex": "f0dc9cc6eca5721172040394584eb13ce4fa4b75880e19f6df17e3a563c839ab",
+    "sections/03_system.tex": "c33dc79b9494f97583604ad8b818f09d32a983b922e200be9aa09cab52d12747",
+    "sections/04_method.tex": "13169cc7e298e1aee69aeee85d1021da9630ea2c1bc8138f317308a2c520279c",
+    "sections/05_experiments.tex": "df737ace7c8ea3ccf2d880332dea43035f463bb0d780850ac104b17c7b497f77",
+    "sections/07_conclusion.tex": "6ef4378e96b1c28c0fcdb1dba9dc35406eb7b1ac54567a35c76ce51297f4689a"
+  },
+  "checks": [
+    "source revision",
+    "non-overlapping edits",
+    "exact source matches",
+    "all 31 threads covered",
+    "unique labels",
+    "resolved references",
+    "existing bibliography keys",
+    "balanced LaTeX environments",
+    "git apply --check",
+    "fetched source remains clean"
+  ],
+  "external_writes": false,
+  "compile_status": "not yet compiled"
+}

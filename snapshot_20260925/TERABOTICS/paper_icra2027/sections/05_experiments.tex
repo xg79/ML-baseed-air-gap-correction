@@ -1,0 +1,294 @@
+\section{Experiments and Validation}
+
+Evaluation follows the dependencies of the method. We first bound the
+secondary camera-guided initializer, then select the route before fitting the
+spatial model. We next test the complete loop in separate contacts on the bed
+surface used for development, examine transfer to heterogeneous hospital skin
+without hospital-specific fitting, and finally evaluate correction on two
+healthy volunteers.
+
+\subsection{Data Roles and Protocol}
+\label{sec:protocol}
+
+The data roles are separated in Table~\ref{tab:data_roles}. Route design used
+126 hospital dense rasters from 63 coded subject and acquisition groups. These
+rasters were acquired at lesion-centred regions of interest (ROI) and healthy
+comparison sites, called controls in the clinical protocol
+\cite{Young2025InVivo}. A full raster supplied a common algorithmic reference
+for how quickly each path recovered the continuous field direction and its
+evidence-weighted centroid.
+
+After selecting the route, the 32 dense bed surface scans described in
+Sec.~III-C were used only for masked spatial learning and its reconstruction
+diagnostics. GP parameters, feature scales, the force prior coefficient, the
+THz threshold, and contact decision conditions were then held unchanged. Closed-loop validation
+on the same physical bed surface used separate contact acquisitions: 12 trials
+reached comparable pre- and final endpoints. This evaluates repeatability and
+physical correction on a known compliant surface, not transfer to a new
+material.
+
+Transfer was tested retrospectively on 132 historical hospital control and ROI
+rasters from 70 coded subject and acquisition groups. The trained model
+was replayed without hospital-specific fitting or threshold adjustment. Last,
+12 laboratory trials were collected from two volunteers at
+the volar forearm, cheek, forehead, and medial lower leg. These sites were
+selected because local curvature commonly produces partial probe contact. Each
+hardware trial records the contact field before correction, the hold or
+correction decision, any bounded robot update, and the field after force
+controlled recontact.
+
+Appropriate informed consent was obtained from every laboratory participant
+before measurement, and the study was approved by the Biomedical and
+Scientific Research Ethics Committee (BSREC 26/23-24). Historical hospital
+data were acquired within the TERABOTICS study under Health Research Authority
+(HRA) and Health and Care Research Wales (HCRW) approval (IRAS 270335); all
+patients had given informed consent before measurement.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\captionof{table}{Development and evaluation data. Hospital analyses overlap
+the route cohort and counts are not additive.}
+\label{tab:data_roles}
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\columnwidth}
+                    >{\raggedright\arraybackslash}p{0.27\columnwidth}
+                    >{\raggedright\arraybackslash}p{0.37\columnwidth}@{}}
+\toprule
+Study & Data & Role \\
+\midrule
+Markerless pose & 300 hand-phantom estimates & Initializer check \\
+Route design & 126 rasters, 63 groups & Sampling-order selection \\
+GP learning & 32 bed surface scans & Masked self-supervision \\
+Bed loop & 12 completed trials & Known-surface correction \\
+Hospital replay & 132 rasters (79 manual) & Real-skin transfer test \\
+Human loop & 12 trials, 2 volunteers & In-vivo correction \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+\subsection{Initializer, Route, and Spatial-Model Development}
+
+The markerless initializer is evaluated first because it defines the pose from
+which every residual-contact trial begins. As detailed in Sec.~II, a CoTracker
+pixel is back-projected with aligned depth and the surrounding 3-D points give
+the probe normal. Unlike the previous face-specific workflow, this construction
+does not require a facial landmark or adhesive marker and therefore extends to
+operator-selected targets on accessible body regions.
+
+Five CAD-defined targets on a rigid PLA hand phantom were each estimated 60
+times at approximately 350~mm range. An 18.8-mm ArUco marker was used only to
+register the CAD reference frame to the camera. If
+$(\mathbf p_i^{\rm CAD},\mathbf n_i^{\rm CAD})$ is target $i$, its reference is
+$\mathbf p_i^{\rm gt}=\mathbf R_C^M\mathbf p_i^{\rm CAD}+\mathbf t_C^M$ and
+$\mathbf n_i^{\rm gt}=\mathbf R_C^M\mathbf n_i^{\rm CAD}$. Position and normal
+errors are
+\begin{equation}
+e_p=\|\widehat{\mathbf p}_i-\mathbf p_i^{\rm gt}\|_2,\quad
+e_n=\cos^{-1}\!\left(\operatorname{clip}
+(\widehat{\mathbf n}_i^\top\mathbf n_i^{\rm gt},-1,1)\right).
+\end{equation}
+The marker was absent from estimator input. Across 300 estimates, mean $e_p$
+and $e_n$ were 3.84~mm and $3.91^\circ$, respectively; target-wise normal error
+ranged from $3.21^\circ$ to $4.47^\circ$. A $4^\circ$ plane error corresponds
+to approximately 1.5~mm height change across the probe footprint. This supports
+markerless landing across body targets, while also showing why the loaded
+interface still requires THz verification.
+
+Having bounded the upstream landing error, we next evaluate where the slow
+stage should sample. The 160-field simulation in Sec.~III-B first exposed the
+expected trade-off: perimeter-first paths encountered edge-entering gaps
+earlier, whereas central gaps were reached later. We then replayed each
+candidate on the 126 measured rasters. Here, \emph{direction agreement} is the
+fraction of replays whose predicted side matches the side obtained from the
+complete field. For example, a left-side gap in both maps counts as agreement.
+The route comparison also measures the distance between their
+evidence-weighted centroids, which summarize the spatial center of the gap in
+each map. This metric is distinct from the connected-cluster centroid in
+Eq.~\eqref{eq:centroid}.
+
+At matched $L=200$~mm, perimeter-first reconstruction obtained 86.5\%
+direction agreement and 1.55-mm mean weighted-centroid error, compared with
+81.0\% and 1.82~mm for the 12-pass candidate zig-zag, which is distinct from
+the 22-line dense timing baseline (Fig.~\ref{fig:route}). Confidence intervals
+for direction agreement overlapped. The result supports the selected ordering
+for the targeted partial-gap geometry.
+
+The same retrospective fields support the locality assumption. Within-scan
+THz-severity correlation was 0.903 at 0--0.75~mm separation, 0.499 at
+2.5--3.5~mm, and 0.044 at 7--10~mm, decaying to approximately $1/e$ around
+4~mm. Together with the 3-mm spot, this justifies local covariance near the
+route but not extrapolation across an isolated unvisited region.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{route_selection.pdf}
+    \caption{Route design before model fitting. (a)--(b) Candidate paths at
+    equal 200-mm travel on 126 coded raster entries; gray segments were not
+    yet acquired and in-panel pairs report direction agreement/mean centroid
+    error. (c) The selected ordering deployed as the shorter 4-mm-inset,
+    4-mm-pitch, nominal 80-mm route.}
+    \label{fig:route}
+\end{figure}
+
+With the route fixed, masked learning on the 32 bed scans produced mean
+normalized off-route RMSEs of 0.756 for amplitude and 0.548 for phase, with
+95\% interval coverage of 0.874 and 0.951. Applying the fixed threshold to the
+predicted full-field means gave F1=0.702 and 1.15-mm median largest-cluster
+centroid offset from the dense threshold mask. F1 is the harmonic mean of
+cell-wise air-like precision (how many predicted air-like cells occur in the
+dense reference) and recall (how many dense-reference air-like cells are
+recovered). The centroid offset is
+$\|\mathbf c_{\rm GP}^{\rm full}-\mathbf c_{\rm dense}\|_2$ and does not use
+the measured-support condition. These values quantify how well the sparse path
+reconstructs its corresponding dense surface.
+
+\subsection{Closed-Loop Bed Surface Validation}
+
+The first complete-loop test used 12 new contacts on the same compliant bed
+surface. Seven maps supported a bounded correction. Four updates reduced the
+supported gap area, three ended below the 5\% contact adequate boundary, and
+the median absolute reduction was 0.0677. The remaining decisions held the
+probe position when contact was already adequate or a correction direction was
+not sufficiently clear.
+
+For comparison, the preceding PicoBot THz check, called the \emph{square scan}
+here, samples a square perimeter of 7-mm radius and reports a gap when any
+sample satisfies Eq.~\eqref{eq:air_rule}. It does not reconstruct the interior
+field. Its binary gap/no-gap decision agreed with the proposed method in 4/5
+bed trials before correction and in all three paired checks after an executed
+rotation. These experiments show that the learned field can drive the complete
+retract, tilt, recontact, and verification sequence on the development surface.
+
+\subsection{Transfer to Heterogeneous Hospital Skin}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.99\textwidth]{hospital_case_study.pdf}
+    \caption{Two hospital examples with clinical context and outputs from the
+    bed-trained model. (a)--(d) T065 healthy control on a curved forehead;
+    the marked lesion ROI remains visible below the control contact. The broad
+    air-like response has no reliable single correction direction, so the
+    controller holds. (e) A contextual side view of clinical forehead contact.
+    (f)--(h) T067 lesion-centred ROI, for which the bed-trained model
+    reports a local left-side gap. Raw and cropped endoscope views are
+    unregistered visual evidence. Maps use a retrospective proxy of the same
+    nominal 80-mm route; no hospital data were used for fitting or threshold
+    adjustment. The cyan plus and yellow star denote the dense-threshold and
+    predicted centroids, respectively; a global-case centroid is shown only to
+    describe the map.}
+    \label{fig:hospital_cases}
+\end{figure*}
+
+The hospital replay evaluates whether the GP learned on the bed surface retains
+useful contact information on complex real skin. The 132 rasters include
+curvature, roughness, dryness, local depressions, and lesion associated
+topography. These factors make the data substantially more varied than the bed
+surface and can also influence THz contrast~\cite{Young2025InVivo}. The
+historical measurements used a dense raster, so the deployed route was
+reconstructed by selecting the closest measured waveform within one THz spot
+radius. No hospital measurement was used to adjust a kernel, feature scale,
+threshold, or controller condition.
+
+Visual review of THz maps, borescope views, and external photographs provided
+scan-level gap/no-gap labels for 79 rasters. The unchanged model detected
+83.3\% of the reviewed gap scans. Overall binary agreement was 54.4\%, compared
+with 41.8\% when the same threshold was applied directly to the complete dense
+map, and correct holds on reviewed good contacts increased from 6.1\% to
+36.7\%. These results show useful transfer of the contact decision to highly
+heterogeneous skin. The labels do not provide pixel registered contact ground
+truth, so this retrospective analysis is not used to claim clinical correction
+accuracy.
+
+Figure~\ref{fig:hospital_cases} links two outputs of the bed-trained model to
+available visual evidence. At the T065 healthy control site, forehead curvature
+produced a broad response without one reliable correction side, so the method
+held position. At the T067 lesion-centred ROI, the model reproduced the reviewed
+middle-left gap and reported a left-side response. Its predicted centroid was
+1.09~mm from the centroid of the largest air-like cluster in the complete dense
+map. The endoscope images provide local visual context but are not registered
+to THz coordinates; centroids are therefore overlaid only on the THz maps.
+
+\subsection{Human Pilot and Aggregate Hardware Performance}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{validation_evidence_strip.pdf}\\[-1mm]
+    \includegraphics[width=0.78\textwidth]{summary_metrics.pdf}
+    \caption{Training surface, human contact examples, and aggregate hardware
+    outcomes. (a) Bed surface used for GP learning and for separate closed-loop
+    validation contacts. (b),(d) Representative photographs of a visible gap
+    and complete contact. (c),(e) Contact maps from one successful facial
+    correction; supported gap fraction $a$ decreased from .111 to 0.
+    Blue/gray/orange denote contact/uncertain/air-like and $u$ is the
+    supported uncertainty fraction. (f)--(g) Recorded diagnostic time and all
+    15 executed corrections; the blue band marks the operational $a<.05$
+    contact adequate region.}
+    \label{fig:evaluation}
+\end{figure*}
+
+The final step tests the physical loop on comparatively regular in-vivo skin.
+Among 12 trials on two volunteers, eight maps before correction
+produced an accepted rotation. Six of eight reduced supported gap area, three
+ended below 5\%, and median absolute reduction was 0.2335. Three initial
+contact adequate decisions correctly held position and agreed with the square
+THz check; one detected gap was held because its plane fit did not provide a
+reliable direction. These results show that a useful correction need not
+remove every predicted air-like cell: skin remains compliant under the 3-N
+load, and a sufficiently small residual region can be compressed without
+further rotation.
+
+The square scan defined above was also run during every human trial and the
+final five bed trials. Its gap/no-gap decision agreed with the proposed method
+in 16/17 paired checks before correction (94.1\%; 95\% binomial interval
+73.0--99.0\%). For local gaps, both largest-cluster centroids were transformed
+to the same THz frame and their spatial offset was computed as
+\begin{equation}
+E_{\rm square}=\|\mathbf c_{\rm GP}^{\rm THz}
+-\mathbf c_{\rm square}^{\rm THz}\|_2 .
+\end{equation}
+Across the four paired local-gap cases, median $E_{\rm square}$ was 1.11~mm
+(IQR 0.56--1.96~mm). Thus both detectors localized the same gap to within about
+one third of the 3-mm THz spot diameter. After executed rotations, all 11 paired
+final gap/no-gap decisions agreed.
+
+Early stopping is evaluated against completion of the same 80-mm route. Median
+diagnostic time was 51.2~s for full-distance sparse scans and 35.9~s for the ten
+shortened scans, a 30\% reduction. The dense 22-line raster traverses 484.5~mm
+and required a median 252.9~s, so the shortened diagnostic reduced scan time by
+86\%. Waveform acquisition is rapid; these gains primarily come from avoiding
+mechanical stage travel.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\captionof{table}{Hardware outcomes. ``Reduced'' and ``Final contact'' refer
+to executed rotations; final contact denotes $a<0.05$.}
+\label{tab:hardware_summary}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Data & Trials & Reduced & Final contact & Square agree \\
+\midrule
+Bed surface & 12 & 4/7 & 3/7 & 4/5 \\
+Human & 12 & 6/8 & 3/8 & 12/12 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+Across both hardware cohorts, 10/15 executed corrections reduced
+model-supported gap area and 6/15 ended below the 5\% boundary after
+re-establishing 3~N. Four further corrections improved the measured interface
+without crossing that boundary. All four below-threshold cases with a matched
+square scan contained no air-like square samples; final supported gap
+fractions ranged from 0 to 0.041 on the bed and from 0 to 0.00125 on human
+skin. Because the probe re-establishes a 3-N load, a small residual region can
+also be compressed by the compliant skin without another rotation. Taken
+together, the results show that the installed THz transceiver can assess its
+own loaded interface, guide a reliable bounded correction, and verify the
+improved contact without an additional contact sensor.
+
+\FloatBarrier

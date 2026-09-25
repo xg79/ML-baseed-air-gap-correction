@@ -1,0 +1,64 @@
+data:
+  manifest: analysis/hospital_data/hospital_training_labels_grid11_curated.csv
+  processed_feature_dir: data/hospital_processed/airgap_labels
+  require_training_use: true
+  allowed_region_types:
+    - control
+    - ROI
+
+severity:
+  target: combined_severity
+  definition: max(-amp_error_log, -phase_error_log)
+
+patterns:
+  names:
+    - prefix
+    - uniform
+    - progressive
+  line_counts:
+    - 2
+    - 4
+    - 6
+    - 8
+    - 12
+
+selection:
+  # Exact GP cost is cubic in the number of observations. These points are
+  # evenly sampled along every selected measured line.
+  points_per_line: 24
+
+gp:
+  kernel: anisotropic_matern_5_2
+  lengthscale_x: 0.20
+  lengthscale_y: 0.20
+  signal_std: 1.0
+  noise_std: 0.08
+  optimize_kernel: false
+  optimizer_maxiter: 40
+
+baselines:
+  - nearest
+  - linear
+  - rbf
+
+evaluation:
+  # Equivalent to the existing rule-based detector's -2 log-error threshold:
+  # combined_severity > 2 is gap-like.
+  severity_threshold: 2.0
+  threshold_source: existing_rule_based_detector
+  gap_probability_cutoff: 0.5
+  min_gap_area_fraction: 0.01
+  global_gap_area_fraction: 0.35
+  center_tolerance: 0.15
+
+runtime:
+  progress_every: 5
+  save_output_line_counts:
+    - 8
+  plot_patterns:
+    - prefix
+    - uniform
+    - progressive
+  plot_line_counts:
+    - 8
+  max_plots: 18

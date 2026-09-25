@@ -1,0 +1,103 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Robotic terahertz (THz) scanning is being developed for non-invasive skin
+assessment, using the sensitivity of THz signals to tissue water content
+\cite{LindleyHatcher2021Hydration,Hernandez2024Probe}. Skin studies have
+examined both tumour contrast and in vivo lesion assessment
+\cite{Wallace2006BCC,Young2025InVivo}. Reliable acquisition requires the
+probe position and contact pressure to remain stable, which is difficult
+to maintain manually. A robotic system can therefore be used to position
+the probe and regulate contact during measurement \cite{Young2025PicoBotImaging}. The robot holds a probe
+against the skin while measurements are collected through a flat quartz
+window. Force control helps maintain this contact, but does not ensure consistent contact across the probe window. Surface curvature, pose error and tissue
+deformation can leave air gaps even when the applied force is stable.
+These gaps change the reflected THz signal and can obscure the tissue
+response~\cite{Karimi2025AirGaps}. Pressure and contact duration also
+affect skin reflectivity~\cite{Wang2018Pressure,Sun2018Occlusion}.
+Reliable scanning therefore requires
+feedback about contact across the window, as well as control of the force.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/setup_panel.png}
+\caption{Contact assessment and correction with the robotic THz platform. The camera
+provides the initial pose. Inside the probe, the XY stage scans the
+THz spot across the quartz window. Sparse measurements, with a force
+prior when reliable, produce a contact prediction that guides early
+stopping and probe correction.}
+\label{fig:setup}
+\end{figure}
+
+The difficulty is that this contact information is not immediately available.
+A camera estimates the surface before contact, but its shape can change
+when the probe makes contact. In preliminary tests, we examined the force parallel to
+the probe window, called transverse force. It sometimes indicated
+uneven contact, but did not reliably describe contact across the window.
+Motion of the attached cables and optical fibres of the probe also
+disturbed these measurements (Fig.~\ref{fig:hardware}). We therefore use
+THz measurements to assess spatial contact and retain the force cue as a prior when
+it is reliable. The contrast between THz responses from air and tissue
+provides local contact-sensitive information. This allows spatial contact
+to be assessed using the existing THz sensing system, without adding a
+dedicated contact sensor.
+
+The internal XY stage must move the measurement
+spot across the window to build a contact map. Waiting for a complete map before
+every correction makes the contact check slow. This raises the question
+addressed here: \emph{can a robot decide whether and how to correct probe
+contact before it has scanned the whole interface?}
+
+Previous work provides parts of this capability. A previously reported robotic
+THz platform uses camera-based positioning and force control to stabilise measurements on skin
+\cite{Dogra2025PicoBot}. In robotic ultrasound, force measurements and image
+confidence have been used to adjust probe orientation
+\cite{Jiang2021ForcePositioning,Chatelain2017Confidence,Jiang2020NormalPositioning}.
+Related systems use ultrasound feedback to maintain coupling during
+robotic scanning~\cite{Virga2016Ultrasound,Welleweerd2020Ultrasound}.
+Dual RGB-D cameras have also been used to align an ultrasound probe with
+the surface normal~\cite{Zhetpissov2025ASEE}.
+Goel et al. combined Bayesian optimisation for selecting scanning regions
+with hybrid force-position control to maintain acoustic coupling
+\cite{Goel2022Ultrasound}.
+These studies motivate using sensing quality as feedback for contact.
+For our THz probe, the spatial map itself takes time to acquire, so the
+robot must also decide how much sensing is needed before it moves.
+Prediction offers one way to reduce acquisition time. For example, Rajani et al.
+used predictions of scene dynamics to guide optical coherence tomography
+(OCT) scanning~\cite{Rajani2025AdaptiveOCT}. Here the desired output is a
+contact decision and a probe adjustment from a partially measured interface.
+
+We use local spatial correlation to make that decision. A gap occupies an
+area of the window, and neighbouring THz measurements can describe the same
+opening. Simple spatial interpolation can estimate values at unmeasured
+locations, but the robot also needs to judge whether it has enough
+information to stop scanning. Standard linear interpolation and
+nearest-neighbour prediction provide feature estimates without a predictive
+uncertainty model. Gaussian process (GP) regression provides both
+\cite{Rasmussen2006GPML}. We use this uncertainty together with the stability
+of the predicted gap location to decide whether more measurements are
+needed before moving the probe.
+GPs also represent uncertain surfaces for grasping
+\cite{Dragiev2011GPIS} and guide tactile exploration
+\cite{Driess2017QueryPaths}. More broadly, GP uncertainty has been used
+to select informative measurements and sensing paths
+\cite{Krause2008SensorPlacement,Marchant2014PathPlanning}. Our implementation
+uses a fixed sparse path and updates the stopping decision along it.
+
+Figure~\ref{fig:setup} shows the procedure. GP predictions of amplitude
+and phase use a force cue when reliable, otherwise relying on THz data
+alone. A sufficiently certain airgap prediction allows scanning
+to stop early. If correction is needed and its direction is reliable, the robot
+lifts, tilts and restores contact before checking again.
+
+The contribution of this work is a contact assessment and correction procedure that
+connects partial THz measurements to both sensing and motion decisions
+(Fig.~\ref{fig:setup}). We compare GP gap localisation with linear
+interpolation and nearest-neighbour prediction, using gap maps from complete
+dense THz scans as the ground truth. We then compare accuracy and scan time against GP without
+early stopping and a fixed square scan, and test the effect of the force prior. In 25 planar
+contacts and 18 contacts on three volunteers, our early stopping pipeline reduced
+scan time by 16.3\% and 22.9\% relative to the complete sparse route.
+The resulting predictions guided correction to good contact in all
+17 planar contacts with gaps and ten of eleven volunteer contacts with gaps.

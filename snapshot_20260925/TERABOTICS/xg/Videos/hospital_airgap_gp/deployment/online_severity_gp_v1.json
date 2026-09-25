@@ -1,0 +1,80 @@
+{
+  "artifact_version": 1,
+  "artifact_name": "amplitude_phase_force_directional_prior_v1",
+  "artifact_type": "online_amplitude_phase_gp",
+  "contains_fitted_posterior_weights": false,
+  "research_status": "supervised_hardware_test_only_no_autonomous_stop",
+  "feature": {
+    "frequency_low_thz": 0.1,
+    "frequency_high_thz": 1.0,
+    "epsilon": 1e-12,
+    "amplitude_error_log": "log(sqrt(mean((abs(impedance_response)-1)^2))+epsilon)",
+    "phase_error_log": "log(sqrt(mean(angle(impedance_response)^2))+epsilon)"
+  },
+  "gp": {
+    "kernel": "isotropic_matern_5_2",
+    "jitter": 1e-06,
+    "max_observations": 384,
+    "optimize_kernel_online": false,
+    "fixed_training_scaling": true,
+    "amplitude_error_log": {
+      "lengthscale_x_normalized": 0.2640543158646995,
+      "lengthscale_y_normalized": 0.2640543158646995,
+      "lengthscale_mm": 5.809194949023389,
+      "signal_std_normalized": 1.6590344980462999,
+      "noise_std_normalized": 0.2768161277307425,
+      "target_mean": -1.6389770214156432,
+      "target_std": 1.0109922164828127
+    },
+    "phase_error_log": {
+      "lengthscale_x_normalized": 0.2693936334468721,
+      "lengthscale_y_normalized": 0.2693936334468721,
+      "lengthscale_mm": 5.926659935831187,
+      "signal_std_normalized": 1.1209308790491632,
+      "noise_std_normalized": 0.33951904684165074,
+      "target_mean": -1.5016260191861002,
+      "target_std": 1.2156271294499872
+    }
+  },
+  "uncertainty": {
+    "standard_deviation": "latent_function_std_excluding_noise",
+    "beta_amplitude": 1.823859040132211,
+    "beta_phase": 2.0988762496874958,
+    "calibration": "physical_direction_LOSO_residual_95_percent_coverage"
+  },
+  "force_prior": {
+    "mode": "direction_only_no_absolute_force_to_severity_mapping",
+    "prior_strength": 1.0,
+    "profile_power": 1.0,
+    "feature_directional_slopes": {
+      "amplitude_error_log": -0.17163639775059777,
+      "phase_error_log": -0.77211722596536
+    },
+    "slope_training": "seven_table_scan_surfaces_only",
+    "runtime_direction": "current_contact_force_buffer"
+  },
+  "decision": {
+    "base_threshold": -1.5,
+    "air_rule": "amplitude_error_log <= threshold OR phase_error_log <= threshold",
+    "minimum_gap_area_fraction": 0.01,
+    "global_gap_area_fraction": 0.35,
+    "center_tolerance_normalized": 0.15,
+    "candidate_uncertain_grid_fraction_threshold": 0.5,
+    "candidate_stop_minimum_distance_mm": 100.0,
+    "candidate_stop_stable_updates": 2,
+    "early_stop_execution": false,
+    "early_stop_note": "monitor and save candidate status only; never interrupt stage movement"
+  },
+  "route": {
+    "name": "continuous_rectangular_outer_in",
+    "pitch_mm": 4.0,
+    "monitor_update_distance_mm": 0.5,
+    "query_grid_spacing_mm": 0.5,
+    "spot_size_mm": 3.0
+  },
+  "provenance": {
+    "kernel_artifact": "hospital_airgap_gp/results/directional_uncertainty_stop/final_deployment_gp_parameters.json",
+    "force_replay": "hospital_airgap_gp/force_prior_replay_table_scan2/results/replay",
+    "important": "The final kernel uses all ten retained scans. Its replay on those scans is not independent validation."
+  }
+}

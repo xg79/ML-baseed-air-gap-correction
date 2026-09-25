@@ -1,0 +1,9 @@
+roi_detection
+/home/picobothz/picobotsuite_ws/devel/.private/roi_detection/cmake.lock /home/picobothz/picobotsuite_ws/devel/./cmake.lock
+/home/picobothz/picobotsuite_ws/devel/.private/roi_detection/lib/pkgconfig/roi_detection.pc /home/picobothz/picobotsuite_ws/devel/lib/pkgconfig/roi_detection.pc
+/home/picobothz/picobotsuite_ws/devel/.private/roi_detection/lib/roi_detection/grn_mrkr_cropbox.py /home/picobothz/picobotsuite_ws/devel/lib/roi_detection/grn_mrkr_cropbox.py
+/home/picobothz/picobotsuite_ws/devel/.private/roi_detection/lib/roi_detection/cmake.lock /home/picobothz/picobotsuite_ws/devel/lib/roi_detection/cmake.lock
+/home/picobothz/picobotsuite_ws/devel/.private/roi_detection/lib/roi_detection/cotracker_node.py /home/picobothz/picobotsuite_ws/devel/lib/roi_detection/cotracker_node.py
+/home/picobothz/picobotsuite_ws/devel/.private/roi_detection/lib/roi_detection/weighted_avg_normals.py /home/picobothz/picobotsuite_ws/devel/lib/roi_detection/weighted_avg_normals.py
+/home/picobothz/picobotsuite_ws/devel/.private/roi_detection/share/roi_detection/cmake/roi_detectionConfig.cmake /home/picobothz/picobotsuite_ws/devel/share/roi_detection/cmake/roi_detectionConfig.cmake
+/home/picobothz/picobotsuite_ws/devel/.private/roi_detection/share/roi_detection/cmake/roi_detectionConfig-version.cmake /home/picobothz/picobotsuite_ws/devel/share/roi_detection/cmake/roi_detectionConfig-version.cmake

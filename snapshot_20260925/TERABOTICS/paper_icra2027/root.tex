@@ -1,0 +1,77 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ICRA 2027 working manuscript.
+% Formatting source: official PaperCept ieeeconf package, downloaded 2026-08-23.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[letterpaper,10pt,conference]{ieeeconf}
+
+\IEEEoverridecommandlockouts
+\overrideIEEEmargins
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{url}
+
+\graphicspath{{figures/}}
+
+% Keep unresolved evidence visible while drafting. Remove every \todo before
+% submission; do not use spacing or font-size tricks to meet the page limit.
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{\LARGE \bf
+Self-Supervised Air-Gap Detection and Correction for Robotic Terahertz
+Skin Sensing
+}
+
+% ICRA 2027 uses double-anonymous review.
+\author{Anonymous Authors}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+\begin{abstract}
+Reliable robotic terahertz (THz) skin sensing requires uniform contact between
+the probe window and skin. RGB-D guidance and regulated normal force can bring
+the probe into contact, but cannot reveal a residual air gap hidden within its
+footprint. Although an additional distance or contact-imaging sensor could
+measure this interface, we ask whether the THz transceiver already present can
+assess its own contact and guide corrective reorientation. Our method reconstructs a spatial
+contact-quality map from a short internal THz scan and uses it to decide whether
+the contact is adequate or the probe orientation should be corrected. For a
+supported correction, the robot unloads and retracts the probe, reorients it,
+re-establishes force-controlled contact, and verifies the interface. The loop
+extends the existing camera-guided robotic workflow without additional sensing
+hardware. Across the current bed surface and human records, model-supported gap area
+decreased in 10 of 15 executed corrections, with six ending below the
+pre-specified 5\% supported-gap criterion. Genuinely shortened scans had a
+median duration of 35.9~s versus 51.2~s for full-distance sparse scans. These
+results demonstrate an efficient closed loop for improving THz probe contact
+without additional sensing hardware.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/03_system}
+\input{sections/04_method}
+\input{sections/05_experiments}
+\input{sections/07_conclusion}
+
+\section*{AI Use Disclosure}
+OpenAI Codex assisted with drafting, language editing, deterministic plotting
+of Figs.~2--6, and cropping and annotation of the original photographs; no
+subject, equipment, interface, or result was synthesized. The authors verified
+all claims, code, figures, and results.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

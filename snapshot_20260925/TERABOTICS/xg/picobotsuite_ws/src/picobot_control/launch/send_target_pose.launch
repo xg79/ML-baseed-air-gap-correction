@@ -1,0 +1,9 @@
+<launch>
+
+  <node
+    pkg="picobot_control"
+    type="send_target_pose"
+    name="send_target_pose"
+    output="screen"  />
+
+</launch>

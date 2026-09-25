@@ -1,0 +1,24 @@
+<launch>
+  <arg name="IP" default="192.170.10.100"/>
+  <node
+    pkg="netft_utils"
+    type="netft_node"
+    name="netft_node"
+    output="screen"
+    args="$(arg IP)"/>
+
+  <node
+    pkg="picobot_control"
+    type="sensor_grav_comp.py"
+    name="grav_comp"
+    output="screen">
+    <param name="bias_sample_count" value="25"/>
+  </node>
+
+    <node
+      pkg="picobot_control"
+      type="tf_force_wrt_THz"
+      name="tf_force_wrt_THz"
+      output="screen"/>
+      
+</launch>

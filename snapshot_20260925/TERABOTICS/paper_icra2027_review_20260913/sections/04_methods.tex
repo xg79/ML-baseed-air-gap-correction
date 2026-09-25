@@ -1,0 +1,195 @@
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/contact_workflow.png}
+    \caption{Method overview. Training uses sparse inputs extracted from
+    dense THz maps. During a scan, the learned GPs predict amplitude, phase
+    and uncertainty, with a force cue only when reliable. The robot keeps
+    a good contact, holds when the correction direction is unreliable,
+    or lifts, tilts and restores contact before checking again.
+    Feature maps in this diagram are schematic.}
+    \label{fig:workflow}
+\end{figure*}
+
+\section{Methods}
+\label{sec:methods}
+
+After contact, sparse THz measurements update a spatial contact estimate.
+Its uncertainty and stability determine when to stop scanning; the gap
+location then guides a small probe rotation. Contact is checked again
+after the probe returns to the surface (Fig.~\ref{fig:workflow}).
+The values used in the experiments are given in Sec.~\ref{sec:settings}.
+
+\subsection{Predicting Contact from Sparse Measurements}
+
+Amplitude and phase both distinguished air from contact in our exploratory
+measurements, so we retain them separately. At stage position
+$\mathbf x=[x,y]^\top$, let $Z(f,\mathbf x)$ be the complex THz response
+relative to the air reference. Over $N_f$ frequency samples from 0.1 to
+1.0~THz, the features are
+\begin{align}
+e_A(\mathbf x)&=\log\!\left[\sqrt{\frac{1}{N_f}\sum_f
+(|Z(f,\mathbf x)|-1)^2}+\epsilon\right],\\
+e_\phi(\mathbf x)&=\log\!\left[\sqrt{\frac{1}{N_f}\sum_f
+\angle Z(f,\mathbf x)^2}+\epsilon\right],
+\end{align}
+where $\epsilon=10^{-12}$ prevents taking the logarithm of zero.
+Small values indicate a response close to air. We identify a gap when
+\begin{equation}
+e_A(\mathbf x)\leq\tau\quad\text{or}\quad e_\phi(\mathbf x)\leq\tau,
+\label{eq:threshold}
+\end{equation}
+where $\tau$ is an empirical threshold for a response close to air.
+
+A gap occupies an area, and the approximately 3-mm THz spot averages a
+local response. Nearby measurements can therefore describe the same gap.
+Two GPs use this spatial correlation to predict amplitude and phase,
+providing both feature estimates and their uncertainty. Each uses a
+Mat\'ern-$5/2$ kernel with separate $x$ and $y$ length scales and an
+observation noise variance $\sigma_{n,j}^2$, learned from the training
+scans~\cite{Rasmussen2006GPML}.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{runtime_gp_fields.pdf}
+    \caption{GP prediction in a recorded planar contact. (a),(b) Predicted
+    amplitude and phase; dashed contours mark the contact threshold.
+    (c) Uncertainty: the larger interval half-width divided by the
+    corresponding training feature standard deviation. (d) Contact map:
+    blue denotes contact, orange a gap, and gray uncertainty or an
+    unassessed region. The cross marks the field centre, the circle the
+    gap centroid, and the arrow the proposed correction direction.}
+    \label{fig:gp}
+\end{figure*}
+
+\emph{Learning.} Dense scans of the compliant planar surface
+(Sec.~\ref{sec:data}) supply training feature maps. We interpolate each map
+and extract observations along the sparse path. Only these observations
+are inputs to the GP; values elsewhere supply prediction targets.
+This training is self-supervised: the dense measurements supply targets
+without manual gap labels. Errors outside the measured spot footprint are
+weighted equally across scans and three distance ranges
+(Sec.~\ref{sec:settings}). A Gaussian prediction likelihood sets the
+variance scale, and training residuals determine the interval multipliers
+used below. At deployment, new sparse measurements update the predictions;
+the learned kernel parameters do not change.
+
+\emph{Force cue.} The change in transverse force after first touch can
+suggest a gap direction before much of the window has been scanned.
+Cable disturbance or a weak response can make this cue unreliable
+(Fig.~\ref{fig:hardware}). We first require a sustained axial force change
+to confirm contact. We then compare the transverse change with precontact
+noise and average its unit direction vectors. A mean vector length near
+one indicates a consistent direction. Only a sufficiently strong and
+consistent cue is used. It adds a small spatial
+variation to the \emph{prior mean}, the expected feature before THz data:
+\begin{equation}
+m_j(\mathbf x)=\bar e_j+\lambda b_j
+\bigl(r_f(\mathbf x)-\bar r_f\bigr).
+\label{eq:prior}
+\end{equation}
+For $j\in\{A,\phi\}$, $\bar e_j$ is the mean training feature. The ramp
+$r_f$ increases from zero to one towards the side suggested by force,
+and $\bar r_f$ is its field mean. The coefficient $b_j$ relates this
+direction to the training feature change; $\lambda$ sets the cue strength.
+If the cue fails the checks, $m_j=\bar e_j$ and prediction uses THz data
+alone. This choice is made at each new contact; axial force control
+remains active. Scanning does not start without confirmed contact.
+
+\emph{Updating the map.} Standard GP regression conditions each feature
+on the THz samples acquired so far~\cite{Rasmussen2006GPML}, giving a
+mean $\mu_j$ and standard deviation $s_j$ at each query point.
+The interface updates the feature and uncertainty maps, stage position,
+force status and stopping decision as measurements arrive
+(Fig.~\ref{fig:gp}). Applying Eq.~\eqref{eq:threshold} to the means gives
+the gap map. Correction also uses a continuous gap probability:
+\begin{equation}
+\begin{aligned}
+p_j(\mathbf x)&=\Phi\!\left(\frac{\tau-\mu_j(\mathbf x)}
+{\sqrt{s_j^2(\mathbf x)+\sigma_{n,j}^2}}\right),\\
+p_g&=1-(1-p_A)(1-p_\phi),
+\end{aligned}
+\label{eq:probability}
+\end{equation}
+where $\Phi$ is the standard normal cumulative distribution function.
+The second expression applies the same either-feature rule to the
+two independent GP models.
+
+\subsection{Deciding When to Stop Scanning}
+\label{sec:stopping}
+\label{sec:paths}
+
+The selected 80-mm path starts 4~mm inside the field boundary and proceeds
+inward with 4-mm spacing between loops (Fig.~\ref{fig:paths}). Sampling
+near several sides first helps reach gaps caused by tilt. The inset avoids
+tracing the outermost boundary when the gap extends inward. The comparison
+routes are defined in Sec.~\ref{sec:scan_comparisons}.
+We stop before the route ends when additional measurements are unlikely
+to change the contact decision.
+
+The \emph{evaluated region} contains grid points within one nominal THz
+spot radius of an acquired sample. More distant predictions remain
+unassessed for control; the GP length scales do not set this distance limit.
+Let $a_t$ be the fraction of this region identified as a gap by the feature
+means after update $t$. We define \emph{good contact} as $a_t<a_{\max}$,
+where $a_{\max}$ is the accepted residual gap fraction.
+
+Uncertainty is checked using intervals $\mu_j\pm\beta_j s_j$, with
+multipliers $\beta_j$ selected from training data. A point confidently
+indicates a gap if either interval lies below $\tau$, and contact if both
+lie above it. Otherwise it is uncertain. For a detected gap, let $G_t$
+be its largest connected group of grid points. Its \emph{centroid}, the
+average position of these points, is
+\begin{equation}
+\mathbf c_t=\frac{1}{|G_t|}\sum_{\mathbf x\in G_t}\mathbf x.
+\label{eq:centroid}
+\end{equation}
+Stopping on a detected gap also requires direct gap measurements.
+After a minimum travel $L_{\min}$, the uncertain fraction must not exceed
+$u_{\max}$ and the contact decision must remain unchanged over consecutive
+updates. For a localised gap, its side must remain unchanged and centroid
+movement per update must not exceed $\delta_c$.
+The stage stops at the end of the current
+straight segment; a contradictory update cancels the request. Otherwise,
+it completes the 80-mm route.
+
+\subsection{Probe Correction}
+\label{sec:correction}
+
+Correction lowers the side of the window separated from the skin.
+We estimate this direction from the map, choose a small rotation, and
+lift the probe before tilting to avoid dragging tissue.
+
+We fit a plane to $\log[p_g/(1-p_g)]$ over the evaluated region, weighting
+confident predictions more strongly. Its slope gives the direction in
+which gap probability increases. The unit direction
+$\mathbf d=[d_x,d_y]^\top$ identifies the side to lower. The fit is used
+only with sufficient measured coverage and a clear spatial change in the
+map. For a compact gap without a reliable slope, we point towards its
+centroid, weighted by gap probability and confidence, and use a smaller
+rotation limit. If neither direction is reliable, the probe holds its
+orientation.
+
+The rotation magnitude depends on gap fraction $a_t$ and map confidence
+$c\in[0,1]$:
+\begin{equation}
+\alpha=\operatorname{clip}
+\left(\alpha_{\min}+(\alpha_{\max}-\alpha_{\min})\sqrt{a_t}\,c,
+0,\alpha_{\max}\right).
+\label{eq:angle}
+\end{equation}
+Larger gaps receive larger steps at the same confidence. Confidence
+combines the variation in gap probability, direction quality and
+prediction uncertainty. We use $\alpha_{\min}=1^\circ$, select
+$\alpha_{\max}$ before each session, and also limit total rotation
+across corrections. Roll about the local $x$ axis and pitch about $y$ are
+$\Delta\theta_x=-\alpha d_y$ and $\Delta\theta_y=-\alpha d_x$;
+the signs follow the calibrated THz-to-probe mapping.
+
+The probe retracts 20~mm along its approach axis. We apply
+$R_y(\Delta\theta_y)R_x(\Delta\theta_x)$ to its current orientation
+about the modelled tip, keeping that lifted tip position fixed. This
+keeps the measurement site approximately unchanged. The probe approaches
+again, restores contact force and repeats the THz check. Up to two
+corrections are allowed, stopping at good contact or insufficient further
+improvement. Checking the new contact before another rotation is important
+because the intended application involves physical contact with patients.

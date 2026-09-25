@@ -1,0 +1,162 @@
+{
+  "commanded_target_pose": {
+    "frame_id": "iiwa_link_0",
+    "orientation": [
+      0.7052829728688078,
+      0.7066876884575832,
+      0.053432528192274543,
+      0.017703222723456286
+    ],
+    "position": [
+      0.6117482683855726,
+      0.04675737053057655,
+      0.026389514700830036
+    ],
+    "stamp": 0.0
+  },
+  "error": "StageScanError: Stage /init request failed: HTTPConnectionPool(host='192.170.10.10', port=5000): Max retries exceeded with url: /init (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7f1d8affd2b0>: Failed to establish a new connection: [Errno 111] Connection refused'))",
+  "events": [
+    {
+      "phase": "setup",
+      "ros_time": 1786359922.3670728,
+      "state": "reference_clearance_motion",
+      "wall_time": 1786359922.3670816
+    },
+    {
+      "phase": "setup",
+      "ros_time": 1786359930.3712888,
+      "state": "random_angle_motion",
+      "wall_time": 1786359930.3713174
+    },
+    {
+      "phase": "setup",
+      "ros_time": 1786359938.372913,
+      "state": "waiting_for_airgap_system",
+      "wall_time": 1786359938.3729277
+    },
+    {
+      "health": {
+        "acquisition_sequence": "air_reference_then_new_contact_then_scan",
+        "contact_wait_timeout_s": 60.0,
+        "coordinate_frames": {
+          "force_to_thz_xy": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0
+            ]
+          ],
+          "output": "legacy_x_neg_y",
+          "stage_to_thz_xy": [
+            [
+              0.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "thz": "+X right, +Y up when facing the THz plane"
+        },
+        "early_stop_enabled": false,
+        "final_plot_persistence": "until_next_scan_or_window_close",
+        "force": {
+          "contact_confirmation_s": 0.1,
+          "contact_direction_window_s": [
+            0.02,
+            0.15
+          ],
+          "contact_threshold_n": 1.0,
+          "enabled": true,
+          "frame_id": "base_link",
+          "latest_sample_age_s": 0.005606830003671348,
+          "message_type": "geometry_msgs/WrenchStamped",
+          "minimum_direction_concentration": 0.92,
+          "minimum_xy_snr": 2.5,
+          "resolved_topic": "/cartesian_wrench_tool_biased",
+          "ros_error": "",
+          "ros_subscriber_started": true,
+          "sample_count": 416,
+          "topic": "/cartesian_wrench_tool_biased/wrench/force"
+        },
+        "force_prior_strength": 0.05,
+        "full_route_distance_mm": 80.0,
+        "hardware_enabled": true,
+        "live_plot_enabled": true,
+        "minimum_gap_area_fraction": 0.05,
+        "minimum_observed_air_points": 5,
+        "model": "four_direction_predictive_loss_gp_v3_deployment",
+        "monitor_update_distance_mm": 0.5,
+        "plot_enabled": true,
+        "plot_process_mode": "spawn_isolated",
+        "post_contact_settle_s": 6.0,
+        "post_reference_commanded_distance_mm": 89.89949493661166,
+        "route_bounds_mm": [
+          -7.0,
+          7.0,
+          -7.0,
+          7.0
+        ],
+        "route_inset_mm": 4.0,
+        "route_return_transfer_distance_mm": 0.0,
+        "route_start_transfer_distance_mm": 9.899494936611665,
+        "scan_bounds_mm": [
+          -11.0,
+          11.0,
+          -11.0,
+          11.0
+        ],
+        "spiral_pitch_mm": 4.0,
+        "spot_size_mm": 3.0,
+        "stage_request_retries": 5,
+        "stage_retry_delay_s": 0.5,
+        "stage_server_url": "http://192.170.10.10:5000",
+        "status": "ready",
+        "stopping_mode": "monitor_only_covered_spot_footprint_uncertainty",
+        "stopping_uncertainty_scope": "query cells within spot_size_mm/2 of acquired path",
+        "stopping_uncertainty_threshold": 0.5,
+        "turn_dwell_s": 0.25
+      },
+      "phase": "setup",
+      "ros_time": 1786359943.404848,
+      "state": "airgap_system_ready",
+      "wall_time": 1786359943.404868
+    },
+    {
+      "phase": "pre_correction",
+      "ros_time": 1786359943.4063625,
+      "state": "air_reference_requested",
+      "wall_time": 1786359943.406389
+    }
+  ],
+  "phases": {},
+  "schema_version": 1,
+  "session_id": "airgap_xy_validation_20260810_120522",
+  "status": "failed",
+  "theoretical_plane": {
+    "normal_in_reference_tool_frame": [
+      0.06975647374412529,
+      0.10427383718471567,
+      0.9920992900156519
+    ],
+    "plane_dz_dx": -0.0703119883726807,
+    "plane_dz_dy": -0.10510423526567647,
+    "relative_quaternion_xyzw": [
+      -0.05230407459247085,
+      0.034851668155187324,
+      -0.0018264985323228533,
+      0.9980211966240684
+    ],
+    "rotation_order": "xy"
+  },
+  "trial": {
+    "attempt": 1,
+    "index": 1,
+    "x_deg": -6.0,
+    "y_deg": 4.0
+  }
+}

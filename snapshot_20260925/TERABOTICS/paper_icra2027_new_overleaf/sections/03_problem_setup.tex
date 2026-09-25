@@ -1,0 +1,71 @@
+\section{Problem Setup}
+\label{sec:setup}
+
+The experiments use the PicoBot platform, comprising a KUKA LBR Med14
+robot, an RGB-D camera, a force--torque sensor, and a THz probe with an
+internal XY scanning stage~\cite{Dogra2025PicoBot,Young2025PicoBotImaging}.
+As shown in Fig.~\ref{fig:hardware}, the THz optics are enclosed within the
+probe head, with the quartz window located at the distal end of the probe.
+The RGB-D camera is mounted on the probe and faces the measurement surface.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/picobot_setup.png}
+    \caption{PicoBot experimental setup and system architecture. The Linux
+    computer performs robot control and GP prediction, while the THz
+    computer controls waveform acquisition and XY-stage motion. The two
+    computers communicate through a Flask HTTP interface. The inset shows
+    the PicoBot probe head, with the THz optics enclosed inside the probe
+    and the quartz window at its distal end. Cables and optical fibres
+    connected to the probe can introduce motion-dependent mechanical
+    disturbance during robot movement, and therefore introduce noise to the force sensor.}
+    \label{fig:hardware}
+\end{figure}
+
+The THz computer handles waveform acquisition and XY-stage motion, whereas
+the Linux computer runs the robot controller, graphical interface, and GP
+prediction. A Flask HTTP interface connects the two computers and transfers
+stage commands, measured THz waveforms, and stage positions. This allows
+robot motion and contact prediction to be coordinated with the internal THz
+scan.
+
+The internal XY stage moves the THz spot across a $22\times22$-mm
+measurement field while the probe window remains against the skin. The spot
+diameter is approximately 3~mm in the present setup. A reflected THz waveform
+is recorded at each stage position. An air reference is acquired before
+contact so that subsequent measurements can be compared with the
+quartz--air response.
+
+During measurement, an operator selects a target point in the RGB image.
+The corresponding depth data provide its three-dimensional position and an
+estimate of the local surface normal, following the camera-guided
+positioning used in earlier PicoBot work~\cite{Dogra2025PicoBot,chakraborty2026markerless}.
+This pose is used as the initial target
+for the robot, which first moves to an approach position near the surface and
+then advances using the PicoBot compliant impedance controller until
+contact is detected~\cite{Dogra2025PicoBot}.
+
+We define the probe $z$ axis as normal to the quartz window, with $x$ and
+$y$ lying in the window plane. The force component $F_z$ is used to detect
+initial contact and is subsequently regulated by the existing force
+controller. Its operating range is 0--5~N; the correction experiments used
+a 3-N target with a 5-N safety cap. The components $F_x$ and $F_y$ describe
+forces parallel to the probe window.
+
+A separate evaluation of the camera-based pose estimate on a rigid PLA hand
+phantom gave a mean surface-normal error of $3.91^\circ$ over 300 estimates
+at five CAD-defined target locations. The reference normals were transformed
+into the camera frame using an ArUco marker. This provides a suitable initial
+alignment, but residual angular error, local surface curvature, and deformation
+under load can still affect contact across the
+probe window.
+
+Once contact is established, the stage can perform a complete THz scan.
+Waveforms are acquired during stage motion, and most of the measurement time
+is associated with moving the internal stage. The robot maintains the
+selected contact force throughout the scan. However, a stable $F_z$ only
+indicates that the probe is pressing against the surface; it does not
+guarantee contact across the full quartz window. Part of the window may still
+be separated from the skin by an air gap. The problem addressed in this work
+is therefore to detect and localise such gaps using only a partial THz scan,
+and then use the predicted gap location to correct the probe orientation.

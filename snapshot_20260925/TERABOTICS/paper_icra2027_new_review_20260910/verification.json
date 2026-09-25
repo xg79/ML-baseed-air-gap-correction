@@ -1,0 +1,80 @@
+{
+  "pages": 7,
+  "page_details": [
+    {
+      "page": 1,
+      "characters": 5503,
+      "images": 0,
+      "first_lines": [
+        "Gaussian Process Prediction and Correction of Air Gaps",
+        "for Robotic Terahertz Sensing",
+        "Anonymous Authors"
+      ]
+    },
+    {
+      "page": 2,
+      "characters": 3951,
+      "images": 3,
+      "first_lines": [
+        "RGB-D camera",
+        "Contact prediction",
+        "Robot correction"
+      ]
+    },
+    {
+      "page": 3,
+      "characters": 4550,
+      "images": 0,
+      "first_lines": [
+        "Contact force",
+        "initial direction",
+        "Sparse THz scan"
+      ]
+    },
+    {
+      "page": 4,
+      "characters": 5264,
+      "images": 7,
+      "first_lines": [
+        "\u221210",
+        "0",
+        "10"
+      ]
+    },
+    {
+      "page": 5,
+      "characters": 4532,
+      "images": 1,
+      "first_lines": [
+        "Fig. 4.",
+        "Bed surface used to collect the 32 training scans and for separate",
+        "validation contacts. Contact data for GP training were collected on the"
+      ]
+    },
+    {
+      "page": 6,
+      "characters": 4511,
+      "images": 0,
+      "first_lines": [
+        "\u221210",
+        "\u22125",
+        "0"
+      ]
+    },
+    {
+      "page": 7,
+      "characters": 5329,
+      "images": 4,
+      "first_lines": [
+        "gap",
+        "(a) Before correction",
+        "contact"
+      ]
+    }
+  ],
+  "all_references_resolved": true,
+  "disallowed_terms_absent": true,
+  "all_centroid_pairs_raw_verified": true,
+  "base_commit": "e841701538168729051a3d2f315fd99b45cee01c",
+  "warnings": []
+}

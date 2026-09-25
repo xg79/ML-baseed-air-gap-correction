@@ -1,0 +1,134 @@
+{
+  "angle_trials": [
+    {
+      "index": 1,
+      "x_deg": -6.0,
+      "y_deg": 4.0
+    },
+    {
+      "index": 2,
+      "x_deg": 5.0,
+      "y_deg": -4.0
+    },
+    {
+      "index": 3,
+      "x_deg": 5.0,
+      "y_deg": 2.0
+    },
+    {
+      "index": 4,
+      "x_deg": -4.0,
+      "y_deg": -3.0
+    },
+    {
+      "index": 5,
+      "x_deg": -8.0,
+      "y_deg": -4.0
+    }
+  ],
+  "created_wall_time": 1786448020.2060633,
+  "force_config": {
+    "auto_ramp": false,
+    "auto_start_wrench": true,
+    "bias_result_timeout_s": 5.0,
+    "contact_confirm_duration_s": 0.1,
+    "contact_release_threshold_N": 0.3,
+    "contact_threshold_N": 1.0,
+    "contact_timeout_s": 30.0,
+    "desired_force_N": 3.0,
+    "maximum_force_N": 5.0,
+    "maximum_speed_mm_s": 20.0,
+    "maximum_travel_m": 0.12,
+    "ramp_rate_N_s": 0.2,
+    "wrench_start_timeout_s": 12.0
+  },
+  "random_seed": 20260818,
+  "reference_pose": {
+    "frame_id": "iiwa_link_0",
+    "orientation": {
+      "w": 0.005310668677995127,
+      "x": 0.7079662839899911,
+      "y": 0.7061788462557148,
+      "z": -0.008183803061169026
+    },
+    "position": {
+      "x": 0.6117482683855726,
+      "y": 0.04675737053057655,
+      "z": -0.003610485299169963
+    }
+  },
+  "schema_version": 2,
+  "session_id": "airgap_xy_validation_20260811_123340",
+  "thz_config": {
+    "air_gap_processing_source": "/home/picobothz/Videos/air_gap_client_original.py",
+    "home_timeout_s": 60.0,
+    "initialize_devices": true,
+    "live_visualization": true,
+    "move_timeout_s": 30.0,
+    "point_duration_s": 10.0,
+    "position_tolerance_mm": 0.001,
+    "probe_radius_mm": 12.5,
+    "request_retries": 5,
+    "request_retry_delay_s": 0.5,
+    "server_start_delay_s": 6.0,
+    "server_url": "http://192.170.10.10:5000",
+    "stage_retry_interval_s": 10.0,
+    "stage_retry_limit": -1,
+    "step_mm": 1.0,
+    "terasmart_ip_on_server": "127.0.0.1",
+    "terasmart_port": 8001,
+    "turn_settle_s": 0.25,
+    "visualization_hold_s": 5.0,
+    "xmax_mm": 11.0,
+    "xmin_mm": -11.0,
+    "ymax_mm": 11.0,
+    "ymin_mm": -11.0
+  },
+  "validation_config": {
+    "air_reference_timeout_s": 45.0,
+    "airgap_health_url": "http://127.0.0.1:5000/health",
+    "airgap_scan_status_url": "http://127.0.0.1:5000/scan_status",
+    "airgap_scan_timeout_s": 600.0,
+    "angle_pairs_deg": [],
+    "auto_start_local_system": true,
+    "correction_gain_rad_per_m": 52.0,
+    "force_controller_service": "/picobot_gui/set_force_controller",
+    "interface_timeout_s": 10.0,
+    "legacy_square_python": "/home/picobothz/Videos/venv/bin/python3",
+    "legacy_square_radius_mm": 7.0,
+    "maximum_abs_angle_deg": 8.0,
+    "maximum_correction_rounds": 2,
+    "maximum_cumulative_correction_deg": 12.0,
+    "minimum_abs_angle_deg": 2.0,
+    "minimum_repeat_improvement_area": 0.01,
+    "minimum_repeat_improvement_fraction": 0.05,
+    "publish_strategy": "smart_bounded_v1",
+    "publish_timeout_s": 90.0,
+    "random_angles": {
+      "count": 5,
+      "maximum_abs_deg": 8.0,
+      "minimum_abs_deg": 2.0,
+      "resolution_deg": 1.0,
+      "seed": 20260818
+    },
+    "require_early_stop": true,
+    "retract_distance_m": 0.02,
+    "retract_wait_s": 6.0,
+    "rotation_order": "xy",
+    "run_legacy_square_scan": true,
+    "session_prefix": "airgap_xy_validation",
+    "smart_publish": {
+      "maximum_angle_deg": 7.5,
+      "maximum_centroid_fallback_angle_deg": 5.0,
+      "minimum_angle_deg": 1.0,
+      "minimum_centroid_offset_mm": 1.0,
+      "minimum_covered_cells": 300,
+      "minimum_gap_area_fraction": 0.05,
+      "minimum_gradient_norm_per_mm": 0.05,
+      "minimum_plane_r_squared": 0.35,
+      "minimum_probability_contrast": 0.2,
+      "minimum_uncertainty_reliability": 0.35
+    },
+    "system_retry_interval_s": 5.0
+  }
+}

@@ -1,0 +1,2 @@
+setup_id,route_instance_id,contact_drift_flag,trajectory_discontinuity_flag,missing_waveform_flag,sensor_saturation_flag,calibration_valid_flag,external_photo_available,endoscope_photo_available,dense_reference_pair_valid,include_in_analysis,exclusion_reason,reviewer_code
+SETUP_ID,ROUTE_INSTANCE_ID,no,no,no,no,yes,yes,yes,yes,yes,,REVIEWER_CODE

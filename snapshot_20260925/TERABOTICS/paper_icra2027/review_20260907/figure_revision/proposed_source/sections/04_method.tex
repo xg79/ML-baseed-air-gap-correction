@@ -1,0 +1,340 @@
+\section{Methods}
+\label{sec:methods}
+
+Starting from the pose and contact load described in Sec.~II, the proposed
+method estimates the contact field from sparse THz measurements, stops scanning
+when the estimate is sufficiently stable, and uses a reliable local gap
+direction to correct probe orientation. The following subsections describe
+the THz features, scanning path, GP kernel optimization, stopping conditions,
+and robot correction.
+
+\subsection{THz Features for Contact Estimation}
+
+At stage position $\mathbf x$, the received waveform is converted to a complex
+response $Z(f,\mathbf x)$ relative to the quartz--air reference over
+0.1--1.0~THz. Development experiments comparing waveform descriptors found
+that amplitude and phase provided the two most useful and complementary
+indicators of an air interface. We therefore retain both continuous signals
+through spatial inference and combine their evidence at the decision stage:
+\begin{align}
+e_A(\mathbf{x}) &= \log\!\left(
+\sqrt{F^{-1}\!\sum_f (|Z(f,\mathbf{x})|-1)^2}+\epsilon\right), \\
+e_\phi(\mathbf{x}) &= \log\!\left(
+\sqrt{F^{-1}\!\sum_f \angle Z(f,\mathbf{x})^2}+\epsilon\right).
+\end{align}
+Air-like measurements lie closer to the reference, giving the operational
+rule
+\begin{equation}
+e_A(\mathbf{x})\leq\tau \quad\lor\quad
+e_\phi(\mathbf{x})\leq\tau, \qquad \tau=-1.5.
+\label{eq:air_rule}
+\end{equation}
+The threshold is applied after continuous-field prediction; it is neither a
+manual label nor a GP regression target. At present, $\tau$ is reported as an
+empirically selected operating threshold inherited from the preceding THz
+client and held unchanged throughout model fitting and evaluation.
+\todo{Add the original development records and quantitative threshold-selection
+procedure.}
+
+Each stage position integrates a roughly 3-mm-diameter THz spot. Moreover, a
+tilt-induced air gap normally occupies
+a finite patch of the interface. Nearby measurements can therefore share
+information about the same patch, which makes local spatial prediction
+possible. This assumption does not justify guessing an isolated gap far from
+the measured path: such cells remain explicitly unassessed by the controller.
+Separate GPs are used for $e_A$ and $e_\phi$ so that their different spatial
+scales, noise, and uncertainty are retained; their evidence is combined only
+when making the contact decision.
+
+\subsection{Sparse Scanning Path}
+
+We use \emph{complete dense scan} for the 22-line zig-zag covering the
+$22\times22$-mm measurement field. Its approximately five-minute duration is
+dominated by movement of the XY stage. A \emph{sparse scan} follows a shorter
+path to assess contact; a \emph{scan prefix} is the part of this path already
+measured when a decision is made. Figure~\ref{fig:route} shows the candidate
+scanning patterns and the final sparse path.
+
+For successive stage positions $\mathbf x_1,\ldots,\mathbf x_t$, the scanned
+distance is the total length travelled along the path:
+\begin{equation}
+L_t=\sum_{i=2}^{t}\|\mathbf x_i-\mathbf x_{i-1}\|_2 .
+\label{eq:path_length}
+\end{equation}
+Reported path lengths measure motion of the internal XY stage and exclude its
+initial move to the first scan position. The complete dense scan requires
+484.5~mm of travel. Even a path with spacing comparable to the 3-mm THz spot
+requires about 200~mm to sample across the field. The proposed method therefore
+uses local prediction to obtain a contact decision from a shorter path.
+
+We selected the scanning path before optimizing the GP kernel parameters.
+First, 160 simulated fields represented good contact, a response due to dryness,
+gaps at four edges, a central gap, and a gap across most of the field, with 20
+fields per case. These tests showed that visiting the boundary first finds an
+edge gap sooner, while reaching a central gap later. We then compared five
+candidate paths using 126 previously acquired hospital dense scans: a path
+combining the perimeter and a zig-zag, two spirals progressing inward from the
+boundary, and zig-zags with 12 or 8 passes. Measurements along each candidate
+path were extracted from the stored scans. At the same 200-mm travel distance,
+we compared the weighted gap centroids with those obtained from the complete
+field. A centroid describes the spatial centre of the gap evidence, with
+stronger evidence receiving greater weight. This comparison informed the
+sampling order for subsequent sparse scans.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{route_selection.pdf}
+    \caption{Scanning paths. (a)--(b) Zig-zag and perimeter-first paths after
+200~mm of travel; gray lines show the remaining path and the shaded strip
+illustrates an edge gap. (c) The final 80-mm sparse path, with 4-mm spacing
+and a 4-mm inset from the field boundary. Black dots mark the starting
+positions; the dashed outline in (c) marks the measurement field.}
+    \label{fig:route}
+\end{figure}
+
+A gap caused by probe tilt often begins at one side of the window. We therefore
+use a path that starts near the boundary and proceeds inward. Following the
+path comparison, we shortened the deployed path and placed its outermost loop
+4~mm inside the measurement field. A gap extending inward from an edge can
+then be detected without following the exact window border. Gaps confined to
+unmeasured regions remain outside the scope of this contact decision.
+
+The final rectangular path spans $[-7,7]$~mm within the full $[-11,11]$-mm
+field and has 4-mm spacing between successive loops. Its total length is
+80~mm, providing 161 observations at 0.5-mm intervals. The spacing reduces
+repeated sampling of nearby positions. Only predictions within one THz spot
+radius of acquired measurements can influence the contact decision, as defined
+in Sec.~\ref{sec:stopping}. The same path is sampled from stored dense data for
+kernel optimization and followed physically during robot experiments.
+\subsection{Self-Supervised GP Kernel Optimization}
+
+Learning contact covariance directly from skin would mix air-gap geometry with
+roughness, dryness, anatomical depressions, and tissue-dependent THz response.
+We used the compliant mattress of the clinical bed shown in
+Fig.~\ref{fig:evaluation}(a) as a repeatable contact surface; below we call it
+the \emph{bed surface}. We acquired 32 dense scans while rotating about the
+probe $x$ or $y$ axis to create gaps toward all four THz frame directions over
+a predefined range of inclinations. The bed surface provides repeatable contact
+geometry for learning spatial covariance. Material equivalence to skin is not
+assumed, and transfer is evaluated separately.
+
+For each dense training scan, we first compute the amplitude and phase
+features at every measured stage position. We interpolate each feature map to
+a $161\times161$ surface and sample the selected sparse path on that surface.
+These path samples provide the GP inputs during training. Values away from the
+path are withheld from the inputs and used as prediction targets. The
+supervision thus comes from the measured THz features themselves, without
+requiring manually drawn air-gap labels.
+
+Each feature is modelled by an independent GP with an anisotropic
+Mat\'ern-$5/2$ kernel~\cite{Rasmussen2006GPML}:
+\begin{equation}
+e_j(\mathbf x)\sim\mathcal{GP}
+\left(m_j(\mathbf x),k_j(\mathbf x,\mathbf x')\right),
+\quad j\in\{A,\phi\}.
+\end{equation}
+For scan $s$, let $C_s$ contain the feature values sampled along the sparse
+path. Prediction targets are queried on a $45\times45$ grid at 0.5-mm spacing,
+restricted to locations supported by linear interpolation of the dense scan
+and more than 1.5~mm from the path. Targets are grouped by their distance from
+the path into $1.5$--$2.5$~mm, $2.5$--$4$~mm, and $>4$~mm bands.
+Writing $T_{sb}$ for the targets in band $b$ and $B_s$ for the nonempty bands,
+we optimize the kernel parameters $\theta$ to minimize
+\begin{equation}
+\begin{split}
+\mathcal L_j=\Bigg[\frac1S\sum_{s=1}^S\frac1{|B_s|}
+\sum_{b\in B_s}\frac1{|T_{sb}|}\qquad &\\
+{}\times\sum_{\mathbf x\in T_{sb}}
+\bigl(\mu_{j,\theta}(\mathbf x\mid C_s)-
+\tilde e_{js}(\mathbf x)\bigr)^2&\Bigg]^{1/2},
+\end{split}
+\label{eq:predictive_loss}
+\end{equation}
+where $\tilde e_{js}$ is the normalized feature value from the dense scan.
+Equal weighting of scans and distance bands prevents abundant nearby targets
+from dominating the objective. A conditional Gaussian likelihood then
+calibrates the predictive scale. The 32 dense scans supply both the sparse
+inputs and the withheld targets for this self-supervised learning step.
+During deployment, the learned kernel parameters are kept fixed and GP
+regression updates the predicted field as the stage acquires new measurements.
+Separate contact acquisitions are used for hardware validation.
+Axial and transverse force have different roles. A sustained
+1-N axial-force change for 0.1~s confirms first contact, after which the
+existing controller regulates normal load. For an inclined contact, the
+transverse transient indicates which side touches first. When this cue is
+sufficiently clear, it can bias an early route prefix toward the likely open
+side and help the THz estimate stabilize sooner.
+
+The transverse-force change is measured between a pre-touch baseline and the
+first 20--150~ms response. It is admitted only when the contact transient is
+no more than 5~s old, its robust axial-derivative score is at least 6,
+transverse signal-to-noise ratio is at least 2.5, and directional concentration
+is at least 0.92. An accepted direction changes only the feature means through
+a weak ramp,
+\begin{equation}
+m_j(\mathbf x)=\mu_j+0.05\,a_j
+\bigl(r_f(\mathbf x)-\overline{r_f}\bigr).
+\end{equation}
+Here $r_f$ is a zero-to-one ramp toward the force-indicated open side,
+$\overline{r_f}$ is its field mean, and $a_j$ is the channel-specific slope
+learned from the bed scans.
+If these reliability tests are not satisfied, $m_j=\mu_j$ and inference uses
+the THz measurements alone.
+
+\subsection{Contact Prediction and Early Stopping}
+\label{sec:stopping}
+
+At run time, every completed path prefix updates the same two posteriors used
+for the final decision. For query point $\mathbf x_*$,
+\begin{align}
+\mu_j^*&=m_j^*+\mathbf k_*^\top
+(\mathbf K_j+\sigma_{n,j}^2\mathbf I)^{-1}(\mathbf y_j-\mathbf m_j),\\
+s_j^{*2}&=k_j(\mathbf x_*,\mathbf x_*)-\mathbf k_*^\top
+(\mathbf K_j+\sigma_{n,j}^2\mathbf I)^{-1}\mathbf k_*.
+\end{align}
+The fixed threshold becomes a channel-wise air probability,
+\begin{equation}
+p_j(\mathbf x_*)=\Phi\!\left(\frac{\tau-\mu_j^*}
+{\sqrt{s_j^{*2}+\sigma_{n,j}^2}}\right),\quad
+p_g=1-(1-p_A)(1-p_\phi),
+\label{eq:gap_probability}
+\end{equation}
+where the final expression is the probabilistic operational OR. A cell is
+definitely air-like only when either upper confidence bound is below $\tau$,
+and definitely contact-like only when both lower bounds are above it. Other
+cells are uncertain. Only cells within the 1.5-mm spot radius of the acquired
+path are allowed to affect the decision. We call these cells the
+\emph{supported set}; more distant cells may be visualized by the GP mean but
+remain unassessed.
+
+Within this supported set, at least five directly measured air-like samples
+are required. Let $G_t$ be the largest 1.5-mm radius-connected cluster of
+supported air-like cells on the 0.5-mm query grid after route prefix $t$. Its
+geometric centroid is the average $x$ and $y$ location of the cells in this
+cluster, so it represents the spatial center of the detected gap. The centroid
+and its offset from the field center $\mathbf c_0=[0,0]^\top$ are
+\begin{equation}
+\mathbf c_t=\frac{1}{|G_t|}\sum_{\mathbf x\in G_t}\mathbf x,
+\qquad \boldsymbol\delta_t=\mathbf c_t-\mathbf c_0.
+\label{eq:centroid}
+\end{equation}
+The dominant component of $\boldsymbol\delta_t$ names the left, right, top, or
+bottom side. This converts the spatial map into a binary gap/no-gap decision
+and, for a local gap, a correction side. A supported air-like area below 5\%
+is contact adequate; an area
+at or above 35\% is labelled global, and an intermediate area uses this local
+side unless its centroid is too close to the field center. These are controller
+states derived from the THz map.
+
+Although 80~mm is much shorter than the dense raster, completing it after the
+contact state and side have stabilized still wastes stage travel. Early
+stopping therefore asks whether the current prefix would lead to the same
+decision if acquisition ended now. It is considered only after $L_t\geq40$~mm
+and requires the uncertain fraction within measured support to be at most 0.5.
+Three consecutive 0.5-mm updates must give the same contact state and direction;
+for a local gap, consecutive centroids must also satisfy
+$\|\mathbf c_t-\mathbf c_{t-1}\|_2\leq1.5$~mm. A qualifying request is executed
+only at the end of the current path segment, and any contradictory update
+cancels it. The timing comparison is therefore between a shortened prefix and
+completion of the same 80-mm outer-in route.
+
+Figure~\ref{fig:runtime-fields} illustrates the resulting progressive inference
+after the kernels and all decision parameters have been learned from the bed
+training scans.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{runtime_gp_fields.pdf}
+    \caption{Progressive inference in a representative bed surface trial before
+    correction. (a)--(b) Amplitude and phase error posterior means; white dashed
+    contours mark $\tau=-1.5$. (c) The larger confidence half-width,
+    normalized by its training-target standard deviation; gray cells are
+    outside measured support. (d) Contact (blue), air-like (orange), and
+    uncertain or unassessed (gray) cells, with the accepted correction
+    direction. The cross and circle in (d) mark the field center $\mathbf c_0$
+    and largest-component centroid $\mathbf c_t$; their dashed connector is
+    $\boldsymbol\delta_t$. The black line is the pre-specified 80-mm route.}
+    \label{fig:runtime-fields}
+\end{figure*}
+
+\subsection{Actionable Gaps and Bounded Correction}
+
+An air-like response is not automatically an \emph{actionable air gap}. The
+term denotes a locally supported, spatially asymmetric region for which a
+single bounded tilt has a well-defined direction likely to improve contact.
+The controller fits a reliability-weighted plane to the probability logits,
+$\operatorname{logit}p_g(\mathbf x)\simeq b+\mathbf g^\top\mathbf x$; its unit
+gradient points toward increasing air evidence. Minimum tests on supported
+area, covered cells, uncertainty reliability, probability contrast, gradient
+magnitude, and plane fit must all pass. A confidence-weighted centroid is used
+only as a lower-angle fallback for a compact local region. Specifically,
+$\widetilde{\mathbf c}=\sum_{\mathbf x}w(\mathbf x)\mathbf x/
+\sum_{\mathbf x}w(\mathbf x)$ with
+$w=[\max(2p_g-1,0)]^2r_u$, where $r_u$ is uncertainty reliability. This soft
+centroid is distinct from the binary centroid in Eq.~\eqref{eq:centroid} used
+to check state stability during scanning. Contact adequate,
+globally saturated, centered, or weakly supported fields produce a hold
+decision.
+
+This distinction is physically necessary. A central depression or concavity
+may remain open regardless of tilt; strong body curvature can create gaps on
+multiple sides so that closing one side opens another; and dry, diseased, or
+otherwise heterogeneous tissue can produce air-like THz features without a
+void that probe rotation can remove. The support and asymmetry conditions
+therefore restrict rotation to spatial patterns that have a clear open side.
+
+For a reliable gradient, confidence is
+$c=(\Delta p\,R^2\,\bar r_u)^{1/3}$, where $\Delta p$ is the 90th--10th
+probability contrast and $\bar r_u$ is mean uncertainty reliability. If $a$ is
+the supported gap-area fraction, the commanded tilt magnitude is
+\begin{equation}
+\alpha=\operatorname{clip}\!\left[
+\alpha_{\min}+(\alpha_{\max}-\alpha_{\min})\sqrt a\,c,
+0,\alpha_{\max}\right].
+\end{equation}
+The controller maps the accepted direction
+$\mathbf d=[d_x,d_y]^\top$ to
+$\Delta\mathrm{roll}\propto-d_y$ and
+$\Delta\mathrm{pitch}\propto-d_x$, with magnitude determined by area and map
+confidence.
+
+The desired physical effect is to bring the open side toward skin while
+changing the nominal target as little as possible. Before rotating, the robot
+stops force control and retracts 20~mm along $-z_{\rm tool}$. At this unloaded
+pose it holds the measured Cartesian translation of the modeled probe tip TCP
+fixed and composes a local roll and pitch update about that TCP. It then approaches
+the same nominal target, re-establishes the 3-N validation load (5-N cap), and
+repeats the THz check. We deliberately describe this as the same nominal target,
+because soft-tissue deformation and the changed orientation can shift the
+physical contact patch. Unloading before rotation avoids sliding a loaded
+quartz window across skin and limits tangential tissue dragging.
+
+Commands are bounded to $1^\circ$--$6^\circ$ (centroid fallback at most
+$4^\circ$), with no more than two rounds and $10^\circ$ cumulative rotation.
+Repetition stops after contact becomes adequate or the preceding update fails
+to reduce supported gap area sufficiently. Table~\ref{tab:gates} summarizes
+the final decision conditions. These conservative conditions reflect the
+intended patient setting: the robot applies a physical correction only when
+measured support, uncertainty, and direction indicate that a small bounded
+update is reliable.
+
+\begin{table}[t]
+\caption{Final controller decision thresholds and motion bounds.}
+\label{tab:gates}
+\centering
+\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+Quantity & Required value \\
+\midrule
+Supported gap-area fraction & $\geq0.05$ \\
+Covered grid cells & $\geq300$ \\
+Mean uncertainty reliability & $\geq0.35$ \\
+Probability contrast $\Delta p$ & $\geq0.20$ \\
+Gradient norm & $\geq0.05$~mm$^{-1}$ \\
+Weighted plane $R^2$ & $\geq0.35$ \\
+Rotation / cumulative rotation & $1$--$6^\circ$ / $10^\circ$ \\
+Correction rounds & $\leq2$ \\
+\bottomrule
+\end{tabular}
+\end{table}

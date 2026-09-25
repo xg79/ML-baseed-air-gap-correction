@@ -1,0 +1,18 @@
+\section{Conclusion}
+
+We presented a GP method that uses the installed THz sensor to predict
+contact quality, stop scanning when enough information is available, and
+guide probe correction. Force provides an initial directional cue; THz
+measurements update the prediction and its uncertainty. The robot lifts
+the probe before tilting and checks contact again after returning to the
+surface.
+
+On the bed surface, scans that stopped early had a median duration of
+33.6~s, compared with 50.5~s for complete sparse scans and 252.9~s for
+dense scans. The bounded controller reduced the estimated gap area in
+two of four corrected bed contacts, with one reaching the contact criterion.
+Tests with two
+volunteers also demonstrated improvement after correction. These results
+show that the existing probe can supply useful contact feedback with less
+scanning and support physical contact correction without additional
+sensing hardware.

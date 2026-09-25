@@ -1,0 +1,19 @@
+<launch>
+  <arg name="file" default="test_file"/>
+  <arg name="wait_for_start_anchor" default="true"/>
+  <arg name="record_command_pose" default="false"/>
+  <arg name="record_camera" default="false"/>
+  <arg name="record_pointcloud" default="false"/>
+
+  <node pkg="picobot_control"
+        type="record_bag.py"
+        name="record_bag"
+        output="screen"
+        args="$(arg file)">
+    <param name="wait_for_start_anchor" value="$(arg wait_for_start_anchor)"/>
+    <param name="command_pose_topic"
+           value="$(eval '/iiwa/CartesianImpedance_trajectory_controller/reference_pose' if arg('record_command_pose') == 'true' else '')"/>
+    <param name="record_camera" value="$(arg record_camera)"/>
+    <param name="record_pointcloud" value="$(arg record_pointcloud)"/>
+  </node>
+</launch>

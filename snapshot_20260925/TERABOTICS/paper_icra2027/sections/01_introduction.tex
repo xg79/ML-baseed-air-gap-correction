@@ -1,0 +1,65 @@
+\section{Introduction}
+
+Terahertz (THz) radiation is non-ionizing and strongly sensitive to tissue
+water, making it promising for in-vivo assessment of hydration-dependent skin
+conditions~\cite{Young2024Skin}. Contact measurements are nevertheless highly
+sensitive to probe pose and pressure~\cite{Wang2018Pressure}. Handheld probes
+therefore exhibit tremor, pose drift, and load variation during the required
+acquisition. PicoBot addressed these limitations by combining a robot, RGB-D
+perception, and force-controlled contact, producing substantially more stable
+THz measurements than handheld operation~\cite{Dogra2025PicoBot}. The hardware,
+force controller, and axial contact detector described in that work provide the
+platform used here.
+
+Uniform normal load does not, however, guarantee uniform contact across the
+22-mm probe window. The RGB-D normal is estimated before deformable skin is
+loaded, so depth noise, local curvature, and deformation can leave one side of
+the footprint open after the robot has detected contact. Window contact,
+occlusion, and trapped air are known to alter reflected THz signals
+\cite{Sun2018Occlusion,Karimi2025AirGaps}; the artifact can therefore be
+confused with genuine tissue variation, which itself changes across body sites
+\cite{Zaytsev2015SkinVariation}. The required quantity is the post-contact
+spatial interface, which the external camera can no longer see.
+
+Axial force solves a different problem: it detects contact and regulates normal
+load. We tested whether the transient transverse ($x$--$y$) force at first
+contact also identifies the open side of a partially contacting probe. It is
+occasionally informative, but neither sufficiently sensitive nor directionally
+consistent to be a standalone air-gap sensor. Robotic ultrasound has used
+modality-derived confidence and force feedback to improve probe orientation
+\cite{Jiang2023Ultrasound,Chatelain2017Confidence,Jiang2020NormalPositioning}.
+THz differs in one
+important respect: the contact field is not available as a video-rate image but
+must be sampled by the probe's internal XY stage.
+
+A complete dense zig-zag takes approximately five minutes because this stage
+moves slowly, making exhaustive inspection impractical during an
+acquisition. Adding a laser or another contact sensor would introduce hardware,
+calibration, and line-of-sight constraints at the robotic end effector. We
+instead ask whether a travel-limited subset of measurements from the existing
+THz transceiver can reconstruct enough of the interface to decide both
+\emph{whether} and \emph{how} the probe should be reoriented. This links the
+problem to GP spatial sensing and informative path planning
+\cite{Krause2008SensorPlacement,Marchant2014PathPlanning}, but adds a physical
+contact decision and correction loop.
+
+Our solution samples the perimeter first, reconstructs continuous amplitude-
+and phase-based contact-quality fields, and retains uncertainty so that
+unvisited regions cannot generate an unsupported command. A confident gap
+causes the robot to unload and retract the probe, apply a bounded orientation
+update, re-establish the selected normal force, and verify contact again.
+Retraction avoids sliding the loaded window laterally across skin. The loop is
+integrated after a markerless RGB-D landing initializer, but its evidence comes
+from the post-contact THz interface itself.
+
+The primary contribution is a THz-native residual-contact method that combines
+experimentally selected sparse sampling, masked self-supervised spatial
+learning, uncertainty based decision conditions, and bounded physical correction without
+additional sensing hardware. As a secondary contribution, we develop and
+validate a markerless RGB-D target tracking and pose initialization pipeline
+that removes fiducial marker and predefined facial landmark requirements,
+extending the earlier face-specific workflow~\cite{Chakraborty2026Face} to
+operator selected targets across accessible body regions.
+
+We next identify where this residual-contact loop enters the existing PicoBot
+acquisition.

@@ -1,0 +1,66 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Terahertz (THz) sensing offers a way to study skin without taking a tissue
+sample. THz radiation is non-ionizing and sensitive to water content. Clinical
+studies have measured differences between healthy skin and skin affected by
+eczema, psoriasis, or cancer~\cite{Young2024Skin,Young2025InVivo}.
+These findings have motivated the development of THz imaging for assessing
+skin conditions and investigating lesion margins~\cite{Young2025PicoBotImaging}.
+For this application, changes in the measured signal should reflect changes
+in the skin, so repeatable contact between the probe and skin is important.
+
+In the clinical procedure, a clinician identifies a lesion region of interest
+and a healthy control site for comparison~\cite{Young2025InVivo}. The probe's
+flat quartz window is pressed against each site while THz measurements are
+taken. An internal XY stage moves the measurement spot across the window.
+A complete scan takes several minutes, during which small changes in probe
+position or applied force can affect the signal~\cite{Wang2018Pressure}.
+Holding the probe steady by hand for this period is difficult. PicoBot uses
+a medical robotic arm with compliant motion and force control to maintain
+the probe position and contact force~\cite{Dogra2025PicoBot}, as shown in
+Fig.~\ref{fig:setup}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{setup_panel.pdf}
+    \caption{PicoBot holds a THz probe against the skin while an internal
+    stage scans the contact window. This work adds contact prediction and
+    probe correction using the installed sensors.}
+    \label{fig:setup}
+\end{figure}
+
+The robot first uses depth data to estimate the target position and surface
+normal, the direction perpendicular to the skin. It approaches this target
+and maintains a selected contact force. This provides a repeatable starting
+point, but does not check contact across the whole window. Local curvature,
+errors in the estimated normal, and deformation under pressure can leave
+air gaps. Such gaps alter the reflected THz response and can obscure the
+skin information that the measurement is intended to capture
+\cite{Karimi2025AirGaps}. A contact check is therefore needed after the
+probe has reached the skin.
+
+The THz sensor itself can provide this check: an interface with air gives a
+different response from an interface with skin. However, scanning the entire
+window before deciding whether to correct the probe would add several
+minutes to the procedure. Our aim is to obtain enough information to make
+this decision sooner. We use Gaussian process (GP) regression to predict
+the contact map from a short sequence of measurements. A GP describes both
+the predicted signal and its uncertainty, allowing the robot to decide
+whether more scanning is needed. This use of spatial prediction builds on
+GP methods for selecting informative measurements
+\cite{Rasmussen2006GPML,Krause2008SensorPlacement,Marchant2014PathPlanning}.
+
+This paper makes two contributions. First, a GP contact prediction method
+uses sparse THz measurements and a force-based directional prior to decide
+when scanning can stop. Second, the predicted gap location provides feedback
+for probe orientation correction. The robot lifts the probe before tilting,
+restores contact, and checks the result. Both steps use sensing hardware
+already installed in PicoBot.
+
+Section~\ref{sec:setup} describes the measurement platform, and
+Sec.~\ref{sec:methods} presents prediction, stopping, and correction.
+Section~\ref{sec:experiments} evaluates the method on a compliant bed surface
+against complete scans and a contact detector without GP prediction.
+It also presents deployment examples from two volunteers and the reasoning
+behind the selected scanning path.

@@ -1,0 +1,29 @@
+\section{Problem Setup}
+\label{sec:setup}
+
+The experiments use the PicoBot platform, comprising a KUKA LBR Med arm,
+an RGB-D camera, force and torque feedback, and a THz probe with an internal
+XY stage~\cite{Dogra2025PicoBot,Young2025PicoBotImaging}. The stage moves the
+THz spot across a $22\times22$-mm measurement field while the probe window
+remains against the skin. The spot diameter is approximately 3~mm in the
+present setup. The probe records the reflected THz waveform at each stage
+position. An air reference is acquired before contact so that subsequent
+waveforms can be compared with the quartz--air response.
+
+An operator selects a target in the RGB image. Depth data provide its
+three-dimensional position and an estimate of the local surface normal.
+The robot approaches this pose using the existing compliant controller.
+We define the probe $z$ axis as perpendicular to the window, with $x$ and
+$y$ lying in the window plane. The force component $F_z$ detects initial
+contact and is then regulated by the existing controller. Its operating
+range is 0--5~N; the correction experiments used a 3-N target and a 5-N cap.
+The components $F_x$ and $F_y$ describe forces parallel to the window.
+
+Once contact is established, the stage can perform a complete 22-line
+zig-zag scan. Waveforms are acquired during motion, and most of the scan
+time is spent moving the stage. The robot keeps the selected force during
+this process. However, a stable $F_z$ only establishes that the probe is
+pressing against the surface. It does not show whether part of the window
+is still separated from it. The problem addressed here is to detect and
+locate these gaps with less scanning, then use that information to adjust
+the probe orientation.

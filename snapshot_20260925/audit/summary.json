@@ -1,0 +1,21 @@
+{
+  "source": "/home/xg/Documents/TERABOTICS",
+  "included_files": 1537,
+  "included_bytes": 237540096,
+  "exclusion_reasons": {
+    "raw_campaign_or_out_of_snapshot_scope": 24,
+    "raw_array_recording_archive_or_generated_binary": 4389,
+    "unclassified_tabular_or_json_data": 320,
+    "photo_or_unclassified_image": 790,
+    "patient_linked_output": 1515,
+    "per_scan_trace_or_person_metadata": 73,
+    "large_tabular_or_json_data": 4,
+    "unclassified_file": 96,
+    "environment_cache_nested_git_or_symlink": 49,
+    "historical_render_or_review_asset": 98,
+    "possible_clinical_image": 14,
+    "symlink_not_followed": 3,
+    "credential_or_auth_file": 2
+  },
+  "note": "Excluded directories are not individually indexed. Existing base-branch files are outside this snapshot manifest."
+}

@@ -1,0 +1,32 @@
+\section{Discussion}
+
+The main benefit is obtaining contact feedback before completing a dense
+scan. The bed experiments show shorter recorded scanning times and contact
+improvement after robot motion. These are related but separate outcomes:
+stopping early means that the prediction has stabilised, not that the
+next correction is guaranteed to succeed. Larger experiments are needed
+to quantify the combined outcome
+of early detection and successful correction.
+
+The current contact measure is based on THz features and an empirical
+threshold. It describes the part of the window near the sampled path and
+does not directly measure gap height or the full physical gap area.
+Agreement with the square detector provides a useful cross-check, but both
+use the same features and threshold. Independent contact measurements and
+further evaluation of the threshold would strengthen this assessment.
+
+Skin curvature and tissue variation will also matter in clinical use.
+Tilting a flat window may close an opening on one side while creating
+another on a strongly curved surface. Dryness, roughness, and lesions can
+change both contact and the THz response~\cite{Young2025InVivo}.
+Future work will examine these cases and determine when orientation
+correction should be replaced by another contact strategy. The present
+work focuses on the prediction and correction procedure under controlled
+contacts and its initial deployment with volunteers.
+
+Shorter contact checks could reduce delays before tissue imaging and the
+time a participant must remain still. The recorded times exclude lifting,
+repositioning, and the final tissue scan, so they cannot yet be converted
+into additional patients examined per session. A future study should measure
+the complete procedure and evaluate repeated corrections across more
+participants and contact geometries.

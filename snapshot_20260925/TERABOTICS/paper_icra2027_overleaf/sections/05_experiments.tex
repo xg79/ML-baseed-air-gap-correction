@@ -1,0 +1,267 @@
+\section{Experiments and Validation}
+
+The experiments evaluated initial pose estimation, the choice of scanning
+path, and GP prediction. The complete contact assessment and correction
+procedure was then tested on the bed surface and on two volunteers. Archived
+hospital scans were used to examine contact detection on more varied skin
+conditions.
+
+\subsection{Experimental Data and Procedure}
+\label{sec:protocol}
+
+Table~\ref{tab:data_roles} summarises the data used for development and
+validation. Scanning paths were compared using 126 complete dense scans from
+63 subject and acquisition groups. These hospital scans covered lesion-centred
+regions of interest (ROI) and healthy control sites, as defined in the clinical
+protocol~\cite{Young2025InVivo}. Each complete dense scan provided the reference
+for comparing centroid locations along the candidate paths.
+
+The GP kernels were trained on 32 dense scans of the bed surface, as described
+in Sec.~III-C. After training, the kernel parameters, feature scales, force
+prior coefficient, contact threshold, and decision conditions were kept
+unchanged. Physical correction was evaluated in 12 separate trials on the same
+bed surface. This tested the method on new contacts with the material used
+for training.
+
+Contact detection was also tested on 132 archived hospital scans from 70
+subject and acquisition groups, without further kernel training or threshold
+adjustment. Physical correction on skin was evaluated in 12 laboratory trials
+with two volunteers. Measurements were taken at the volar forearm, cheek,
+forehead, and medial lower leg, where curvature can leave part of the probe
+window out of contact. Each trial recorded the initial contact map and the
+decision to hold or adjust the probe. When a correction was made, contact was
+measured again after the robot restored the 3-N load.
+
+Correction was evaluated using the fraction $a$ of the supported region
+classified as air-like. The supported region contains cells within 1.5~mm of
+the scanned path, as defined in Sec.~\ref{sec:stopping}. A decrease in $a$ after
+correction indicates improvement according to the THz estimate. The controller
+treats $a<0.05$ as adequate contact. Reported reductions are the initial value
+of $a$ minus its final value, so a negative reduction indicates an increase.
+
+Appropriate informed consent was obtained from every laboratory participant
+before measurement, and the study was approved by the Biomedical and
+Scientific Research Ethics Committee (BSREC 26/23-24). Historical hospital
+data were acquired within the TERABOTICS study under Health Research Authority
+(HRA) and Health and Care Research Wales (HCRW) approval (IRAS 270335); all
+patients had given informed consent before measurement.
+
+\begin{table}[t]
+\caption{Data used for development and validation. The hospital
+datasets overlap and their scan counts should not be added.}
+\label{tab:data_roles}
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\columnwidth}
+                    >{\raggedright\arraybackslash}p{0.27\columnwidth}
+                    >{\raggedright\arraybackslash}p{0.37\columnwidth}@{}}
+\toprule
+Study & Data & Purpose \\
+\midrule
+Pose estimation & 300 estimates on a hand phantom & Position and normal error \\
+Path comparison & 126 dense scans, 63 groups & Select sampling order \\
+GP training & 32 bed scans & Learn kernels from sparse inputs and dense targets \\
+Bed correction & 12 trials & Test correction on new contacts \\
+Hospital detection & 132 dense scans; 79 reviewed & Test detection on patient skin \\
+Volunteer correction & 12 trials, 2 volunteers & Test correction on skin \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Initial Pose and Scanning Path}
+
+Initial pose accuracy was measured using a rigid PLA hand phantom with five
+targets defined in CAD. Each target was estimated 60 times at a camera
+distance of approximately 350~mm. An 18.8-mm ArUco marker registered the CAD
+frame to the camera frame for the reference measurement. The marker was not
+an input to the pose estimator, which used the selected image point and local
+depth data described in Sec.~II.
+
+For target $i$, let $\mathbf p_i^{\rm CAD}$ and $\mathbf n_i^{\rm CAD}$ denote
+its CAD position and surface normal. The marker-based transform gives
+$\mathbf p_i^{\rm gt}=\mathbf R_C^M\mathbf p_i^{\rm CAD}+\mathbf t_C^M$ and
+$\mathbf n_i^{\rm gt}=\mathbf R_C^M\mathbf n_i^{\rm CAD}$ in camera coordinates.
+Position error is the distance from the estimated target to this reference;
+normal error is the angle between the estimated and reference normals:
+\begin{equation}
+e_p=\|\widehat{\mathbf p}_i-\mathbf p_i^{\rm gt}\|_2,\quad
+e_n=\cos^{-1}\!\left(\operatorname{clip}
+(\widehat{\mathbf n}_i^\top\mathbf n_i^{\rm gt},-1,1)\right).
+\end{equation}
+Across 300 estimates, the mean position error was 3.84~mm and the mean normal
+error was $3.91^\circ$. The mean normal error at individual targets ranged
+from $3.21^\circ$ to $4.47^\circ$. A $4^\circ$ angular error produces a height
+difference of approximately 1.5~mm across the 22-mm probe window. The
+initializer therefore provides a starting pose, but contact still needs to be
+checked after the probe is pressed against the surface.
+
+Scanning paths were compared to identify gaps with less stage travel. The
+160 simulated fields described in Sec.~III-B showed that paths starting near
+the boundary reached edge gaps sooner, but reached central gaps later. Each
+candidate path was then sampled from the 126 hospital dense scans. We measured
+the distance between the gap centroid predicted along the path and the
+centroid obtained from the complete field. This tests how closely a partial
+scan recovers the gap location.
+
+The 12-pass zig-zag provides approximately 2-mm spacing between adjacent
+lines. This is smaller than the 3-mm THz spot diameter, retaining overlap
+while reducing repeated sampling compared with the complete 22-line scan.
+It therefore provides a less densely sampled zig-zag for the path comparison.
+
+At the same 200-mm stage travel, the mean centroid offset was 1.55~mm for the
+path starting near the perimeter and 1.82~mm for the 12-pass zig-zag
+(Fig.~\ref{fig:route}). These results informed the sampling order used in
+the subsequent 80-mm sparse path. The complete 22-line scan is used
+separately as the timing reference.
+
+
+\subsection{Contact Correction on the Bed Surface}
+
+The complete correction procedure was first tested in 12 new trials on the
+bed surface. The controller applied a rotation in seven trials. The estimated
+gap fraction decreased in four of these trials, and three finished below the
+5\% criterion for adequate contact. The median reduction in $a$ across the
+seven corrections was 0.0677. In the other five trials, the probe was held in
+position because contact was already adequate or the estimated gap did not
+provide a clear correction direction.
+
+For comparison, five bed trials also used the previous PicoBot contact check.
+This check samples a square perimeter with a 7-mm half-width and reports a
+gap if any sample satisfies Eq.~\eqref{eq:air_rule}. We refer to it as the
+\emph{square scan}. It tests the perimeter without predicting the contact
+inside it. Before correction, the two methods gave the same gap/no-gap
+decision in four of the five paired trials. Their final decisions also agreed
+in all three paired trials that included a rotation. These comparisons test
+agreement with the previous detector; the reductions in $a$ evaluate the
+contact change after correction.
+\subsection{Contact Detection in Hospital Data}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.99\textwidth]{hospital_case_study.pdf}
+    \caption{Hospital contact examples. (a)--(d) Contact on a curved forehead:
+tilting to close a gap on one side can leave a gap elsewhere. The blue
+outline in (a) marks the lesion ROI below the healthy control contact.
+(e) A side view of clinical contact. (f)--(h) A local gap at a lesion ROI
+with a possible correction direction to the left. (b),(f) Original
+endoscope views; (c),(g) processed close-ups. Color denotes the predicted
+air-like probability. In (h), the cyan plus and yellow star mark the dense
+reference and predicted gap centroids.}
+    \label{fig:hospital_cases}
+\end{figure*}
+
+The hospital data provided a challenging test of the model trained on the
+bed surface. The cohort comprised older patients with skin cancer, with
+measurements taken at lesion ROIs and healthy control sites. These scans
+included curved, rough, dry, and locally depressed surfaces. Such variation
+can affect both physical contact and the THz response, making an air gap
+harder to distinguish from changes in the skin itself~\cite{Young2025InVivo}.
+The dataset therefore tests transfer to clinically varied skin rather than
+only to the more regular skin measured in the volunteer experiments.
+
+For each position on the sparse path, we selected the nearest recorded
+waveform within one THz spot radius. The model used the kernels learned from
+the bed surface, with no further training or adjustment of the decision
+conditions. This analysis evaluated contact detection from archived scans;
+no physical correction was performed on these patients as part of the test.
+
+Visual review of the THz maps, endoscope images, and external photographs
+provided gap/no-gap labels for a subset of 79 scans. The model detected
+83.3\% of the scans labelled as having a gap. Agreement with the review labels
+was 54.4\%, compared with 41.8\% when the same threshold was applied directly
+to the complete dense map. Among scans labelled as good contact, the
+proportion correctly classified increased from 6.1\% to 36.7\%.
+The GP improved overall agreement in this reviewed subset, although good
+contacts were still frequently classified as gaps. The visual labels describe
+each scan as a whole and do not provide a gap boundary at each THz position.
+
+Figure~\ref{fig:hospital_cases} illustrates two different contact conditions.
+On the curved forehead, tilting the probe to improve contact on one side can
+leave an opening on the other. This limits how much of the window can be
+brought into contact by a single tilt, and no tilt was proposed for this case.
+The second example shows a local gap on the left of the lesion ROI. The model
+identified the same side as the visual review, with a centroid offset of
+1.09~mm from the largest air-like cluster in the dense map. This local pattern
+provides a possible direction for probe correction.
+
+\subsection{Volunteer Experiments and Scanning Time}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{validation_evidence_strip.pdf}\\[-1mm]
+    \includegraphics[width=0.78\textwidth]{summary_metrics.pdf}
+    \caption{Experimental setup and contact correction. (a) Bed surface used
+for training and separate validation trials. (b),(d) Photographs taken
+before and after probe correction. (c),(e) THz maps before and after a
+separate recorded facial correction, with gap fraction $a$ decreasing
+from 0.111 to 0. Blue, gray, and orange denote contact, uncertainty, and
+an air-like response; $u$ is the uncertain fraction within the supported
+region. (f) Recorded scan durations. (g) All 15 executed correction trials;
+the blue band marks the $a<.05$ criterion for adequate contact.}
+    \label{fig:evaluation}
+\end{figure*}
+
+Physical correction on skin was evaluated in 12 trials with two volunteers.
+The controller applied a rotation in eight trials and held the probe position
+in four. Among the eight correction trials, the estimated gap fraction
+decreased in six, and three finished below 5\%. The median reduction in $a$
+was 0.2335. Contact was reassessed under the 3-N load, using the same criterion
+as the bed trials.
+
+The square scan was run in all 12 volunteer trials and the final five bed
+trials. Before correction, its decision agreed with the proposed method in
+16 of 17 paired checks (94.1\%; 95\% binomial interval 73.0--99.0\%). For
+local gaps, centroid positions from both methods were transformed to the
+same THz coordinate frame. Their offset was calculated as
+\begin{equation}
+E_{\rm square}=\|\mathbf c_{\rm GP}^{\rm THz}
+-\mathbf c_{\rm square}^{\rm THz}\|_2 .
+\end{equation}
+Across four paired local-gap cases, the median offset was 1.11~mm. The
+interquartile range, from the 25th to the 75th percentile, was 0.56--1.96~mm.
+The median is about 37\% of the 3-mm THz spot diameter. This is agreement
+between detectors, not an independent measurement of the true gap location.
+After rotation, all 11 paired final gap/no-gap decisions agreed.
+
+Scanning time was evaluated by comparing scans that stopped early with scans
+that completed the same 80-mm path. The ten shortened scans took a median of
+35.9~s, compared with 51.2~s for the 14 complete sparse scans. Eleven complete
+dense scans took a median of 252.9~s. The early-stop group median was therefore
+30\% lower than the complete sparse group and 86\% lower than the dense group
+(Fig.~\ref{fig:evaluation}(f)). These are comparisons between recorded groups,
+not paired timing measurements. Waveform acquisition is rapid, so the shorter
+times mainly reflect less XY-stage travel. They describe scanning time, not
+the duration of positioning, correction, and the full tissue examination.
+
+\begin{table}[t]
+\caption{Contact correction results. Reduced gap and final adequate
+contact are reported among trials with an executed rotation. Adequate contact
+means $a<0.05$. Square agreement refers to paired gap/no-gap checks before
+correction.}
+\label{tab:hardware_summary}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Surface & Trials & \shortstack{Reduced\\gap} &
+\shortstack{Final\\adequate} & \shortstack{Square\\agreement} \\
+\midrule
+Bed & 12 & 4/7 & 3/7 & 4/5 \\
+Skin & 12 & 6/8 & 3/8 & 12/12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Results from both surfaces are summarised in Table~\ref{tab:hardware_summary}
+and Fig.~\ref{fig:evaluation}(g). Ten of the 15 correction trials reduced the
+estimated gap fraction. Six finished below 5\% after the 3-N load was restored;
+four others improved contact without reaching this threshold. For the six
+below-threshold contacts, final $a$ ranged from 0 to 0.041 on the bed and from
+0 to 0.00125 on skin. All four of these contacts with a paired square scan had
+no air-like samples on the square path. The experiments demonstrate contact
+improvement in both settings using the existing THz probe. They also show
+that a contact decision can be obtained with less stage travel than a complete
+dense scan.
+
+\FloatBarrier

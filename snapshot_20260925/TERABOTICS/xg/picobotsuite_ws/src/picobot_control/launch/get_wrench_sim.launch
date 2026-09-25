@@ -1,0 +1,15 @@
+<launch>
+
+  <node
+    pkg="picobot_control"
+    type="get_wrench_base_sim"
+    name="get_wrench_base_sim"
+    output="screen"  />
+
+
+  <node
+    pkg="picobot_control"
+    type="wrench_transform_publisher"
+    name="wrench_transform_publisher"
+    output="screen" />
+</launch>

@@ -1,0 +1,72 @@
+\section{Introduction}
+
+Terahertz (THz) radiation is non-ionizing and sensitive to water content,
+making it useful for studying skin hydration. Clinical studies have measured
+differences between healthy skin and skin affected by eczema, psoriasis,
+or cancer~\cite{Young2024Skin,Young2025InVivo}. These findings motivate the
+development of THz sensing for assessing skin conditions and monitoring
+treatment. Imaging could also help compare a lesion with the surrounding skin
+when investigating skin cancer margins~\cite{Young2025PicoBotImaging}.
+This requires repeatable measurements across the area of interest.
+
+The THz probe used here measures skin through a flat quartz window pressed
+against the surface. Its response depends on contact pressure, and air gaps
+between the window and skin can distort the reflected signal
+\cite{Wang2018Pressure,Karimi2025AirGaps}.
+Handheld measurements are affected by small movements and changes in applied
+force. PicoBot addresses these problems by mounting the THz probe on a
+KUKA LBR Med robotic arm and using force feedback to maintain contact
+\cite{Dogra2025PicoBot}. An internal XY stage moves the measurement spot
+across the window while the robot holds the probe in place
+\cite{Young2025PicoBotImaging}, as shown in Fig.~\ref{fig:setup}.
+
+For clinical measurements, a clinician identifies the lesion region of
+interest (ROI) and a healthy control site~\cite{Young2025InVivo}.
+The operator selects the target in the RGB image. Depth data provide its
+position and the local surface normal, which is the direction perpendicular
+to the skin surface. The robot uses this estimate to approach the target,
+detects contact, and maintains the selected force along the probe axis.
+This force is perpendicular to the flat window, but it does not guarantee
+contact across the whole window. The pose is estimated before the skin is
+pressed, so local curvature, depth error, and skin deformation can leave
+residual gaps. Once the probe is in contact, the external camera cannot
+directly inspect the interface beneath it.
+
+We also examined whether the transverse force components, acting parallel to
+the window, could indicate which side was out of contact. Related work in
+robotic ultrasound combines force measurements with image feedback to improve
+probe orientation~\cite{Chatelain2017Confidence,Jiang2020NormalPositioning}.
+In our measurements, transverse force sometimes indicated uneven contact,
+but did not consistently identify the gap location. We therefore use it as
+an additional directional cue when it is reliable and obtain spatial contact
+information from the THz measurements themselves.
+
+Collecting this information takes time. A complete dense scan follows a
+22-line zig-zag across the measurement field and takes approximately five
+minutes, mainly because of the slow XY stage. If a gap is found, the probe
+must be repositioned and contact checked again. We aim to obtain enough
+information for this decision before completing the scan. Nearby THz
+measurements can describe the same gap because the beam samples a finite
+area and a gap can extend across several positions. Gaussian process (GP)
+regression uses this spatial correlation to predict unmeasured locations and
+estimate uncertainty~\cite{Rasmussen2006GPML}. GP prediction has also been
+used to select informative measurements in spatial sensing and path planning
+\cite{Krause2008SensorPlacement,Marchant2014PathPlanning}.
+
+We make two main contributions:
+\begin{enumerate}
+    \item A contact prediction and early stopping method that reconstructs
+    local contact quality from sparse THz measurements. It uses prediction
+    uncertainty and the stability of the contact estimate to decide when
+    enough of the path has been scanned.
+    \item A feedback correction procedure that uses the estimated gap location
+    to adjust probe orientation and then checks contact again. The robot
+    lifts the probe before tilting to avoid dragging the loaded window
+    across the skin.
+\end{enumerate}
+Both use the sensing hardware already installed in PicoBot. We evaluated the
+complete procedure in 12 trials on a compliant bed surface and 12 trials with
+two volunteers. Separately, we tested contact prediction on 132 archived
+hospital scans without retraining the model. The experiments measure scanning
+time, agreement with the previous contact detector, and the change in
+estimated gap area after correction.

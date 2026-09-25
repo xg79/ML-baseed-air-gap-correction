@@ -1,0 +1,65 @@
+{
+  "overleaf_commit": "a87fa95915e68999d87691c493710b5eb1cd2910",
+  "commit_time": "2026-09-08T11:05:56+00:00",
+  "new_threads": 14,
+  "unchanged_previous_threads": 31,
+  "total_messages": 46,
+  "comments_export_sha256": "f9b12c1609cc8a40651f224eff99fbc46564d345229c1716ab4f1dc1f97a1a9d",
+  "missing_selection_anchors": true,
+  "ambiguous_comment_numbers": [
+    34,
+    38
+  ],
+  "changed_files": [
+    "root.tex",
+    "sections/01_introduction.tex",
+    "sections/03_system.tex",
+    "references.bib"
+  ],
+  "preserved_files": [
+    "sections/04_method.tex",
+    "sections/05_experiments.tex",
+    "sections/07_conclusion.tex"
+  ],
+  "abstract_word_count_approx": 167,
+  "metrics": {
+    "improved_executed_corrections": "10/15 = 66.7%",
+    "adequate_contact_executed_corrections": "6/15 = 40.0%",
+    "timing_group_medians_seconds": [
+      35.9,
+      51.2,
+      252.9
+    ],
+    "timing_reduction_vs_full_sparse_percent": 29.88281250000001,
+    "timing_reduction_vs_dense_percent": 85.80466587584026,
+    "basis": "Unchanged values in the fetched Methods/Validation and prior raw-record audit; not a new trial."
+  },
+  "checks": [
+    "unique anchors",
+    "patch applies cleanly",
+    "all citations resolve",
+    "all cross references resolve",
+    "balanced environments",
+    "methods, validation and conclusion unchanged",
+    "figure copies identical"
+  ],
+  "source_hashes": {
+    "root.tex": "30c16b2f2879609f61494bbe65a76b9006f36d89caf2f7adf9d6752bebadcd5e",
+    "sections/01_introduction.tex": "594accd72f84780ebe4cbf97100de5243f970c7ebd372be4844186a719ee6f57",
+    "sections/03_system.tex": "21419cfb3fd14d78df461767a831091458022e8ee266f3b5c9f9fd7a46a86e48",
+    "sections/04_method.tex": "109a90a47466a180947da2565ca81ccfbc467db7d39f5fa83d5bb207f3c4363e",
+    "sections/05_experiments.tex": "f5fede865d90394689e97b26ff93db6d5b3799534fcde8df27a1b3ef911f8971",
+    "sections/07_conclusion.tex": "d857e2dc7610f75b5e657fbb2eb0290862075d471f0153d32907016060d47803",
+    "references.bib": "7fe7e68a81d7979ab79f4d1198da1167d0fd9299507bd32f504d7b7b298942b4"
+  },
+  "preview_hashes": {
+    "root.tex": "3740dd450ce5f124c5e5bf33eb242d85b304a484ad9887b8271c932e946ac354",
+    "sections/01_introduction.tex": "e826e977e73d7ceaea840dc90fa58dd5ab5a6bc5c2be4fab89f4fb051b497e62",
+    "sections/03_system.tex": "106e7358c5109ddb3f8c44c5a5e90e6843247d60e4112a735f2acfd4ddc19563",
+    "sections/04_method.tex": "109a90a47466a180947da2565ca81ccfbc467db7d39f5fa83d5bb207f3c4363e",
+    "sections/05_experiments.tex": "f5fede865d90394689e97b26ff93db6d5b3799534fcde8df27a1b3ef911f8971",
+    "sections/07_conclusion.tex": "d857e2dc7610f75b5e657fbb2eb0290862075d471f0153d32907016060d47803",
+    "references.bib": "349ec0c87139b32e330189966a4c21cff75af20f1b2678a0ff484f40587de551"
+  },
+  "online_changes": false
+}

@@ -1,0 +1,910 @@
+{
+  "commanded_target_pose": {
+    "frame_id": "iiwa_link_0",
+    "orientation": [
+      0.7057327494457077,
+      0.7056127598564469,
+      -0.06364759269396733,
+      -0.0009504903119593558
+    ],
+    "position": [
+      0.6117482683855726,
+      0.04675737053057655,
+      0.026389514700830036
+    ],
+    "stamp": 0.0
+  },
+  "completed_wall_time": 1786448414.8206656,
+  "correction_rounds": [],
+  "correction_stop_reason": "initial_good_contact",
+  "events": [
+    {
+      "phase": "setup",
+      "ros_time": 1786448290.222881,
+      "state": "reference_clearance_motion",
+      "wall_time": 1786448290.222916
+    },
+    {
+      "phase": "setup",
+      "ros_time": 1786448298.2471085,
+      "state": "random_angle_motion",
+      "wall_time": 1786448298.2471309
+    },
+    {
+      "phase": "setup",
+      "ros_time": 1786448306.2584314,
+      "state": "waiting_for_airgap_system",
+      "wall_time": 1786448306.2584677
+    },
+    {
+      "health": {
+        "acquisition_sequence": "air_reference_then_new_contact_then_scan",
+        "contact_wait_timeout_s": 60.0,
+        "coordinate_frames": {
+          "force_to_thz_xy": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              -1.0
+            ]
+          ],
+          "output": "legacy_x_neg_y",
+          "stage_to_thz_xy": [
+            [
+              0.0,
+              -1.0
+            ],
+            [
+              -1.0,
+              0.0
+            ]
+          ],
+          "thz": "+X right, +Y up when facing the THz plane"
+        },
+        "early_stop_allowed_directions": [
+          "good_contact",
+          "global",
+          "left",
+          "right",
+          "top",
+          "bottom"
+        ],
+        "early_stop_centroid_tolerance_mm": 1.5,
+        "early_stop_enabled": true,
+        "early_stop_stable_updates": 3,
+        "final_plot_persistence": "until_next_scan_or_window_close",
+        "force": {
+          "contact_confirmation_s": 0.1,
+          "contact_direction_window_s": [
+            0.02,
+            0.15
+          ],
+          "contact_threshold_n": 1.0,
+          "enabled": true,
+          "frame_id": "base_link",
+          "latest_sample_age_s": 0.0016184080000130052,
+          "message_type": "geometry_msgs/WrenchStamped",
+          "minimum_direction_concentration": 0.92,
+          "minimum_xy_snr": 2.5,
+          "resolved_topic": "/cartesian_wrench_tool_biased",
+          "ros_error": "",
+          "ros_subscriber_started": true,
+          "sample_count": 1200,
+          "topic": "/cartesian_wrench_tool_biased/wrench/force"
+        },
+        "force_prior_strength": 0.05,
+        "full_route_distance_mm": 80.0,
+        "hardware_enabled": true,
+        "live_plot_enabled": true,
+        "minimum_gap_area_fraction": 0.05,
+        "minimum_observed_air_points": 5,
+        "model": "four_direction_predictive_loss_gp_v3_deployment",
+        "monitor_update_distance_mm": 0.5,
+        "plot_enabled": true,
+        "plot_process_mode": "spawn_isolated",
+        "post_contact_settle_s": 6.0,
+        "post_reference_commanded_distance_mm": 89.89949493661166,
+        "route_bounds_mm": [
+          -7.0,
+          7.0,
+          -7.0,
+          7.0
+        ],
+        "route_inset_mm": 4.0,
+        "route_return_transfer_distance_mm": 0.0,
+        "route_start_transfer_distance_mm": 9.899494936611665,
+        "scan_bounds_mm": [
+          -11.0,
+          11.0,
+          -11.0,
+          11.0
+        ],
+        "spiral_pitch_mm": 4.0,
+        "spot_size_mm": 3.0,
+        "stage_request_retries": 5,
+        "stage_retry_delay_s": 0.5,
+        "stage_server_url": "http://192.170.10.10:5000",
+        "status": "ready",
+        "stopping_mode": "covered_spot_uncertainty_safe_segment_boundary",
+        "stopping_uncertainty_scope": "query cells within spot_size_mm/2 of acquired path",
+        "stopping_uncertainty_threshold": 0.5,
+        "turn_dwell_s": 0.25
+      },
+      "phase": "setup",
+      "ros_time": 1786448306.265416,
+      "state": "airgap_system_ready",
+      "wall_time": 1786448306.2654414
+    },
+    {
+      "phase": "pre_correction",
+      "ros_time": 1786448306.2663708,
+      "state": "air_reference_requested",
+      "wall_time": 1786448306.2663872
+    },
+    {
+      "phase": "pre_correction",
+      "ros_time": 1786448306.881312,
+      "state": "air_reference_ready",
+      "status": {
+        "reference_completed_wall": 1786448306.826537,
+        "reference_request_start_wall": 1786448306.7433794,
+        "scan_id": 3,
+        "state": "waiting_for_contact",
+        "wall_time": 1786448306.8343554
+      },
+      "wall_time": 1786448306.881329
+    },
+    {
+      "phase": "pre_correction",
+      "pose": {
+        "frame_id": "iiwa_link_0",
+        "orientation": [
+          -0.7052056437353544,
+          -0.7070427636677257,
+          0.04956504524977304,
+          -0.017855998384196898
+        ],
+        "position": [
+          0.6068682616829243,
+          0.04658372993937465,
+          0.025973792058991335
+        ],
+        "stamp": 1786448307.3883877
+      },
+      "ros_time": 1786448307.4558601,
+      "state": "force_bias_complete",
+      "wall_time": 1786448307.4558697
+    },
+    {
+      "measured_pose": {
+        "frame_id": "iiwa_link_0",
+        "orientation": [
+          -0.7064689517134685,
+          -0.705933372275561,
+          0.046874563478158805,
+          -0.019038631023765705
+        ],
+        "position": [
+          0.6051597870033499,
+          0.045168857435445436,
+          0.020859942690479027
+        ],
+        "stamp": 1786448308.9834154
+      },
+      "phase": "pre_correction",
+      "ros_time": 1786448309.01403,
+      "source": "airgap_client_scan_status",
+      "state": "force_contact_confirmed",
+      "status": {
+        "scan_id": 3,
+        "settle_s": 6.0,
+        "state": "contact_settling",
+        "wall_time": 1786448308.9646451
+      },
+      "wall_time": 1786448309.0140483
+    },
+    {
+      "measured_pose": {
+        "frame_id": "iiwa_link_0",
+        "orientation": [
+          -0.7067815346058626,
+          -0.705633919017191,
+          0.04661316134773041,
+          -0.019179360307174084
+        ],
+        "position": [
+          0.6038337991838894,
+          0.04293816964974939,
+          -0.0019958374228494224
+        ],
+        "stamp": 1786448369.1998868
+      },
+      "phase": "pre_correction",
+      "result": {
+        "acquisition_sequence": "air_reference_then_new_contact_then_scan",
+        "actionable_direction": false,
+        "air_gap_detected": false,
+        "bridge_stamp": 1786448369.160877,
+        "cached_x_m": 0.0,
+        "cached_y_m": 0.0,
+        "contact_wait_s": 2.13026073500032,
+        "covered_query_fraction": 0.3837037037037037,
+        "covered_uncertainty_fraction": 0.47619047619047616,
+        "data_file": "/home/picobothz/Recordings/airgap_validation/airgap_xy_validation_20260811_123340/trial_002_xp05p0_ym04p0_attempt_01/pre_correction/airgap_detection.npz",
+        "decision_reason": "insufficient_observed_air_evidence",
+        "deployment_status": "supervised_safe_segment_boundary_early_stop",
+        "direction": "good_contact",
+        "direction_frame": "thz_front_view",
+        "early_stop_scan_elapsed_s": 50.19714283943176,
+        "early_stop_segment_boundary_distance_mm": 77.0,
+        "early_stop_wall_time": 1786448365.1854005,
+        "early_stopped": true,
+        "force_gap_direction_stage_xy": [
+          -0.4959469396987181,
+          0.8683528274863139
+        ],
+        "force_gap_direction_thz_xy": [
+          -0.8683528274863139,
+          0.4959469396987181
+        ],
+        "force_prior_active": true,
+        "force_prior_reason": "",
+        "force_prior_status": "FORCE PRIOR ACTIVE",
+        "force_prior_strength": 0.05,
+        "force_to_thz_xy": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0
+          ]
+        ],
+        "force_xy_snr": 86.87129993533004,
+        "full_route_distance_mm": 80.0,
+        "gap_area_fraction": 0.001287001287001287,
+        "global_uncertainty_fraction": 0.7066666666666667,
+        "maximum_gap_probability": 0.7182643521152952,
+        "model": "four_direction_predictive_loss_gp_v3_deployment",
+        "original_data_file": "/home/picobothz/Videos/airgap_force_prior_runs/airgap_force_prior_20260811T113926_008686Z.npz",
+        "original_plot_file": "/home/picobothz/Videos/airgap_force_prior_runs/airgap_force_prior_20260811T113926_008686Z_uncertainty.png",
+        "output_coordinate_transform": "legacy_x_neg_y",
+        "plot_file": "/home/picobothz/Recordings/airgap_validation/airgap_xy_validation_20260811_123340/trial_002_xp05p0_ym04p0_attempt_01/pre_correction/airgap_uncertainty.png",
+        "rejected_coordinate_count": 11,
+        "returned_home": true,
+        "scanned_distance_mm": 77.0,
+        "shadow_correction": {
+          "angle_calibrated": false,
+          "apply_to_robot": false,
+          "coordinate_frame": "thz_front_view_mm",
+          "covered_cell_count": 777,
+          "direction_thz_xy": null,
+          "force_direction_thz_xy": [
+            -0.8683528274863139,
+            0.4959469396987181
+          ],
+          "gap_area_fraction": 0.001287001287001287,
+          "global_gap": false,
+          "gradient_reliable": true,
+          "legacy_centroid_thz_mm": null,
+          "mean_probability_confidence": 0.6494313525012292,
+          "mean_uncertainty_reliability": 0.5207777714998213,
+          "mode": "good_contact",
+          "probability_contrast": 0.4787293549192766,
+          "probability_gradient_norm_per_mm": 0.13259377532356031,
+          "probability_logit_gradient_per_mm": [
+            -0.10497182620677627,
+            0.08100632665026326
+          ],
+          "probability_p10": 0.016553196725861842,
+          "probability_p90": 0.49528255164513846,
+          "probability_plane_r_squared": 0.20293974308318286,
+          "reason": "air_gap_area_below_action_threshold",
+          "recommended_probe_step_deg": 0.0,
+          "saturated_global_gap": false,
+          "soft_centroid_offset_norm_mm": 8.72816751485024,
+          "soft_centroid_offset_thz_mm": [
+            -7.577175616418488,
+            4.332126249919329
+          ],
+          "soft_centroid_thz_mm": [
+            -7.577175616418488,
+            4.582126249919329
+          ],
+          "strategy": "do_not_correct",
+          "version": 1
+        },
+        "stage_to_thz_xy": [
+          [
+            0.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            0.0
+          ]
+        ],
+        "stage_x_mm": null,
+        "stage_y_mm": null,
+        "state": "completed",
+        "stop_candidate": true,
+        "stop_candidate_monitor_only": true,
+        "stopping_strategy": "covered_spot_uncertainty_safe_segment_boundary",
+        "thz_coordinate_frame": "+X right, +Y up when facing the THz plane",
+        "thz_x_mm": null,
+        "thz_y_mm": null,
+        "uncertainty_fraction": 0.47619047619047616,
+        "validation_metrics": {
+          "actual_early_stop": {
+            "candidate_centroid_shift_mm": null,
+            "candidate_centroid_stable": true,
+            "candidate_condition_met": true,
+            "candidate_direction_consistent": true,
+            "candidate_direction_eligible": true,
+            "candidate_stable_update_count": 4,
+            "candidate_stop": true,
+            "centroid_x_mm": null,
+            "centroid_y_mm": null,
+            "covered_query_fraction": 0.3837037037037037,
+            "covered_uncertainty_fraction": 0.4749034749034749,
+            "decision_reason": "insufficient_observed_air_evidence",
+            "direction": "good_contact",
+            "distance_mm": 75.3601,
+            "early_stop_executed": true,
+            "early_stop_segment_boundary_distance_mm": 77.0,
+            "force_prior_active": true,
+            "force_prior_status": "FORCE PRIOR ACTIVE",
+            "gap_area_fraction": 0.001287001287001287,
+            "global_gap_area_fraction": 0.0854320987654321,
+            "global_uncertainty_fraction": 0.7061728395061728,
+            "maximum_gap_probability": 0.7185361868768521,
+            "observation_count": 202,
+            "observed_air_count": 1,
+            "observed_air_fraction": 0.0049504950495049506,
+            "scan_elapsed_s": 50.19714283943176,
+            "shadow_correction": {
+              "angle_calibrated": false,
+              "apply_to_robot": false,
+              "coordinate_frame": "thz_front_view_mm",
+              "covered_cell_count": 777,
+              "direction_thz_xy": null,
+              "force_direction_thz_xy": [
+                -0.8683528274863139,
+                0.4959469396987181
+              ],
+              "gap_area_fraction": 0.001287001287001287,
+              "global_gap": false,
+              "gradient_reliable": true,
+              "legacy_centroid_thz_mm": null,
+              "mean_probability_confidence": 0.6491280678084168,
+              "mean_uncertainty_reliability": 0.5202224021041169,
+              "mode": "good_contact",
+              "probability_contrast": 0.4782433052233422,
+              "probability_gradient_norm_per_mm": 0.1325623457737623,
+              "probability_logit_gradient_per_mm": [
+                -0.1046630390442592,
+                0.08135369552185313
+              ],
+              "probability_p10": 0.01688037513793279,
+              "probability_p90": 0.49512368036127496,
+              "probability_plane_r_squared": 0.2050447666879177,
+              "reason": "air_gap_area_below_action_threshold",
+              "recommended_probe_step_deg": 0.0,
+              "saturated_global_gap": false,
+              "soft_centroid_offset_norm_mm": 8.728167202547107,
+              "soft_centroid_offset_thz_mm": [
+                -7.579489221964925,
+                4.328076460708212
+              ],
+              "soft_centroid_thz_mm": [
+                -7.579489221964925,
+                4.578076460708212
+              ],
+              "strategy": "do_not_correct",
+              "version": 1
+            },
+            "stopping_mode": "covered_spot_uncertainty_safe_segment_boundary",
+            "stopping_uncertainty_scope": "query cells within spot_size_mm/2 of acquired path",
+            "uncertainty_fraction": 0.4749034749034749,
+            "wall_time": 1786448365.1854005
+          },
+          "actual_saved_distance_mm": 3.0,
+          "actual_saved_fraction": 0.03749999999999998,
+          "candidate_stop_ever": true,
+          "early_stop_executed": true,
+          "early_stop_scan_elapsed_s": 50.19714283943176,
+          "early_stop_segment_boundary_distance_mm": 77.0,
+          "early_stop_wall_time": 1786448365.1854005,
+          "first_candidate_stop": {
+            "candidate_centroid_shift_mm": null,
+            "candidate_centroid_stable": true,
+            "candidate_condition_met": true,
+            "candidate_direction_consistent": true,
+            "candidate_direction_eligible": true,
+            "candidate_stable_update_count": 3,
+            "candidate_stop": true,
+            "centroid_x_mm": null,
+            "centroid_y_mm": null,
+            "covered_query_fraction": 0.3837037037037037,
+            "covered_uncertainty_fraction": 0.47619047619047616,
+            "decision_reason": "insufficient_observed_air_evidence",
+            "direction": "good_contact",
+            "distance_mm": 74.5191,
+            "early_stop_executed": false,
+            "force_prior_active": true,
+            "force_prior_status": "FORCE PRIOR ACTIVE",
+            "gap_area_fraction": 0.001287001287001287,
+            "global_gap_area_fraction": 0.08493827160493828,
+            "global_uncertainty_fraction": 0.7066666666666667,
+            "maximum_gap_probability": 0.7185498069409599,
+            "observation_count": 201,
+            "observed_air_count": 1,
+            "observed_air_fraction": 0.004975124378109453,
+            "scan_elapsed_s": 48.62450122833252,
+            "shadow_correction": {
+              "angle_calibrated": false,
+              "apply_to_robot": false,
+              "coordinate_frame": "thz_front_view_mm",
+              "covered_cell_count": 777,
+              "direction_thz_xy": null,
+              "force_direction_thz_xy": [
+                -0.8683528274863139,
+                0.4959469396987181
+              ],
+              "gap_area_fraction": 0.001287001287001287,
+              "global_gap": false,
+              "gradient_reliable": true,
+              "legacy_centroid_thz_mm": null,
+              "mean_probability_confidence": 0.6492181960302524,
+              "mean_uncertainty_reliability": 0.51956472563916,
+              "mode": "good_contact",
+              "probability_contrast": 0.47823198836120256,
+              "probability_gradient_norm_per_mm": 0.13235904468086912,
+              "probability_logit_gradient_per_mm": [
+                -0.10416183523759862,
+                0.08166534631511499
+              ],
+              "probability_p10": 0.016936873410032628,
+              "probability_p90": 0.4951688617712352,
+              "probability_plane_r_squared": 0.2058845903577623,
+              "reason": "air_gap_area_below_action_threshold",
+              "recommended_probe_step_deg": 0.0,
+              "saturated_global_gap": false,
+              "soft_centroid_offset_norm_mm": 8.729183931173667,
+              "soft_centroid_offset_thz_mm": [
+                -7.578630939187726,
+                4.331628468814831
+              ],
+              "soft_centroid_thz_mm": [
+                -7.578630939187726,
+                4.581628468814831
+              ],
+              "strategy": "do_not_correct",
+              "version": 1
+            },
+            "stopping_mode": "covered_spot_uncertainty_safe_segment_boundary",
+            "stopping_uncertainty_scope": "query cells within spot_size_mm/2 of acquired path",
+            "uncertainty_fraction": 0.47619047619047616,
+            "wall_time": 1786448363.6127589
+          },
+          "hypothetical_saved_distance_mm": 5.480900000000005,
+          "hypothetical_saved_fraction": 0.06851125000000002,
+          "monitor_update_count": 80,
+          "scanned_distance_mm": 77.0,
+          "snapshot_count": 80
+        },
+        "x": null,
+        "x_mm": null,
+        "y": null,
+        "y_mm": null
+      },
+      "ros_time": 1786448369.238965,
+      "state": "airgap_detection_complete",
+      "wall_time": 1786448369.2389705
+    },
+    {
+      "gp_enabled": false,
+      "phase": "pre_correction",
+      "ros_time": 1786448369.2395797,
+      "route": "client_original.generate_grid_coords_check",
+      "state": "legacy_square_scan_start",
+      "wall_time": 1786448369.2395866
+    },
+    {
+      "phase": "pre_correction",
+      "result": {
+        "data_file": "/home/picobothz/Recordings/airgap_validation/airgap_xy_validation_20260811_123340/trial_002_xp05p0_ym04p0_attempt_01/pre_correction/legacy_square_scan.npz",
+        "legacy_air_count": 5,
+        "legacy_air_fraction": 0.016286644951140065,
+        "legacy_air_gap_centroid_mm": [
+          6.98892,
+          -6.977880000000001
+        ],
+        "legacy_air_gap_detected": true,
+        "processing_source": "/home/picobothz/Videos/air_gap_client_original.py",
+        "reference_source": "/home/picobothz/Recordings/airgap_validation/airgap_xy_validation_20260811_123340/trial_002_xp05p0_ym04p0_attempt_01/pre_correction/airgap_detection.npz",
+        "returned_home": true,
+        "sample_count": 307,
+        "scan_completed_wall": 1786448404.16082,
+        "scan_duration_s": 34.037662744522095,
+        "scan_mode": "client_original_no_gp_square",
+        "scan_started_wall": 1786448370.1231573,
+        "visualization": "/home/picobothz/Recordings/airgap_validation/airgap_xy_validation_20260811_123340/trial_002_xp05p0_ym04p0_attempt_01/pre_correction/legacy_square_scan_visualization.png"
+      },
+      "ros_time": 1786448414.0024014,
+      "state": "legacy_square_scan_complete",
+      "wall_time": 1786448414.002414
+    },
+    {
+      "phase": "correction",
+      "reason": "initial_good_contact",
+      "ros_time": 1786448414.8183734,
+      "state": "correction_not_required",
+      "wall_time": 1786448414.8184009
+    }
+  ],
+  "final_post_phase": "pre_correction",
+  "phases": {
+    "pre_correction": {
+      "airgap": {
+        "acquisition_sequence": "air_reference_then_new_contact_then_scan",
+        "actionable_direction": false,
+        "air_gap_detected": false,
+        "bridge_stamp": 1786448369.160877,
+        "cached_x_m": 0.0,
+        "cached_y_m": 0.0,
+        "contact_wait_s": 2.13026073500032,
+        "covered_query_fraction": 0.3837037037037037,
+        "covered_uncertainty_fraction": 0.47619047619047616,
+        "data_file": "/home/picobothz/Recordings/airgap_validation/airgap_xy_validation_20260811_123340/trial_002_xp05p0_ym04p0_attempt_01/pre_correction/airgap_detection.npz",
+        "decision_reason": "insufficient_observed_air_evidence",
+        "deployment_status": "supervised_safe_segment_boundary_early_stop",
+        "direction": "good_contact",
+        "direction_frame": "thz_front_view",
+        "early_stop_scan_elapsed_s": 50.19714283943176,
+        "early_stop_segment_boundary_distance_mm": 77.0,
+        "early_stop_wall_time": 1786448365.1854005,
+        "early_stopped": true,
+        "force_gap_direction_stage_xy": [
+          -0.4959469396987181,
+          0.8683528274863139
+        ],
+        "force_gap_direction_thz_xy": [
+          -0.8683528274863139,
+          0.4959469396987181
+        ],
+        "force_prior_active": true,
+        "force_prior_reason": "",
+        "force_prior_status": "FORCE PRIOR ACTIVE",
+        "force_prior_strength": 0.05,
+        "force_to_thz_xy": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0
+          ]
+        ],
+        "force_xy_snr": 86.87129993533004,
+        "full_route_distance_mm": 80.0,
+        "gap_area_fraction": 0.001287001287001287,
+        "global_uncertainty_fraction": 0.7066666666666667,
+        "maximum_gap_probability": 0.7182643521152952,
+        "model": "four_direction_predictive_loss_gp_v3_deployment",
+        "original_data_file": "/home/picobothz/Videos/airgap_force_prior_runs/airgap_force_prior_20260811T113926_008686Z.npz",
+        "original_plot_file": "/home/picobothz/Videos/airgap_force_prior_runs/airgap_force_prior_20260811T113926_008686Z_uncertainty.png",
+        "output_coordinate_transform": "legacy_x_neg_y",
+        "plot_file": "/home/picobothz/Recordings/airgap_validation/airgap_xy_validation_20260811_123340/trial_002_xp05p0_ym04p0_attempt_01/pre_correction/airgap_uncertainty.png",
+        "rejected_coordinate_count": 11,
+        "returned_home": true,
+        "scanned_distance_mm": 77.0,
+        "shadow_correction": {
+          "angle_calibrated": false,
+          "apply_to_robot": false,
+          "coordinate_frame": "thz_front_view_mm",
+          "covered_cell_count": 777,
+          "direction_thz_xy": null,
+          "force_direction_thz_xy": [
+            -0.8683528274863139,
+            0.4959469396987181
+          ],
+          "gap_area_fraction": 0.001287001287001287,
+          "global_gap": false,
+          "gradient_reliable": true,
+          "legacy_centroid_thz_mm": null,
+          "mean_probability_confidence": 0.6494313525012292,
+          "mean_uncertainty_reliability": 0.5207777714998213,
+          "mode": "good_contact",
+          "probability_contrast": 0.4787293549192766,
+          "probability_gradient_norm_per_mm": 0.13259377532356031,
+          "probability_logit_gradient_per_mm": [
+            -0.10497182620677627,
+            0.08100632665026326
+          ],
+          "probability_p10": 0.016553196725861842,
+          "probability_p90": 0.49528255164513846,
+          "probability_plane_r_squared": 0.20293974308318286,
+          "reason": "air_gap_area_below_action_threshold",
+          "recommended_probe_step_deg": 0.0,
+          "saturated_global_gap": false,
+          "soft_centroid_offset_norm_mm": 8.72816751485024,
+          "soft_centroid_offset_thz_mm": [
+            -7.577175616418488,
+            4.332126249919329
+          ],
+          "soft_centroid_thz_mm": [
+            -7.577175616418488,
+            4.582126249919329
+          ],
+          "strategy": "do_not_correct",
+          "version": 1
+        },
+        "stage_to_thz_xy": [
+          [
+            0.0,
+            -1.0
+          ],
+          [
+            -1.0,
+            0.0
+          ]
+        ],
+        "stage_x_mm": null,
+        "stage_y_mm": null,
+        "state": "completed",
+        "stop_candidate": true,
+        "stop_candidate_monitor_only": true,
+        "stopping_strategy": "covered_spot_uncertainty_safe_segment_boundary",
+        "thz_coordinate_frame": "+X right, +Y up when facing the THz plane",
+        "thz_x_mm": null,
+        "thz_y_mm": null,
+        "uncertainty_fraction": 0.47619047619047616,
+        "validation_metrics": {
+          "actual_early_stop": {
+            "candidate_centroid_shift_mm": null,
+            "candidate_centroid_stable": true,
+            "candidate_condition_met": true,
+            "candidate_direction_consistent": true,
+            "candidate_direction_eligible": true,
+            "candidate_stable_update_count": 4,
+            "candidate_stop": true,
+            "centroid_x_mm": null,
+            "centroid_y_mm": null,
+            "covered_query_fraction": 0.3837037037037037,
+            "covered_uncertainty_fraction": 0.4749034749034749,
+            "decision_reason": "insufficient_observed_air_evidence",
+            "direction": "good_contact",
+            "distance_mm": 75.3601,
+            "early_stop_executed": true,
+            "early_stop_segment_boundary_distance_mm": 77.0,
+            "force_prior_active": true,
+            "force_prior_status": "FORCE PRIOR ACTIVE",
+            "gap_area_fraction": 0.001287001287001287,
+            "global_gap_area_fraction": 0.0854320987654321,
+            "global_uncertainty_fraction": 0.7061728395061728,
+            "maximum_gap_probability": 0.7185361868768521,
+            "observation_count": 202,
+            "observed_air_count": 1,
+            "observed_air_fraction": 0.0049504950495049506,
+            "scan_elapsed_s": 50.19714283943176,
+            "shadow_correction": {
+              "angle_calibrated": false,
+              "apply_to_robot": false,
+              "coordinate_frame": "thz_front_view_mm",
+              "covered_cell_count": 777,
+              "direction_thz_xy": null,
+              "force_direction_thz_xy": [
+                -0.8683528274863139,
+                0.4959469396987181
+              ],
+              "gap_area_fraction": 0.001287001287001287,
+              "global_gap": false,
+              "gradient_reliable": true,
+              "legacy_centroid_thz_mm": null,
+              "mean_probability_confidence": 0.6491280678084168,
+              "mean_uncertainty_reliability": 0.5202224021041169,
+              "mode": "good_contact",
+              "probability_contrast": 0.4782433052233422,
+              "probability_gradient_norm_per_mm": 0.1325623457737623,
+              "probability_logit_gradient_per_mm": [
+                -0.1046630390442592,
+                0.08135369552185313
+              ],
+              "probability_p10": 0.01688037513793279,
+              "probability_p90": 0.49512368036127496,
+              "probability_plane_r_squared": 0.2050447666879177,
+              "reason": "air_gap_area_below_action_threshold",
+              "recommended_probe_step_deg": 0.0,
+              "saturated_global_gap": false,
+              "soft_centroid_offset_norm_mm": 8.728167202547107,
+              "soft_centroid_offset_thz_mm": [
+                -7.579489221964925,
+                4.328076460708212
+              ],
+              "soft_centroid_thz_mm": [
+                -7.579489221964925,
+                4.578076460708212
+              ],
+              "strategy": "do_not_correct",
+              "version": 1
+            },
+            "stopping_mode": "covered_spot_uncertainty_safe_segment_boundary",
+            "stopping_uncertainty_scope": "query cells within spot_size_mm/2 of acquired path",
+            "uncertainty_fraction": 0.4749034749034749,
+            "wall_time": 1786448365.1854005
+          },
+          "actual_saved_distance_mm": 3.0,
+          "actual_saved_fraction": 0.03749999999999998,
+          "candidate_stop_ever": true,
+          "early_stop_executed": true,
+          "early_stop_scan_elapsed_s": 50.19714283943176,
+          "early_stop_segment_boundary_distance_mm": 77.0,
+          "early_stop_wall_time": 1786448365.1854005,
+          "first_candidate_stop": {
+            "candidate_centroid_shift_mm": null,
+            "candidate_centroid_stable": true,
+            "candidate_condition_met": true,
+            "candidate_direction_consistent": true,
+            "candidate_direction_eligible": true,
+            "candidate_stable_update_count": 3,
+            "candidate_stop": true,
+            "centroid_x_mm": null,
+            "centroid_y_mm": null,
+            "covered_query_fraction": 0.3837037037037037,
+            "covered_uncertainty_fraction": 0.47619047619047616,
+            "decision_reason": "insufficient_observed_air_evidence",
+            "direction": "good_contact",
+            "distance_mm": 74.5191,
+            "early_stop_executed": false,
+            "force_prior_active": true,
+            "force_prior_status": "FORCE PRIOR ACTIVE",
+            "gap_area_fraction": 0.001287001287001287,
+            "global_gap_area_fraction": 0.08493827160493828,
+            "global_uncertainty_fraction": 0.7066666666666667,
+            "maximum_gap_probability": 0.7185498069409599,
+            "observation_count": 201,
+            "observed_air_count": 1,
+            "observed_air_fraction": 0.004975124378109453,
+            "scan_elapsed_s": 48.62450122833252,
+            "shadow_correction": {
+              "angle_calibrated": false,
+              "apply_to_robot": false,
+              "coordinate_frame": "thz_front_view_mm",
+              "covered_cell_count": 777,
+              "direction_thz_xy": null,
+              "force_direction_thz_xy": [
+                -0.8683528274863139,
+                0.4959469396987181
+              ],
+              "gap_area_fraction": 0.001287001287001287,
+              "global_gap": false,
+              "gradient_reliable": true,
+              "legacy_centroid_thz_mm": null,
+              "mean_probability_confidence": 0.6492181960302524,
+              "mean_uncertainty_reliability": 0.51956472563916,
+              "mode": "good_contact",
+              "probability_contrast": 0.47823198836120256,
+              "probability_gradient_norm_per_mm": 0.13235904468086912,
+              "probability_logit_gradient_per_mm": [
+                -0.10416183523759862,
+                0.08166534631511499
+              ],
+              "probability_p10": 0.016936873410032628,
+              "probability_p90": 0.4951688617712352,
+              "probability_plane_r_squared": 0.2058845903577623,
+              "reason": "air_gap_area_below_action_threshold",
+              "recommended_probe_step_deg": 0.0,
+              "saturated_global_gap": false,
+              "soft_centroid_offset_norm_mm": 8.729183931173667,
+              "soft_centroid_offset_thz_mm": [
+                -7.578630939187726,
+                4.331628468814831
+              ],
+              "soft_centroid_thz_mm": [
+                -7.578630939187726,
+                4.581628468814831
+              ],
+              "strategy": "do_not_correct",
+              "version": 1
+            },
+            "stopping_mode": "covered_spot_uncertainty_safe_segment_boundary",
+            "stopping_uncertainty_scope": "query cells within spot_size_mm/2 of acquired path",
+            "uncertainty_fraction": 0.47619047619047616,
+            "wall_time": 1786448363.6127589
+          },
+          "hypothetical_saved_distance_mm": 5.480900000000005,
+          "hypothetical_saved_fraction": 0.06851125000000002,
+          "monitor_update_count": 80,
+          "scanned_distance_mm": 77.0,
+          "snapshot_count": 80
+        },
+        "x": null,
+        "x_mm": null,
+        "y": null,
+        "y_mm": null
+      },
+      "bag": "/home/picobothz/Recordings/airgap_validation/airgap_xy_validation_20260811_123340/trial_002_xp05p0_ym04p0_attempt_01/pre_correction/force_pose_contact.bag",
+      "final_measured_pose": {
+        "frame_id": "iiwa_link_0",
+        "orientation": [
+          -0.7067602560869857,
+          -0.7056536144142351,
+          0.046624742943544684,
+          -0.01921067998361691
+        ],
+        "position": [
+          0.6038332749965498,
+          0.04293690353867943,
+          -0.002014068163282867
+        ],
+        "stamp": 1786448413.9010346
+      },
+      "legacy_square_scan": {
+        "data_file": "/home/picobothz/Recordings/airgap_validation/airgap_xy_validation_20260811_123340/trial_002_xp05p0_ym04p0_attempt_01/pre_correction/legacy_square_scan.npz",
+        "legacy_air_count": 5,
+        "legacy_air_fraction": 0.016286644951140065,
+        "legacy_air_gap_centroid_mm": [
+          6.98892,
+          -6.977880000000001
+        ],
+        "legacy_air_gap_detected": true,
+        "processing_source": "/home/picobothz/Videos/air_gap_client_original.py",
+        "reference_source": "/home/picobothz/Recordings/airgap_validation/airgap_xy_validation_20260811_123340/trial_002_xp05p0_ym04p0_attempt_01/pre_correction/airgap_detection.npz",
+        "returned_home": true,
+        "sample_count": 307,
+        "scan_completed_wall": 1786448404.16082,
+        "scan_duration_s": 34.037662744522095,
+        "scan_mode": "client_original_no_gp_square",
+        "scan_started_wall": 1786448370.1231573,
+        "visualization": "/home/picobothz/Recordings/airgap_validation/airgap_xy_validation_20260811_123340/trial_002_xp05p0_ym04p0_attempt_01/pre_correction/legacy_square_scan_visualization.png"
+      },
+      "recording_start_ros_time": 1786448306.8819938,
+      "target_pose": {
+        "frame_id": "iiwa_link_0",
+        "orientation": [
+          0.7057327494457077,
+          0.7056127598564469,
+          -0.06364759269396733,
+          -0.0009504903119593558
+        ],
+        "position": [
+          0.6117482683855726,
+          0.04675737053057655,
+          0.026389514700830036
+        ],
+        "stamp": 1786448298.2477841
+      }
+    }
+  },
+  "schema_version": 2,
+  "session_id": "airgap_xy_validation_20260811_123340",
+  "status": "completed",
+  "theoretical_plane": {
+    "normal_in_reference_tool_frame": [
+      -0.0697564737441253,
+      -0.0869434357387572,
+      0.9937680178757647
+    ],
+    "plane_dz_dx": 0.07019392100505881,
+    "plane_dz_dy": 0.08748866352592398,
+    "relative_quaternion_xyzw": [
+      0.04359281561310944,
+      -0.034866280114735505,
+      -0.0015222946655216562,
+      0.9984396283986497
+    ],
+    "rotation_order": "xy"
+  },
+  "trial": {
+    "attempt": 1,
+    "index": 2,
+    "x_deg": 5.0,
+    "y_deg": -4.0
+  }
+}

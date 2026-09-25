@@ -1,0 +1,46 @@
+<launch>
+  <!-- 启动摄像头滤波器 -->
+  <include file="$(find picobot_control)/launch/filters_on_camera.launch"/>
+
+  <!-- 运行 eye_in_hand_raster -->
+  <node
+    pkg="picobot_control"
+    type="eye_in_hand_raster"
+    name="eye_in_hand_raster"
+    output="screen"/>
+
+  <!-- 运行 CoTracker 追踪节点 -->
+  <node
+    pkg="roi_detection"
+    type="cotracker_node.py"
+    name="cotracker_node"
+    output="screen"/>
+
+  <!-- 运行 绿色标记点检测（Grn Mrkr Cropbox） -->
+  <node
+    pkg="roi_detection"
+    type="grn_mrkr_cropbox.py"
+    name="green_marker_detection_with_cropbox"
+    output="screen"/>
+
+  <!-- 运行 ComputePoses -->
+  <node
+    pkg="picobot_control"
+    type="ComputePoses"
+    name="ComputePoses"
+    output="screen"/>
+
+  <!-- 运行 Weighted Average Normals 计算 -->
+  <node
+    pkg="roi_detection"
+    type="weighted_avg_normals.py"
+    name="weighted_avg_normals"
+    output="screen"/>
+
+  <!-- 运行目标坐标转换 -->
+  <node
+    pkg="picobot_control"
+    type="target_to_base"
+    name="target_to_base"
+    output="screen"/>
+</launch>

@@ -1,0 +1,9 @@
+<launch>
+
+  <node
+    pkg="picobot_control"
+    type="plan_send_cartesian_commands"
+    name="plan_send_cartesian_commands"
+    output="screen"  /> 
+  
+</launch>

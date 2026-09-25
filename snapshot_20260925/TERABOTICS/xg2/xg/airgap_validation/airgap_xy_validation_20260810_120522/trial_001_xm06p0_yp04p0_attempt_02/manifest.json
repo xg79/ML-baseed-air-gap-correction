@@ -1,0 +1,64 @@
+{
+  "commanded_target_pose": {
+    "frame_id": "iiwa_link_0",
+    "orientation": [
+      0.7052829728688078,
+      0.7066876884575832,
+      0.053432528192274543,
+      0.017703222723456286
+    ],
+    "position": [
+      0.6117482683855726,
+      0.04675737053057655,
+      0.026389514700830036
+    ],
+    "stamp": 0.0
+  },
+  "error": "ROSInterruptException: Shutdown while waiting for Air Gap client/bridge",
+  "events": [
+    {
+      "phase": "setup",
+      "ros_time": 1786359962.134552,
+      "state": "reference_clearance_motion",
+      "wall_time": 1786359962.1345642
+    },
+    {
+      "phase": "setup",
+      "ros_time": 1786359970.135049,
+      "state": "random_angle_motion",
+      "wall_time": 1786359970.1350672
+    },
+    {
+      "phase": "setup",
+      "ros_time": 1786359978.1379704,
+      "state": "waiting_for_airgap_system",
+      "wall_time": 1786359978.1379855
+    }
+  ],
+  "phases": {},
+  "schema_version": 1,
+  "session_id": "airgap_xy_validation_20260810_120522",
+  "status": "failed",
+  "theoretical_plane": {
+    "normal_in_reference_tool_frame": [
+      0.06975647374412529,
+      0.10427383718471567,
+      0.9920992900156519
+    ],
+    "plane_dz_dx": -0.0703119883726807,
+    "plane_dz_dy": -0.10510423526567647,
+    "relative_quaternion_xyzw": [
+      -0.05230407459247085,
+      0.034851668155187324,
+      -0.0018264985323228533,
+      0.9980211966240684
+    ],
+    "rotation_order": "xy"
+  },
+  "trial": {
+    "attempt": 2,
+    "index": 1,
+    "x_deg": -6.0,
+    "y_deg": 4.0
+  }
+}

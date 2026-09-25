@@ -1,0 +1,23 @@
+<launch>
+  <arg name="config"
+       default="$(find picobot_experiments)/config/human_airgap_validation.yaml"/>
+  <arg name="output_directory"
+       default="/home/picobothz/Recordings/human_airgap_validation"/>
+  <arg name="run_square_scan" default="true"/>
+
+  <rosparam command="load" file="$(arg config)" ns="human_airgap_validation"/>
+  <param name="human_airgap_validation/recording/output_directory"
+         value="$(arg output_directory)"/>
+  <param name="human_airgap_validation/validation/run_legacy_square_scan"
+         value="$(arg run_square_scan)"/>
+
+  <node pkg="picobot_experiments"
+        type="human_airgap_validation.py"
+        name="human_airgap_validation"
+        output="screen"
+        required="true"/>
+  <node pkg="picobot_experiments"
+        type="human_airgap_confirmation_panel.py"
+        name="human_airgap_confirmation_panel"
+        output="screen"/>
+</launch>

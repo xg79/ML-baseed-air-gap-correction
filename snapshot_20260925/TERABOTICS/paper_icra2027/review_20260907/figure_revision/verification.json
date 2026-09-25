@@ -1,0 +1,23 @@
+{
+  "source_commit": "a0da58a19f17551878e40a999b778af440d4268b",
+  "source_hashes": {
+    "sections/04_method.tex": "257368cf5f54cbeae81ec1a13643b9744124ce191c693b6b4bd3780e299bd29d",
+    "sections/05_experiments.tex": "7888787b878d59cc5ec611259cd6bf50249d8326c755f371b55b2a488cf1d168"
+  },
+  "changed_figure_names": [
+    "route_selection.pdf",
+    "hospital_case_study.pdf",
+    "validation_evidence_strip.pdf"
+  ],
+  "text_edits": 7,
+  "checks": [
+    "exact source anchors",
+    "non-overlapping edits",
+    "LaTeX environments",
+    "git apply --check",
+    "route direction-agreement wording removed"
+  ],
+  "overleaf_writes": false,
+  "full_manuscript_compiled": false,
+  "unresolved": "Historical transformations for the two supplied processed endoscope views require author confirmation."
+}

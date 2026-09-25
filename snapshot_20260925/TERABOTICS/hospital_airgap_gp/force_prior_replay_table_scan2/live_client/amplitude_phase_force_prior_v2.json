@@ -1,0 +1,137 @@
+{
+  "artifact_version": 2,
+  "artifact_name": "four_direction_amplitude_phase_force_prior_v2",
+  "artifact_type": "online_amplitude_phase_gp",
+  "contains_fitted_posterior_weights": false,
+  "research_status": "all_32_seen_data_fit_monitor_only_no_autonomous_stop",
+  "feature": {
+    "frequency_low_thz": 0.1,
+    "frequency_high_thz": 1.0,
+    "epsilon": 1e-12,
+    "amplitude_error_log": "log(sqrt(mean((abs(impedance_response)-1)^2))+epsilon)",
+    "phase_error_log": "log(sqrt(mean(angle(impedance_response)^2))+epsilon)"
+  },
+  "gp": {
+    "kernel": "anisotropic_matern_5_2",
+    "jitter": 1e-06,
+    "max_observations": 384,
+    "optimize_kernel_online": false,
+    "fixed_training_scaling": true,
+    "amplitude_error_log": {
+      "lengthscale_x_normalized": 0.09172556498838196,
+      "lengthscale_y_normalized": 0.06948724258453011,
+      "lengthscale_x_mm": 2.017962429744403,
+      "lengthscale_y_mm": 1.5287193368596623,
+      "signal_std_normalized": 0.7757096542679282,
+      "noise_std_normalized": 0.010000000000000004,
+      "target_mean": -1.5047454627837673,
+      "target_std": 0.9103428428761625,
+      "summed_marginal_likelihood_scan_count": 32,
+      "optimized_nll": -2274.7909516954214
+    },
+    "phase_error_log": {
+      "lengthscale_x_normalized": 0.1261194386240946,
+      "lengthscale_y_normalized": 0.09969791295338461,
+      "lengthscale_x_mm": 2.7746276497300815,
+      "lengthscale_y_mm": 2.1933540849744615,
+      "signal_std_normalized": 0.7757423630594624,
+      "noise_std_normalized": 0.05819616260196064,
+      "target_mean": -1.476328684345585,
+      "target_std": 0.9085393678907048,
+      "summed_marginal_likelihood_scan_count": 32,
+      "optimized_nll": -2137.312765119922
+    }
+  },
+  "uncertainty": {
+    "standard_deviation": "latent_function_std_excluding_noise",
+    "beta_amplitude": 2.863371797753474,
+    "beta_phase": 2.2488912831045256,
+    "calibration": "all_32_seen_data_runtime_force_replay_all_20_40_60_80mm_points_95_percent",
+    "independent_validation": false
+  },
+  "force_prior": {
+    "mode": "direction_only_no_absolute_force_calibration",
+    "prior_strength": 0.05,
+    "trained_candidate_prior_strength": 0.1,
+    "strength_selection": "0.1 was the weakest non-zero trained candidate; reduced to a conservative 0.05 runtime value after the first supervised robot test",
+    "profile_power": 1.0,
+    "feature_directional_slopes": {
+      "amplitude_error_log": -0.8301973053848742,
+      "phase_error_log": -0.8114624858318175
+    },
+    "slope_training": "pooled_within_scan_centered_regression_on_runtime_quality_eligible_force",
+    "quality_eligible_scan_count": 20,
+    "physically_aligned_diagnostic_scan_count": 11,
+    "offline_alignment_gate": "diagnostic only: known direction dot force direction >= 0.5; angle > 0; XY SNR >= 2; concentration >= 0.9",
+    "runtime_direction": "current contact force buffer; known direction label unavailable",
+    "contact_xy_baseline_s": [
+      -0.25,
+      -0.05
+    ],
+    "contact_xy_response_s": [
+      0.02,
+      0.15
+    ],
+    "sensor_to_thz_xy": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0
+      ]
+    ],
+    "gap_direction_sign": 1.0
+  },
+  "decision": {
+    "base_threshold": -1.5,
+    "air_rule": "amplitude_error_log <= threshold OR phase_error_log <= threshold",
+    "minimum_gap_area_fraction": 0.05,
+    "minimum_observed_air_points": 5,
+    "global_gap_area_fraction": 0.35,
+    "center_tolerance_normalized": 0.15,
+    "candidate_covered_uncertain_fraction_threshold": 0.5,
+    "candidate_uncertainty_scope": "query cells within the 1.5 mm spot radius of the acquired path prefix",
+    "candidate_stop_minimum_distance_mm": 40.0,
+    "candidate_stop_stable_updates": 2,
+    "early_stop_execution": false,
+    "early_stop_note": "provisional covered-footprint monitor threshold only; never interrupt stage movement",
+    "good_contact_note": "centroid output requires at least 5 directly observed air-like samples and at least 5 percent absolute-threshold air area inside the acquired spot footprint"
+  },
+  "route": {
+    "name": "continuous_rectangular_outer_in",
+    "pitch_mm": 4.0,
+    "inset_mm": 4.0,
+    "route_bounds_mm": [
+      -7.0,
+      7.0,
+      -7.0,
+      7.0
+    ],
+    "full_prediction_bounds_mm": [
+      -11.0,
+      11.0,
+      -11.0,
+      11.0
+    ],
+    "total_distance_mm": 80.0,
+    "monitor_update_distance_mm": 0.5,
+    "query_grid_spacing_mm": 0.5,
+    "spot_size_mm": 3.0
+  },
+  "provenance": {
+    "training_scan_count": 32,
+    "training_directions": [
+      "+X",
+      "-X",
+      "+Y",
+      "-Y"
+    ],
+    "training_input": "only 161 points on each inset outer-in route",
+    "full_surfaces": "reference/replay only; not kernel likelihood inputs",
+    "rotation_augmentation": false,
+    "independent_validation": false,
+    "important": "Every replayed scan was used to tune the shared kernel and force mean. Metrics are optimistic sanity checks, not generalization performance."
+  }
+}

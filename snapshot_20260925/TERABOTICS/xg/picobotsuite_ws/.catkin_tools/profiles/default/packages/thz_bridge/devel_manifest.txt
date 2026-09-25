@@ -1,0 +1,7 @@
+thz_bridge
+/home/picobothz/picobotsuite_ws/devel/.private/thz_bridge/cmake.lock /home/picobothz/picobotsuite_ws/devel/./cmake.lock
+/home/picobothz/picobotsuite_ws/devel/.private/thz_bridge/lib/thz_bridge/thz_flask_bridge.py /home/picobothz/picobotsuite_ws/devel/lib/thz_bridge/thz_flask_bridge.py
+/home/picobothz/picobotsuite_ws/devel/.private/thz_bridge/lib/thz_bridge/cmake.lock /home/picobothz/picobotsuite_ws/devel/lib/thz_bridge/cmake.lock
+/home/picobothz/picobotsuite_ws/devel/.private/thz_bridge/lib/pkgconfig/thz_bridge.pc /home/picobothz/picobotsuite_ws/devel/lib/pkgconfig/thz_bridge.pc
+/home/picobothz/picobotsuite_ws/devel/.private/thz_bridge/share/thz_bridge/cmake/thz_bridgeConfig-version.cmake /home/picobothz/picobotsuite_ws/devel/share/thz_bridge/cmake/thz_bridgeConfig-version.cmake
+/home/picobothz/picobotsuite_ws/devel/.private/thz_bridge/share/thz_bridge/cmake/thz_bridgeConfig.cmake /home/picobothz/picobotsuite_ws/devel/share/thz_bridge/cmake/thz_bridgeConfig.cmake

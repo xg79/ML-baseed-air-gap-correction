@@ -1,0 +1,78 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ICRA 2027 working manuscript.
+% Formatting source: official PaperCept ieeeconf package, downloaded 2026-08-23.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[letterpaper,10pt,conference]{ieeeconf}
+
+\IEEEoverridecommandlockouts
+\overrideIEEEmargins
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{placeins}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{url}
+
+\graphicspath{{figures/}}
+
+% Keep unresolved evidence visible while drafting. Remove every \todo before
+% submission; do not use spacing or font-size tricks to meet the page limit.
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{\LARGE \bf
+Self-Supervised Air-Gap Detection and Correction for Robotic Terahertz
+Skin Sensing
+}
+
+% ICRA 2027 uses double-anonymous review.
+\author{Anonymous Authors}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+\begin{abstract}
+Robotic terahertz (THz) skin sensing requires consistent contact between the
+probe window and skin. Skin curvature and surface irregularities can leave
+residual air gaps after initial contact, distorting the measured THz response.
+Detecting these gaps with a complete scan is slow because acquisition is
+dominated by motion of the internal scanning stage. We propose a method that
+uses Gaussian process (GP) regression to predict contact quality from sparse
+THz measurements and guide probe orientation correction. Two GPs predict
+amplitude and phase features, with kernel parameters learned through
+self-supervised reconstruction of dense training scans. During contact
+assessment, GP uncertainty and the stability of the estimated gap determine
+when scanning can stop. For a local gap with a reliable correction direction,
+the robot lifts the probe, adjusts its orientation, restores the contact force,
+and reassesses contact. Across bed surface and volunteer experiments,
+the predicted gap area decreased in 10 of 15 executed corrections. Scans that
+stopped early had a median duration of 35.9~s, 86\% below the median duration
+of complete dense scans in the recorded datasets. The method uses the installed
+THz sensor to provide contact feedback for robot correction and reduces the
+delay before contact can be reassessed.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/03_system}
+\input{sections/04_method}
+\input{sections/05_experiments}
+\input{sections/07_conclusion}
+
+\section*{AI Use Disclosure}
+OpenAI Codex assisted with drafting, language editing, deterministic plotting
+of Figs.~2--6, and cropping and annotation of the original photographs; no
+subject, equipment, interface, or result was synthesized. The authors verified
+all claims, code, figures, and results.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

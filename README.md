@@ -1,5 +1,18 @@
 # ML-Based Air-Gap Correction for THz Scans
 
+## 2026-09-25 ICRA / air-gap handoff backup
+
+Start with [BACKUP_2026-09-25.md](BACKUP_2026-09-25.md) on branch
+`backup/airgap-icra-handoff-20260925`. The current machine's filtered source
+snapshot is in `snapshot_20260925/TERABOTICS/`, with file hashes and exclusions
+in `snapshot_20260925/audit/`. Raw scans, recordings, credentials, and build
+environments were not newly uploaded. Existing August files below are retained
+as historical versions, not silently replaced by the September snapshot.
+
+**Read the September handoff before using the historical deployment settings
+or result claims below.** The paper has been submitted; this archive is not a
+verification of the submitted final PDF, nor a validated robot release.
+
 This repository records the development from a small scan-level LSTM pilot to
 hospital-data spatial reconstruction, continuous stage routes, and a
 physics-based synthetic THz study.

@@ -1,0 +1,809 @@
+{
+  "source": "/home/xg/Downloads/overleaf_comments_ICRA_2027_2026-09-08T10-46-06-131Z.json",
+  "new_threads": [
+    {
+      "number": 32,
+      "threadId": "6a9f147df8b09d6399000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "better: is limited by speed of movement of the probes internal stage",
+          "timestamp": "07/09/2026, 20:46:05",
+          "author": "tribhi"
+        }
+      ]
+    },
+    {
+      "number": 33,
+      "threadId": "6a9f14ce94e45c1c4b000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Talk a little more about the Use of Terahertz, clinical side. The robotics audience has probably never heard of this. Explain the application and get them excited about it",
+          "timestamp": "07/09/2026, 20:47:26",
+          "author": "tribhi"
+        }
+      ]
+    },
+    {
+      "number": 34,
+      "threadId": "6a9f1c31229e8b0cab000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Unclear and unwarranted here. you can explain in methods just big picture in the abstract",
+          "timestamp": "07/09/2026, 21:18:57",
+          "author": "tribhi"
+        }
+      ]
+    },
+    {
+      "number": 35,
+      "threadId": "6a9f1c9ad989bc538d000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "If we predict an air-gap reliably, we do an early stop and make the correction in probe position based on the predicted air-gap location.",
+          "timestamp": "07/09/2026, 21:20:42",
+          "author": "tribhi"
+        }
+      ]
+    },
+    {
+      "number": 36,
+      "threadId": "6a9f1f3e633ec91e03000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "We successfullly corrected with the early x% of of times.",
+          "timestamp": "07/09/2026, 21:31:58",
+          "author": "tribhi"
+        }
+      ]
+    },
+    {
+      "number": 37,
+      "threadId": "6a9f1f5ea59c781091000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "We reuced scan time by x%",
+          "timestamp": "07/09/2026, 21:32:31",
+          "author": "tribhi"
+        }
+      ]
+    },
+    {
+      "number": 38,
+      "threadId": "6a9f1f7267c87802b9000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Unnecessary",
+          "timestamp": "07/09/2026, 21:32:50",
+          "author": "tribhi"
+        }
+      ]
+    },
+    {
+      "number": 39,
+      "threadId": "6a9f201e9aa6fa6ee8000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Add another sentence about the application maybe with the correct citations. Say that it is heavily studied in so-and-so field and promising clinical data etc.",
+          "timestamp": "07/09/2026, 21:35:42",
+          "author": "tribhi"
+        }
+      ]
+    },
+    {
+      "number": 40,
+      "threadId": "6a9f2067049cf86187000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "The sensor is a contact based sensor sensor and need very good cntact with eskin to give meaning data.\nIt is sensititive to air gaps etc. so we need to make sure it is help properly or somethings. then go into the rest",
+          "timestamp": "07/09/2026, 21:36:56",
+          "author": "tribhi"
+        }
+      ]
+    },
+    {
+      "number": 41,
+      "threadId": "6a9f20c3e1c2dd472e000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Still reads AI generated. Picobot adresses these by using aporbe attached to a medcal Kuka lbr arm. Then explain the rest and cite",
+          "timestamp": "07/09/2026, 21:38:27",
+          "author": "tribhi"
+        }
+      ]
+    },
+    {
+      "number": 42,
+      "threadId": "6a9f20e8c413605624000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Still a little unclear. What is a normal contact force?",
+          "timestamp": "07/09/2026, 21:39:05",
+          "author": "tribhi"
+        }
+      ]
+    },
+    {
+      "number": 43,
+      "threadId": "6a9f217a1b3f566488000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Explain the full pipeline. The surgeon marks the area of interest, then you do claibration reading whatever. Then you calculate surface normal from the RGB D data. Then go into our main point that it is not sufficient to just use the surface normal. We even tried the force sensorr, then describe the force sensor and find other works, not necesaarily picobot that use this force sensor to do the correction. But then say our setup was too sensitive for the simple force based correction so we had to use it as prior and use the Thz sensor instead.",
+          "timestamp": "07/09/2026, 21:41:30",
+          "author": "tribhi"
+        }
+      ]
+    },
+    {
+      "number": 44,
+      "threadId": "6a9f2d55e2d1bc32e6000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "No this needs a major rewrite. The idea is correct but break it down. Contribution one is a prediction and early stop piplein. And two is the feedback control to close the gap, that reduces the time for a scan by x%.\nPrevious work you do not develop, you can say in the setup about the markeless stuff and other engineering work done for the setup.",
+          "timestamp": "07/09/2026, 22:32:05",
+          "author": "tribhi"
+        }
+      ]
+    },
+    {
+      "number": 45,
+      "threadId": "6a9f2daf3897294620000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Rewrite, say we do quantitatve evaluation on x hospital bed setup, as well as test the deployment on two human particiapnts. Seprately we test the prediction piepline on real data collected in the hospital",
+          "timestamp": "07/09/2026, 22:33:35",
+          "author": "tribhi"
+        }
+      ]
+    }
+  ],
+  "previous_threads": [
+    {
+      "number": 1,
+      "threadId": "6a971ab272472f4e6c000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "It's a bit weird to introduce the research question in a way like this... Not necessary to mention the distance/contact-imaging sensors here. It's better to say the abnormal skin surface is not flat, right?",
+          "timestamp": "01/09/2026, 19:34:26",
+          "author": "Junlei Hu"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 2,
+      "threadId": "6a971bc126debd3f02000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "It is not suitable to write your method/contribution in an engineering way. The concepts, technical terms. like GP should be mentioned here. It doesn't match the research question aforementioned.",
+          "timestamp": "01/09/2026, 19:38:57",
+          "author": "Junlei Hu"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 3,
+      "threadId": "6a971c5ded95a027ec000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "add: and will influcence the THz imaging quanlity.",
+          "timestamp": "01/09/2026, 19:41:33",
+          "author": "Junlei Hu"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 4,
+      "threadId": "6a971cbfa812b6707a000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Not good to say it here. Also notice the RAS anonymous policy.",
+          "timestamp": "01/09/2026, 19:43:11",
+          "author": "Junlei Hu"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 5,
+      "threadId": "6a98524f1bdb6574c2000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Footprint is a wierd word to use here. What is the technically correct word?",
+          "timestamp": "02/09/2026, 17:43:59",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 6,
+      "threadId": "6a98528fae9c9c3c2d000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Not necessary to mention here. Belongs in the discussion section",
+          "timestamp": "02/09/2026, 17:45:03",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 7,
+      "threadId": "6a9852bdae33cc2089000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Supported correction? What does that mean?",
+          "timestamp": "02/09/2026, 17:45:49",
+          "author": "tribhi"
+        },
+        {
+          "content": "You want describe the process more clearly. the robot tried to make contact. We do a sparse scan, and find if there is a gap and then do the force correction",
+          "timestamp": "02/09/2026, 17:46:50",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 8,
+      "threadId": "6a98535e12287922b0000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "The redaer doesnt know the metrics or the specifics of the setup yet.\nJust say how much on average you can reduce the scan time. And what that means in a clinical context. how much more patients etc. you can see with it.\nIt should be about your broader impact",
+          "timestamp": "02/09/2026, 17:48:30",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 9,
+      "threadId": "6a985ea7cfb12d4211000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Maybe point out in a figure. The reader doesnt know the probe window",
+          "timestamp": "02/09/2026, 18:36:40",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 10,
+      "threadId": "6a985efeee36902a55000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "You mean from the force sensor. Exaplin better, and pull refernces of papers that do this force correction and then explain the difference in our setup",
+          "timestamp": "02/09/2026, 18:38:06",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 11,
+      "threadId": "6a9864b0eb2d4060f4000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Better to say. So we have to wait this long before we can evaluate where the airgap is and then we scarp that reading and have a take a new one with correction for air-gap made.",
+          "timestamp": "02/09/2026, 19:02:24",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 12,
+      "threadId": "6a9864e5ff667f6f11000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Gaussian Process (GP). This is the first mention of it cannot abbreviate",
+          "timestamp": "02/09/2026, 19:03:17",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 13,
+      "threadId": "6a9865000ba5094a26000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "We solve this spatial prediction problem as a Gaussian Process",
+          "timestamp": "02/09/2026, 19:03:44",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 14,
+      "threadId": "6a986513db58904cdc000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "?",
+          "timestamp": "02/09/2026, 19:04:04",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 15,
+      "threadId": "6a98653dd28dac3a7f000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Explain first that the amplitude and phase are important to predict the airgap from the ThZ data.",
+          "timestamp": "02/09/2026, 19:04:45",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 16,
+      "threadId": "6a986a4a0c966b3aaa000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Say we use the uncertainty bounds from our Gaussian process to select a stopping criterion.",
+          "timestamp": "02/09/2026, 19:26:18",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 17,
+      "threadId": "6a986a78a2518b6378000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Retraction? Be consistent with terminology? I think force correction is a better word",
+          "timestamp": "02/09/2026, 19:27:04",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 18,
+      "threadId": "6a986ad6cee4172538000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Is it? I thought the contributions were the early stopping pipeline. You can elaborate on that but this does not sounds like a robotics contribution. And looks AI generated.",
+          "timestamp": "02/09/2026, 19:28:38",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 19,
+      "threadId": "6a99ae258da5cf1fc4000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Do you mean kinematics?",
+          "timestamp": "03/09/2026, 18:28:05",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 20,
+      "threadId": "6a99ae6d53ce5f2766000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Explain what that means? Maybe a block diagram, complete acquisition means full reading, our proposed method does partial acquisition and early stop.\nDecide what terms to use and be consistent for the rest of the paper",
+          "timestamp": "03/09/2026, 18:29:17",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 21,
+      "threadId": "6a99af478617df194f000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "What is stable normal force. Where is it coming from. the reader does not know",
+          "timestamp": "03/09/2026, 18:32:55",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 22,
+      "threadId": "6a99af6b4d583d66c7000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "The upper lane of what? Unclear wording",
+          "timestamp": "03/09/2026, 18:33:31",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 23,
+      "threadId": "6a99afb110f17427c1000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "earlier? Previously established maybe?",
+          "timestamp": "03/09/2026, 18:34:42",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 24,
+      "threadId": "6a99afd924ab163049000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "What does that mean? What is a supported airgap. tehse terms need to defined before using and then used consistently.",
+          "timestamp": "03/09/2026, 18:35:22",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 25,
+      "threadId": "6a99b01524a0323af6000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Is this the problem statement. At some point in the paper we need deifne the problem statement is the long scanning time and no feedbaclk for airgaps in probe position",
+          "timestamp": "03/09/2026, 18:36:21",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 26,
+      "threadId": "6a99b0569da60a01d4000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "I would make these subsections of the general methods section so I can understand that now your contribution begins",
+          "timestamp": "03/09/2026, 18:37:26",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 27,
+      "threadId": "6a99b07ed934de73ce000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Description of the scan patterns needs a figure",
+          "timestamp": "03/09/2026, 18:38:06",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 28,
+      "threadId": "6a99b09cf3d20325c9000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Use complete acquisition or this. Be consistent",
+          "timestamp": "03/09/2026, 18:38:36",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 29,
+      "threadId": "6a99b0caafa84a53d7000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Unclear what you are trying to say",
+          "timestamp": "03/09/2026, 18:39:23",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 30,
+      "threadId": "6a99b10ffbca585e7c000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "Fitting? We do kernel tuning and GP regression inference. Fitting is only loosely correct",
+          "timestamp": "03/09/2026, 18:40:31",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    },
+    {
+      "number": 31,
+      "threadId": "6a99b13f02b13266a7000001",
+      "file": "(unlocated)",
+      "fragment": "",
+      "context": "",
+      "position": "",
+      "resolved": false,
+      "resolvedAt": "",
+      "messages": [
+        {
+          "content": "SO MANY TERMS. What does it mean?",
+          "timestamp": "03/09/2026, 18:41:19",
+          "author": "tribhi"
+        }
+      ],
+      "export_unchanged": true
+    }
+  ],
+  "note": "No export contains selection anchors. Unresolved is thread state, not proof the prose is unedited."
+}

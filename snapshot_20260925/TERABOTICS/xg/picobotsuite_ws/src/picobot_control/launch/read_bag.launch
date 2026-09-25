@@ -1,0 +1,11 @@
+<launch>
+<arg name="file" default="test_file"/>
+
+  <node
+    pkg="picobot_control"
+    type="read_bag.py"
+    name="read_bag"
+    output="screen" 
+    args="$(arg file)"/>
+
+</launch>

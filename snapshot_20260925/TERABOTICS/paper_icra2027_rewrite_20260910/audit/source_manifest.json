@@ -1,0 +1,42 @@
+{
+  "source_commit": "a5fdeffe35c92da49e175dad62cd09b8fd863ec3",
+  "source_checkout_modified": false,
+  "reused_assets": [
+    {
+      "source": "/home/xg/Documents/TERABOTICS/paper_icra2027_overleaf/ieeeconf.cls",
+      "destination": "ieeeconf.cls",
+      "sha256": "e87a273033bc901d404540589e5e0ec684070426d538d29a826263cb0593b902"
+    },
+    {
+      "source": "/home/xg/Documents/TERABOTICS/paper_icra2027_overleaf/IEEEtran.bst",
+      "destination": "IEEEtran.bst",
+      "sha256": "8c9f4c490a75e15f25ea52ea494e1130fbb6ac0c4d3877f486c98e4085c4a319"
+    },
+    {
+      "source": "/home/xg/Documents/TERABOTICS/paper_icra2027_overleaf/figures/setup_background_removed.png",
+      "destination": "figures/setup_background_removed.png",
+      "sha256": "211cc63b934ee0374022e54c259229c2346bd8cf467a4a02b88e5decae83a5a1"
+    },
+    {
+      "source": "/home/xg/Documents/TERABOTICS/paper_icra2027_overleaf/figures/route_selection.pdf",
+      "destination": "figures/route_selection.pdf",
+      "sha256": "a8ddc07bf68b401f6d83b6accdfff0100ffeb4f048b921cc954aa9f136d5d1e5"
+    }
+  ],
+  "cited_keys": [
+    "Camurri2017Contact",
+    "Chatelain2017Confidence",
+    "Dogra2025PicoBot",
+    "Jiang2020NormalPositioning",
+    "Jiang2021ForcePositioning",
+    "Karimi2025AirGaps",
+    "Krause2008SensorPlacement",
+    "Marchant2014PathPlanning",
+    "Pfrommer2021ContactNets",
+    "Rasmussen2006GPML",
+    "Wang2018Pressure",
+    "Young2024Skin",
+    "Young2025InVivo",
+    "Young2025PicoBotImaging"
+  ]
+}

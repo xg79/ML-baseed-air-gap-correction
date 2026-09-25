@@ -1,0 +1,67 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The experiments show that the contact maps can provide useful feedback
+for probe adjustment before a dense scan is complete. All 17 planar-surface
+contacts requiring correction and ten of eleven human contacts reached
+good contact, with final mean gap fractions of 0.66\% on the planar surface
+and 1.18\% on skin. Mean
+centroid offsets were 1.44~mm and 1.25~mm, respectively. The surfaces
+can deform under the normal load, so a small residual alignment error
+need not prevent good contact.
+
+In one forehead contact with pronounced curvature, the gap fraction
+decreased from 43\% to 13\% after the first correction. The next scan
+placed the mean gap location on the opposite side of the window.
+The controller returned a \emph{hold} decision, so no second rotation was
+commanded. A flat quartz window on a curved surface can close one edge
+while opening another. Reversing the tilt could therefore move the gap
+back to the original side. This contact improved but did not reach good
+contact; holding the orientation avoided an immediate opposing adjustment.
+The case illustrates the value of checking the updated gap location before
+repeating a physical correction.
+
+Contact decisions during scanning use predictions near the sampled path;
+the reported final gap fractions use complete dense scans. Both depend on
+the empirical THz threshold. Thirteen of the 17 corrected planar contacts
+and ten of the 11 human contacts reached a zero detected gap fraction.
+The 5\% acceptance criterion allows a small residual region. On skin,
+local dryness or hair may also contribute to residual responses; their
+contribution was not isolated in these tests.
+
+The mean scan times were 16.3\% shorter on the planar surface and 22.9\% shorter
+on skin than the complete sparse scan. Relative to the square scan, the
+reductions were 10.7\% and 17.8\%. Completing the route with linear
+interpolation or nearest-neighbour prediction gave larger mean
+centroid offsets than the GP procedure.
+The equal-travel examples also showed smaller GP offsets after 60~mm on
+both surfaces. These results support using local prediction to obtain a
+useful gap location before the route is complete.
+
+Disabling the force prior reduced early stopping in both cohorts. On the
+planar surface, the reliability-checked prior reduced mean travel by 7.1\%
+and mean centroid offset from 1.67 to 1.44~mm. Force information therefore
+helped the contact decision in these tests, while the THz-only option
+kept prediction available when cable disturbance or a weak transverse
+response made the cue unreliable. GP also provides predictive uncertainty
+alongside the feature estimates, supporting the decision to stop. The two
+interpolation methods do not provide this uncertainty directly; using them
+for early stopping would require a separate decision rule. A larger comparison
+of equal-travel predictions and alternative stopping rules would further
+test the trade-off between scan length and localisation accuracy.
+The numerical settings were selected through exploratory testing;
+systematic sensitivity analysis remains future work.
+
+Clinical skin presents further challenges. Dryness and lesions can change
+the THz response as well as the contact geometry
+\cite{Young2025InVivo,Young2024Skin,Ding2024Hydration}.
+In exploratory replay of hospital recordings, complex skin responses could
+also resemble a gap. These recordings were collected with patient consent
+under TERABOTICS approval (HRA/HCRW; IRAS 270335). Future work will examine
+how to distinguish these responses before deciding to stop or rotate.
+Strong curvature, uneven skin, or a depression near the centre of the
+window can leave an opening that tilting a flat window cannot remove.
+Such cases may require another
+contact position or operator intervention. Larger prospective studies
+will test these decisions and measure the complete procedure, including
+repositioning and tissue imaging.

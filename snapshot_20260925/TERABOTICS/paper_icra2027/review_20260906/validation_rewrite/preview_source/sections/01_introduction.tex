@@ -1,0 +1,68 @@
+\section{Introduction}
+
+Terahertz (THz) radiation is non-ionizing and strongly sensitive to tissue
+water, making it promising for in-vivo assessment of hydration-dependent skin
+conditions~\cite{Young2024Skin}. Contact measurements are nevertheless highly
+sensitive to probe pose and pressure~\cite{Wang2018Pressure}. Handheld probes
+therefore exhibit tremor, pose drift, load variation during the required
+acquisition, and will influcence the THz imaging quanlity.
+PicoBot, as shown in Fig.~\ref{fig:setup},  addressed these limitations by combining a robot, RGB-D
+perception, and force-controlled contact, producing substantially more stable
+THz measurements than handheld operation~\cite{Dogra2025PicoBot}.
+
+The probe has a flat quartz window that contacts the skin
+(Fig.~\ref{fig:setup}(b)). Maintaining a normal contact force does not ensure
+contact across the full 22-mm window. The surface normal is estimated from
+RGB-D data before the skin is loaded; local curvature, depth error, and skin
+deformation can therefore leave gaps between the window and skin after contact
+has been detected. These gaps alter the reflected THz signal and can degrade
+the resulting image or confound its interpretation
+\cite{Sun2018Occlusion,Karimi2025AirGaps,Zaytsev2015SkinVariation}.
+Contact must therefore be assessed within the window while the probe is loaded,
+where the external camera cannot directly observe the interface.
+
+The force feedback available on the robot detects initial contact and maintains
+the selected load along the probe axis. Transverse force components can also
+provide a cue to uneven contact, but their direction was not consistently
+informative in our measurements. Related work in robotic ultrasound uses
+image confidence and force measurements to adjust probe orientation
+\cite{Chatelain2017Confidence,Jiang2020NormalPositioning}.
+In the present THz system, spatial contact information is acquired sequentially
+by an internal XY stage. Obtaining feedback for orientation correction therefore
+requires a decision about how much of the interface to scan.
+
+A complete dense scan follows a zig-zag path across the measurement field and
+takes approximately five minutes because the XY stage moves slowly. Waiting
+for this scan delays identification of an air gap. If contact then requires
+correction, measurements must be repeated at the corrected pose. Our objective
+is to obtain enough spatial contact information to guide robot reorientation
+before completing the dense scan.
+
+We formulate this spatial prediction problem using Gaussian process (GP)
+regression. Measurements at nearby positions are correlated because the THz
+beam samples a finite area and a gap can extend across several positions.
+The GP uses these local correlations to predict the contact field and quantify
+its uncertainty as measurements arrive. This builds on GP methods for spatial
+sensing and informative path planning
+\cite{Rasmussen2006GPML,Krause2008SensorPlacement,Marchant2014PathPlanning}.
+Here, the prediction must support both a stopping decision for the scanning
+stage and an orientation correction for the robot.
+
+Amplitude and phase features provide complementary evidence of an air gap in
+the THz signal. We model them with separate GPs and combine their predictions
+to estimate contact quality. The stage follows a sparse path beginning near
+the window boundary, where a gap caused by probe tilt is likely to appear.
+GP uncertainty bounds and the stability of the estimated contact state determine
+when the scan can stop. A local gap with a reliable direction then triggers
+probe orientation correction: the robot lifts the probe away from the skin,
+applies a bounded tilt, restores the selected contact force, and repeats the
+contact assessment. Lifting before tilting avoids sliding the loaded window
+across the skin.
+
+The main contribution is a method that uses sparse THz measurements to decide
+when to stop scanning and how to correct probe orientation. We also developed
+a markerless RGB-D initializer for operator selected targets beyond the facial
+sites considered in previous work~\cite{Chakraborty2026Face}.
+We evaluated scanning time and physical contact correction on a compliant bed
+surface and two volunteers. We separately tested contact detection on archived
+hospital scans using the kernels learned from the bed surface.

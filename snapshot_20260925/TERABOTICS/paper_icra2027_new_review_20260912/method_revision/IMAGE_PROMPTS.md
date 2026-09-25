@@ -1,0 +1,21 @@
+# Figure 3 design provenance
+
+Tool: built-in image_gen; initial generation followed by one reference-image edit.
+The two raster candidates are retained here for review but are not used as algorithmic evidence.
+The first candidate made the continue/correction branches ambiguous. The edited candidate omitted the force input and reversed/duplicated feedback arrows.
+The selected paper figure is a deterministic SVG/PDF redraw of the compact layout, produced by tools/draw_method_workflow.py. It contains schematic feature maps, not experimental results. No experimental images or data were generated or modified.
+
+## Initial generation prompt
+
+Use case: infographic-diagram. Asset: compact methodology figure for a double-column IEEE ICRA robotics paper, a new design, not a cover illustration. Create one clean publication-ready diagram on pure white, very wide landscape around 3:1, high resolution. It must remain legible when printed 180 mm wide and about 60 mm high. Elegant flat scientific line art, consistent fine dark-grey strokes, crisp sans-serif typography, restrained blue for sensing/prediction, muted teal for action, no gradients, no shadows, no 3-D effects, no robot stock art, no ornamental icons, no huge title. All arrows outside text with generous small gaps.
+Communicate exactly this algorithm, with sparse wording:
+Top narrow training strip: "Train" then "Dense THz maps" → "Sparse inputs / dense targets" → "Learn two GP kernels". A dashed arrow from the learned kernels goes into the prediction block below. This is before deployment.
+Main lower row, three well-aligned stages:
+1 "Measure": a tiny clean schematic square scan path with a few sample points, labelled "Sparse THz samples". Just above this first-stage output, a small separate input labelled "Force cue if reliable" feeds the prediction block. Force does NOT directly control the robot.
+2 "Predict": two small schematic square feature maps, labelled "Amplitude" and "Phase"; beneath these a simple shared label "Gap map + uncertainty". Maps must look like conceptual diagrams, not invented measurement results: no axes, numbers, legends or scale bars.
+3 "Decide": text "Continue / stop" above text "Keep / hold / correct". One clear thin feedback arrow from "Continue" returns to "Measure", labelled "Next samples". Under "correct" show a minimal probe/window above a curved surface in three small steps labelled "Lift → tilt → recontact"; a second thin feedback arrow returns from recontact to Measure, labelled "Check contact again". Keep and hold have no motion loop. Do not imply every stop triggers correction.
+Exact terminology only, no extra explanatory paragraphs or variables. Maximise conceptual clarity and clean alignment, not the number of boxes. Preserve all described logic. No decorative coloured background bands spanning the canvas.
+
+## Reference-image edit prompt
+
+Edit this scientific methodology diagram, preserving its clean white background, blue/teal restrained palette, sharp text and very wide compact composition. Correct the algorithmic arrows and simplify. Top strip unchanged. In Measure show an INWARD SPIRAL made from straight orthogonal segments, not just a single square. In Decide replace the current text and tiny physical probe cartoons completely with three short clearly separated outcome rows: "Continue: acquire more samples"; "Stop: keep / hold / correct"; and, BELOW it in a small outlined inset, "If correcting: lift → tilt → recontact". Avoid any physical cartoon implying the probe returns upright. Draw only two feedback arrows leaving the RIGHT border: one starting at the Continue row, routed around the outside and below the main boxes, returning to Measure with label "Next samples"; another starting at the correction inset, routed around the outside on a separate lower line, returning to Measure with label "Check contact again". Do not draw a vertical arrow from Continue to any correction action. All feedback paths must have visible origins on the appropriate row or inset, not appear to come from random point on box border. No lines may overlap text or clip. Keep training above, force cue only into Predict, and amplitude/phase schematic maps unchanged. Increase lower white margin if needed; compact landscape 3:1, publication figure not poster. Exact labels, no extra terms.

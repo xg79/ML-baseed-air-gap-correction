@@ -1,0 +1,37 @@
+endo:
+  save_wait_time: 5.0
+menlo:
+  bind: 192.170.10.10
+  port: 8001
+paths:
+  logs: /home/picobothz/picobotsuite_ws/logs/picocoms_gui
+  results: /home/picobothz/Documents/Snehal/220726/P26
+  visual_depth: 2
+server:
+  bind: 192.170.10.10
+  certfile: ''
+  keyfile: ''
+  port: 8282
+  secure: false
+stage:
+  acceleration: 40.0
+  serial_no: '101536604'
+  test_serial_no: '101000001'
+  velocity: 2.5
+start_stop:
+  get_force: true
+  get_z: true
+  kuka_camera_independant: true
+  manual_camera_kuka_shutdown: false
+  manual_robot_setup: true
+  manual_robot_shutdown: false
+thz:
+  image_default:
+    dy: 0.5
+    point_time: 10.0
+    xmax: 5.0
+    xmin: -5.0
+    ymax: 5.0
+    ymin: -5.0
+  point_default:
+    point_time: 60.0

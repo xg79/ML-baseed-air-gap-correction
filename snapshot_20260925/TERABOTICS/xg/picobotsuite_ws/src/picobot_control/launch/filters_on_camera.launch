@@ -1,0 +1,31 @@
+<launch>
+  <!-- <node pkg="nodelet" type="nodelet" name="pcl_manager" args="manager" output="screen" /> -->
+  <node pkg="nodelet" type="nodelet" name="box_filter_pcl_manager" args="manager" output="screen" />
+
+  <node pkg="nodelet" type="nodelet" name="cropbox" args="load pcl/CropBox box_filter_pcl_manager" output="screen">
+    <remap from="~input" to="/camera/depth/color/points" />
+    <rosparam>
+      input_frame: camera_color_optical_frame
+      min_x: -0.01
+      max_x: 0.01
+      min_y: -0.01
+      max_y: 0.01
+      min_z: 0.0
+      max_z: 0.5
+    </rosparam>
+  </node>
+
+  <node pkg="nodelet" type="nodelet" name="voxel_grid" args="load pcl/VoxelGrid pcl_manager" output="screen">
+    <remap from="~input" to="/cropbox/output"/>
+    <rosparam>
+      input_frame: camera_color_optical_frame
+      <!--filter_field_name: z-->
+      <!--filter_limit_min: -0.015-->
+      <!--filter_limit_max: 0.009-->
+      <!--filter_limit_negative: False-->
+      leaf_size: 0.005
+      <!-- leaf_size: 0.005 -->
+    </rosparam>
+  </node>
+</launch>
+

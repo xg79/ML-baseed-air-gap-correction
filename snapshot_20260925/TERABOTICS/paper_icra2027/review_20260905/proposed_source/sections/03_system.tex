@@ -1,0 +1,87 @@
+\section{System Overview and Problem Formulation}
+
+Experiments use the previously reported PicoBot platform
+(Fig.~\ref{fig:setup})~\cite{Dogra2025PicoBot}. It comprises a KUKA LBR Med
+manipulator, a RealSense D435i camera mounted near the probe, force and torque
+feedback, and a THz probe with an internal XY scanning stage. The stage moves
+the THz measurement spot across the quartz window while the robot holds the
+probe against the skin.
+
+The measurement procedure starts when an operator selects a target in the RGB
+image. Aligned depth provides its three-dimensional position, and a local
+surface normal specifies the initial probe orientation. The robot approaches
+this target, detects contact from the change in axial force, and uses the
+existing force controller to maintain a selected contact force within the
+0--5~N operating range. This force acts along the probe axis. The proposed
+contact assessment starts once this load has been established.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{picobot_schematic.png}
+    \caption{PicoBot system and sensing interface. (a) Robot-assisted THz
+    acquisition with the probe, RGB camera, force--torque sensor, and control
+    computers. (b) Cross-section of the reflection-mode probe at a partially
+    contacting skin interface. The integrated borescope supports visual
+    inspection after acquisition and manual review of hospital data; it is not
+    an input to the GP or correction controller.}
+    \label{fig:setup}
+\end{figure*}
+
+Figure~\ref{fig:workflow} shows where contact assessment enters the measurement
+procedure. With the robot maintaining the selected contact force, the internal
+stage begins a sparse scan. The GP contact estimate is updated as each new
+measurement arrives, and scanning can stop once uncertainty and decision
+stability meet the conditions in Sec.~\ref{sec:stopping}. A reliable local gap
+direction leads to probe orientation correction and another contact assessment.
+When contact is adequate, the system proceeds with the intended tissue
+measurement. Maintaining the axial force supplies the load for this procedure;
+the THz measurements reveal how contact is distributed across the window.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{system_pipeline.pdf}
+    \caption{Robot measurement procedure and THz contact assessment. The top row
+shows target selection, markerless pose initialization, initial contact
+detection, and regulation of the selected axial force. The bottom row shows
+the proposed sparse scan, GP contact estimation, and probe orientation
+correction. Scanning stops when the uncertainty and stability conditions in
+Sec.~\ref{sec:stopping} are met. A correction lifts the probe, changes its
+orientation, restores contact force, and repeats the contact assessment.}
+    \label{fig:workflow}
+\end{figure*}
+
+The markerless pose initialization step in Fig.~\ref{fig:workflow} allows an
+operator to select an accessible body target without attaching a marker or
+choosing a predefined facial landmark. The operator clicks an RGB pixel and
+CoTracker3-Online follows it
+\cite{Karaev2025CoTracker3}. Aligned depth $d$ back-projects pixel $(u,v)$ as
+\begin{equation}
+\mathbf p_c=d[(u-c_x)/f_x,\;(v-c_y)/f_y,\;1]^\top .
+\end{equation}
+For valid depth $0.15<d\leq0.8$~m, the implementation crops a local point cloud
+with XY half-width
+\begin{equation}
+\rho(d)=0.02\sqrt{1.5-d}\ \text{m}
+\end{equation}
+and a $\pm5$-mm depth band. Filtered PCL normals~\cite{Rusu2011PCL} are
+sign-aligned, converted to quaternions, and combined by the dominant eigenvector
+of their distance-weighted outer products~\cite{Gramkow2001Rotations}. Hand--eye
+calibration maps the resulting normal-aligned pose to the robot base. This
+generalizes the previously reported method for facial targeting~\cite{Chakraborty2026Face}.
+The THz stage therefore verifies the loaded interface after this initialization.
+
+The problem addressed here is the delay in obtaining contact feedback for probe
+positioning: a complete dense scan takes several minutes, while axial force
+alone does not reveal the location of residual gaps. Given an initial pose and
+a maintained contact force, the objective is to reduce the stage travel needed
+to decide whether contact is adequate or a bounded orientation correction is
+appropriate.
+
+Let $\mathcal D_t=\{(\mathbf x_i,\mathbf y_i)\}_{i=1}^{N_t}$ denote the
+measurements acquired so far, where $\mathbf x_i=[x_i,y_i]^\top$ is the stage
+position and $\mathbf y_i$ contains the amplitude and phase features. The method
+estimates the spatial contact field and its uncertainty from $\mathcal D_t$,
+decides when to stop scanning, and selects a small roll and pitch update when
+the estimated gap has a reliable correction direction. ROS transfers robot
+state and commands; an HTTP/Flask bridge exchanges THz data and aligns stage
+coordinates with the probe frame.

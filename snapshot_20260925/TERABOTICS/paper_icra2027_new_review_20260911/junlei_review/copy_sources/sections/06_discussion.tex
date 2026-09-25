@@ -1,0 +1,52 @@
+\section{Discussion}
+
+The experiments show that partial contact maps can provide useful feedback
+for probe adjustment before a dense scan is complete. All 17 planar-surface
+contacts requiring correction and ten of eleven human contacts reached
+good contact, with final mean gap fractions of 0.66\% on the planar surface
+and 1.18\% on skin. Mean
+centroid offsets were 1.44~mm and 1.25~mm, respectively. The surfaces
+can deform under the normal load, so a small residual alignment error
+need not prevent good contact.
+
+In one forehead contact with pronounced curvature, the gap fraction
+decreased from 43\% to 13\% after the first correction. The next scan
+placed the mean gap location on the opposite side of the window.
+The controller returned a \emph{hold} decision, so no second rotation was
+commanded. A flat quartz window on a curved surface can close one edge
+while opening another. Reversing the tilt could therefore move the gap
+back to the original side. This contact improved but did not reach good
+contact; holding the orientation avoided an immediate opposing adjustment.
+The case illustrates the value of checking the updated gap location before
+repeating a physical correction.
+
+Contact decisions during scanning use predictions near the sampled path;
+the reported final gap fractions use complete dense scans. Both depend on
+the empirical THz threshold. Thus these results quantify agreement with
+the THz contact criterion and do not establish physical gap height or
+diagnostic improvement. Sensitivity to the feature threshold, permitted
+uncertainty and stopping settings still needs to be evaluated.
+
+The mean scan times were 16.3\% shorter on the planar surface and 22.9\% shorter
+on skin than the complete sparse scan. Relative to the square scan, the
+reductions were 10.7\% and 17.8\%. The force cue was available in 16/25 planar-surface
+contacts and 12/18 human contacts. Its usefulness can vary with contact
+geometry and cable disturbance; the THz-only option keeps the contact
+check available when the cue is unreliable. These usage counts do not
+measure the prior's benefit, because different contacts received different
+cues. A paired replay with and without the prior, and comparison with
+simple interpolation on identical sparse samples, would separate these
+effects from the scanning route and stopping policy.
+
+Clinical skin presents further challenges. Dryness and lesions can change
+the THz response as well as the contact geometry~\cite{Young2025InVivo}.
+In exploratory replay of hospital recordings, complex skin responses could
+also resemble a gap. These recordings were collected with patient consent
+under TERABOTICS approval (HRA/HCRW; IRAS 270335). Future work will examine
+how to distinguish these responses before deciding to stop or rotate.
+Strong curvature, uneven skin, or a depression near the centre of the
+window can leave an opening that tilting a flat window cannot remove.
+Such cases may require another
+contact position or operator intervention. Larger prospective studies
+will test these decisions and measure the complete procedure, including
+repositioning and tissue imaging.

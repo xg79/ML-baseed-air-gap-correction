@@ -1,0 +1,3194 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Methods and references review</title>
+<style>body{font-family:system-ui,sans-serif;max-width:1500px;margin:28px auto;padding:0 20px;color:#233645}section{margin:36px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,monospace;background:#f5f7f9;padding:18px}mark{background:#e0f1e8;color:inherit}.old mark{background:#fbe8e6}button{padding:8px 15px;cursor:pointer}h2{font-size:21px}.copy{display:none}@media(max-width:850px){.cols{grid-template-columns:1fr}}</style>
+<h1>方法压缩、文献和评论修改</h1><p>左：Overleaf 最新版本 5d5f6cb；右：本轮候选。无行号，可直接选择文字；“复制新版”复制完整 LaTeX，不含标题或编号。本轮未推送。</p>
+<p><a href="root.pdf">审阅 PDF</a> · <a href="CHANGES.md">修改说明与评论回复</a></p><section><h2>sections/01_introduction.tex</h2><button onclick="copyNew(0,this)">复制新版 LaTeX</button><textarea class="copy" id="src0">\section{Introduction}
+\label{sec:introduction}
+
+Robotic terahertz (THz) scanning is being developed for non-invasive skin
+assessment, using the sensitivity of THz signals to tissue water content
+\cite{LindleyHatcher2021Hydration,Hernandez2024Probe}. Skin studies have
+examined both tumour contrast and in vivo lesion assessment
+\cite{Wallace2006BCC,Young2025InVivo}, motivating robotic acquisition
+\cite{Young2025PicoBotImaging}. The robot holds a probe
+against the skin while measurements are collected through a flat quartz
+window. Force control helps maintain this contact, but does not ensure that
+the skin touches the whole window. Surface curvature, pose error and tissue
+deformation can leave air gaps even when the applied force is stable.
+These gaps change the reflected THz signal and can obscure the tissue
+response~\cite{Karimi2025AirGaps}. Pressure and contact duration also
+affect skin reflectivity~\cite{Wang2018Pressure,Sun2018Occlusion}.
+Reliable scanning therefore requires
+feedback about contact across the window, as well as control of the force.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/setup_panel.png}
+    \caption{Contact assessment and correction with PicoBot. The camera
+    provides the initial pose. Inside the probe, the XY stage scans the
+    THz spot across the quartz window. Sparse measurements, with a force
+    prior when reliable, produce a contact prediction that guides early
+    stopping and probe correction. Based on the predicted contact quality, the robot readjusts its position if needed. }
+    \label{fig:setup}
+\end{figure}
+
+The difficulty is that this contact information is not immediately available.
+A camera estimates the surface before contact, whereas its shape can change
+under the probe. In preliminary tests, we examined the force parallel to
+the probe window, called transverse force. It sometimes indicated an
+uneven contact, but did not reliably describe contact across the window.
+Motion of the attached cables and optical fibres also
+disturbed these measurements (Fig.~\ref{fig:hardware}).  We therefore use
+THz measurements to assess spatial contact and retain the force cue as a prior when
+it is reliable. The difference between the THz measurements to air and tissue responses
+provides reliable local contact information.
+
+However, the internal XY stage must move the measurement
+spot across the window to build a contact map. Waiting for a complete map before
+every correction makes the contact check slow. This raises the question
+addressed here: \emph{can a robot decide whether and how to correct probe
+contact before it has scanned the whole interface?}
+
+Previous work provides parts of this capability. PicoBot uses camera-based
+positioning and force control to stabilise THz measurements on skin
+\cite{Dogra2025PicoBot}. In robotic ultrasound, force measurements and image
+confidence have been used to adjust probe orientation
+\cite{Jiang2021ForcePositioning,Chatelain2017Confidence,Jiang2020NormalPositioning}.
+Related systems use ultrasound feedback to maintain coupling during
+robotic scanning~\cite{Virga2016Ultrasound,Welleweerd2020Ultrasound}.
+These studies motivate using sensing quality as feedback for contact.
+For our THz probe, the spatial map itself takes time to acquire, so the
+robot must also decide how much sensing is needed before it moves.
+Prediction offers one way to reduce acquisition time. For example, Rajani et al.
+used predictions of scene dynamics to guide optical coherence tomography
+(OCT) scanning~\cite{Rajani2025AdaptiveOCT}. Here the desired output is a
+contact decision and a probe adjustment from a partially measured interface.
+
+We use local spatial correlation to make that decision. A gap occupies an
+area of the window, and neighbouring THz measurements can describe the same
+opening. Simple spatial interpolation can estimate values at unmeasured
+locations, but the robot also needs to judge whether it has enough
+information to stop scanning. Standard linear interpolation and
+nearest-neighbour prediction provide feature estimates without a predictive
+uncertainty model. Gaussian process (GP) regression provides both
+\cite{Rasmussen2006GPML}. We use this uncertainty together with the stability
+of the predicted gap location to decide whether more measurements are
+needed before moving the probe.
+GPs also represent uncertain surfaces for grasping
+\cite{Dragiev2011GPIS} and guide tactile exploration
+\cite{Driess2017QueryPaths}. More broadly, GP uncertainty has been used
+to select informative measurements and sensing paths
+\cite{Krause2008SensorPlacement,Marchant2014PathPlanning}. Our implementation
+uses a fixed sparse path and updates the stopping decision along it.
+
+Figure~\ref{fig:setup} shows how this spatial prediction supplies feedback
+to the robot. The Gaussian Process predicts amplitude and phase from the THz samples
+collected so far. A transverse force response supplies an initial prior
+when it passes reliability checks; otherwise, the prediction uses THz data alone.
+Scanning stops when the contact decision is sufficiently certain and stable. If the map gives
+a reliable correction direction, the robot lifts the probe, applies a small
+tilt and restores contact before checking again.
+
+The contribution is a contact assessment and correction procedure that
+connects partial THz measurements to both sensing and motion decisions
+(Fig.~\ref{fig:setup}). We compare GP gap localisation with linear
+interpolation and nearest-neighbour prediction, using dense THz scans as
+the reference. We then compare acquisition effort with a complete sparse
+scan and a fixed square scan, and test the effect of disabling the force
+prior. Finally, we evaluate probe correction on a compliant planar surface
+and on skin at six sites on each of three volunteers.
+</textarea><div class="cols"><div><h3>修改前</h3><pre class="old">\section{Introduction}
+\label{sec:introduction}
+
+Robotic terahertz (THz) scanning is being developed for non-invasive skin
+assessment, using the sensitivity of THz signals to tissue water content
+<mark>\cite{Young2025InVivo,Young2025PicoBotImaging}. The robot holds a probe
+</mark>against the skin while measurements are collected through a flat quartz
+window. Force control helps maintain this contact, but does not ensure that
+the skin touches the whole window. Surface curvature, pose error and tissue
+deformation can leave air gaps even when the applied force is stable.
+These gaps change the reflected THz signal and can obscure the tissue
+<mark>response~\cite{Karimi2025AirGaps}. Reliable scanning therefore requires
+</mark>feedback about contact across the window, as well as control of the force.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/setup_panel.png}
+    \caption{Contact assessment and correction with PicoBot. The camera
+    provides the initial pose. Inside the probe, the XY stage scans the
+    THz spot across the quartz window. Sparse measurements, with a force
+    prior when reliable, produce a contact prediction that guides early
+    stopping and probe correction. Based on the predicted contact quality, the robot readjusts its position if needed. }
+    \label{fig:setup}
+\end{figure}
+
+The difficulty is that this contact information is not immediately available.
+A camera estimates the surface before contact, whereas its shape can change
+<mark>under the probe. In preliminary tests, we use the feedback from the force-torque sensor on the robot to see if there is a force in the xy direction, called transverse force. In perfect contact, there will be no transverse force detected at the probe contact. But this method did not reliably describe contact
+across the window. Motion of the attached cables and optical fibres also
+</mark>disturbed these measurements (Fig.~\ref{fig:hardware}).  We therefore use
+THz measurements to assess spatial contact and retain the force cue as a prior when
+it is reliable. The difference between the THz measurements to air and tissue responses
+provides reliable local contact information.
+
+However, the internal XY stage must move the measurement
+spot across the window to build a contact map. Waiting for a complete map before
+every correction makes the contact check slow. This raises the question
+addressed here: \emph{can a robot decide whether and how to correct probe
+contact before it has scanned the whole interface?}
+
+Previous work provides parts of this capability. PicoBot uses camera-based
+positioning and force control to stabilise THz measurements on skin
+\cite{Dogra2025PicoBot}. In robotic ultrasound, force measurements and image
+confidence have been used to adjust probe orientation
+\cite{Jiang2021ForcePositioning,Chatelain2017Confidence,Jiang2020NormalPositioning}.
+<mark></mark>These studies motivate using sensing quality as feedback for contact.
+For our THz probe, the spatial map itself takes time to acquire, so the
+robot must also decide how much sensing is needed before it moves.
+Prediction offers one way to reduce acquisition time. For example, Rajani et al.
+used predictions of scene dynamics to guide optical coherence tomography
+(OCT) scanning~\cite{Rajani2025AdaptiveOCT}. Here the desired output is a
+contact decision and a probe adjustment from a partially measured interface.
+
+We use local spatial correlation to make that decision. A gap occupies an
+area of the window, and neighbouring THz measurements can describe the same
+opening. Simple spatial interpolation can estimate values at unmeasured
+locations, but the robot also needs to judge whether it has enough
+information to stop scanning. Standard linear interpolation and
+nearest-neighbour prediction provide feature estimates without a predictive
+uncertainty model. Gaussian process (GP) regression provides both
+\cite{Rasmussen2006GPML}. We use this uncertainty together with the stability
+of the predicted gap location to decide whether more measurements are
+needed before moving the probe.
+<mark>GPs have been used to select informative measurements and sensing paths
+</mark>\cite{Krause2008SensorPlacement,Marchant2014PathPlanning}. Our implementation
+uses a fixed sparse path and updates the stopping decision along it.
+
+Figure~\ref{fig:setup} shows how this spatial prediction supplies feedback
+to the robot. The Gaussian Process predicts amplitude and phase from the THz samples
+collected so far. A transverse force response supplies an initial prior
+when it passes reliability checks; otherwise, the prediction uses THz data alone.
+Scanning stops when the contact decision is sufficiently certain and stable. If the map gives
+a reliable correction direction, the robot lifts the probe, applies a small
+tilt and restores contact before checking again.
+
+The contribution is a contact assessment and correction procedure that
+connects partial THz measurements to both sensing and motion decisions
+<mark>(Fig.~\ref{fig:setup}). We compare our GP with simple interpolation to assess
+gap localisation from sparse measurements, then test whether the force cue
+helps reach a decision with less scanning. Finally, we examine whether the
+predicted maps guide effective probe correction. Tests on a compliant
+planar surface and three volunteers use complete THz scans as the contact
+reference and assess transfer from the training surface to curved skin.
+</mark></pre></div><div><h3>修改后</h3><pre>\section{Introduction}
+\label{sec:introduction}
+
+Robotic terahertz (THz) scanning is being developed for non-invasive skin
+assessment, using the sensitivity of THz signals to tissue water content
+<mark>\cite{LindleyHatcher2021Hydration,Hernandez2024Probe}. Skin studies have
+examined both tumour contrast and in vivo lesion assessment
+\cite{Wallace2006BCC,Young2025InVivo}, motivating robotic acquisition
+\cite{Young2025PicoBotImaging}. The robot holds a probe
+</mark>against the skin while measurements are collected through a flat quartz
+window. Force control helps maintain this contact, but does not ensure that
+the skin touches the whole window. Surface curvature, pose error and tissue
+deformation can leave air gaps even when the applied force is stable.
+These gaps change the reflected THz signal and can obscure the tissue
+<mark>response~\cite{Karimi2025AirGaps}. Pressure and contact duration also
+affect skin reflectivity~\cite{Wang2018Pressure,Sun2018Occlusion}.
+Reliable scanning therefore requires
+</mark>feedback about contact across the window, as well as control of the force.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/setup_panel.png}
+    \caption{Contact assessment and correction with PicoBot. The camera
+    provides the initial pose. Inside the probe, the XY stage scans the
+    THz spot across the quartz window. Sparse measurements, with a force
+    prior when reliable, produce a contact prediction that guides early
+    stopping and probe correction. Based on the predicted contact quality, the robot readjusts its position if needed. }
+    \label{fig:setup}
+\end{figure}
+
+The difficulty is that this contact information is not immediately available.
+A camera estimates the surface before contact, whereas its shape can change
+<mark>under the probe. In preliminary tests, we examined the force parallel to
+the probe window, called transverse force. It sometimes indicated an
+uneven contact, but did not reliably describe contact across the window.
+Motion of the attached cables and optical fibres also
+</mark>disturbed these measurements (Fig.~\ref{fig:hardware}).  We therefore use
+THz measurements to assess spatial contact and retain the force cue as a prior when
+it is reliable. The difference between the THz measurements to air and tissue responses
+provides reliable local contact information.
+
+However, the internal XY stage must move the measurement
+spot across the window to build a contact map. Waiting for a complete map before
+every correction makes the contact check slow. This raises the question
+addressed here: \emph{can a robot decide whether and how to correct probe
+contact before it has scanned the whole interface?}
+
+Previous work provides parts of this capability. PicoBot uses camera-based
+positioning and force control to stabilise THz measurements on skin
+\cite{Dogra2025PicoBot}. In robotic ultrasound, force measurements and image
+confidence have been used to adjust probe orientation
+\cite{Jiang2021ForcePositioning,Chatelain2017Confidence,Jiang2020NormalPositioning}.
+<mark>Related systems use ultrasound feedback to maintain coupling during
+robotic scanning~\cite{Virga2016Ultrasound,Welleweerd2020Ultrasound}.
+</mark>These studies motivate using sensing quality as feedback for contact.
+For our THz probe, the spatial map itself takes time to acquire, so the
+robot must also decide how much sensing is needed before it moves.
+Prediction offers one way to reduce acquisition time. For example, Rajani et al.
+used predictions of scene dynamics to guide optical coherence tomography
+(OCT) scanning~\cite{Rajani2025AdaptiveOCT}. Here the desired output is a
+contact decision and a probe adjustment from a partially measured interface.
+
+We use local spatial correlation to make that decision. A gap occupies an
+area of the window, and neighbouring THz measurements can describe the same
+opening. Simple spatial interpolation can estimate values at unmeasured
+locations, but the robot also needs to judge whether it has enough
+information to stop scanning. Standard linear interpolation and
+nearest-neighbour prediction provide feature estimates without a predictive
+uncertainty model. Gaussian process (GP) regression provides both
+\cite{Rasmussen2006GPML}. We use this uncertainty together with the stability
+of the predicted gap location to decide whether more measurements are
+needed before moving the probe.
+<mark>GPs also represent uncertain surfaces for grasping
+\cite{Dragiev2011GPIS} and guide tactile exploration
+\cite{Driess2017QueryPaths}. More broadly, GP uncertainty has been used
+to select informative measurements and sensing paths
+</mark>\cite{Krause2008SensorPlacement,Marchant2014PathPlanning}. Our implementation
+uses a fixed sparse path and updates the stopping decision along it.
+
+Figure~\ref{fig:setup} shows how this spatial prediction supplies feedback
+to the robot. The Gaussian Process predicts amplitude and phase from the THz samples
+collected so far. A transverse force response supplies an initial prior
+when it passes reliability checks; otherwise, the prediction uses THz data alone.
+Scanning stops when the contact decision is sufficiently certain and stable. If the map gives
+a reliable correction direction, the robot lifts the probe, applies a small
+tilt and restores contact before checking again.
+
+The contribution is a contact assessment and correction procedure that
+connects partial THz measurements to both sensing and motion decisions
+<mark>(Fig.~\ref{fig:setup}). We compare GP gap localisation with linear
+interpolation and nearest-neighbour prediction, using dense THz scans as
+the reference. We then compare acquisition effort with a complete sparse
+scan and a fixed square scan, and test the effect of disabling the force
+prior. Finally, we evaluate probe correction on a compliant planar surface
+and on skin at six sites on each of three volunteers.
+</mark></pre></div></div></section><section><h2>sections/03_problem_setup.tex</h2><button onclick="copyNew(1,this)">复制新版 LaTeX</button><textarea class="copy" id="src1">\section{Problem Setup}
+\label{sec:setup}
+
+The experiments use the PicoBot platform, comprising a KUKA LBR Med14
+robot, an RGB-D camera, a force--torque sensor, and a THz probe with an
+internal XY scanning stage~\cite{Dogra2025PicoBot,Young2025PicoBotImaging}.
+As shown in Fig.~\ref{fig:hardware}, the THz optics are enclosed within the
+probe head, with the quartz window located at the distal end of the probe.
+The RGB-D camera is mounted on the probe and faces the measurement surface.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/picobot_setup.png}
+    \caption{PicoBot experimental setup and system architecture. The Linux
+    computer performs robot control and GP prediction, while the THz
+    computer controls waveform acquisition and XY-stage motion. The two
+    computers communicate through a Flask HTTP interface. The inset shows
+    the PicoBot probe head, with the THz optics enclosed inside the probe
+    and the quartz window at its distal end. Cables and optical fibres
+    connected to the probe can introduce motion-dependent mechanical
+    disturbance during robot movement, and therefore introduce noise to the force sensor.}
+    \label{fig:hardware}
+\end{figure}
+
+The THz computer handles waveform acquisition and XY-stage motion, whereas
+the Linux computer runs the robot controller, graphical interface, and GP
+prediction. A Flask HTTP interface connects the two computers and transfers
+stage commands, measured THz waveforms, and stage positions. This allows
+robot motion and contact prediction to be coordinated with the internal THz
+scan.
+
+The internal XY stage moves the THz spot across a $22\times22$-mm
+measurement field while the probe window remains against the skin. The spot
+diameter is approximately 3~mm in the present setup. A reflected THz waveform
+is recorded at each stage position. An air reference is acquired before
+contact so that subsequent measurements can be compared with the
+quartz--air response.
+
+During measurement, an operator selects a target point in the RGB image.
+The corresponding depth data provide its three-dimensional position and an
+estimate of the local surface normal, following the camera-guided
+positioning used in earlier PicoBot work~\cite{Dogra2025PicoBot,chakraborty2026markerless}.
+This pose is used as the initial target
+for the robot, which first moves to an approach position near the surface and
+then advances using the PicoBot compliant impedance controller until
+contact is detected~\cite{Dogra2025PicoBot}.
+
+We define the probe $z$ axis as normal to the quartz window, with $x$ and
+$y$ lying in the window plane. The force component $F_z$ is used to detect
+initial contact and is subsequently regulated by the existing force
+controller. Its operating range is 0--5~N; the correction experiments used
+a 3-N target with a 5-N safety cap. The components $F_x$ and $F_y$ describe
+forces parallel to the probe window.
+
+A separate evaluation of the camera-based pose estimate on a rigid PLA hand
+phantom gave a mean surface-normal error of $3.91^\circ$ over 300 estimates
+at five CAD-defined target locations. The reference normals were transformed
+into the camera frame using an ArUco marker. This provides a suitable initial
+alignment, but residual angular error, local surface curvature, and deformation
+under load can still affect contact across the
+probe window.
+
+Once contact is established, the stage can perform a complete THz scan.
+Waveforms are acquired during stage motion, and most of the measurement time
+is associated with moving the internal stage. The robot maintains the
+selected contact force throughout the scan. However, a stable $F_z$ only
+indicates that the probe is pressing against the surface; it does not
+guarantee contact across the full quartz window. Part of the window may still
+be separated from the skin by an air gap. The problem addressed in this work
+is therefore to detect and localise such gaps using only a partial THz scan,
+and then use the predicted gap location to correct the probe orientation.
+</textarea><div class="cols"><div><h3>修改前</h3><pre class="old">\section{Problem Setup}
+\label{sec:setup}
+
+The experiments use the PicoBot platform, comprising a KUKA LBR Med14
+robot, an RGB-D camera, a force--torque sensor, and a THz probe with an
+internal XY scanning stage~\cite{Dogra2025PicoBot,Young2025PicoBotImaging}.
+As shown in Fig.~\ref{fig:hardware}, the THz optics are enclosed within the
+probe head, with the quartz window located at the distal end of the probe.
+The RGB-D camera is mounted on the probe and faces the measurement surface.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/picobot_setup.png}
+    \caption{PicoBot experimental setup and system architecture. The Linux
+    computer performs robot control and GP prediction, while the THz
+    computer controls waveform acquisition and XY-stage motion. The two
+    computers communicate through a Flask HTTP interface. The inset shows
+    the PicoBot probe head, with the THz optics enclosed inside the probe
+    and the quartz window at its distal end. Cables and optical fibres
+    connected to the probe can introduce motion-dependent mechanical
+    disturbance during robot movement, and therefore introduce noise to the force sensor.}
+    \label{fig:hardware}
+\end{figure}
+
+The THz computer handles waveform acquisition and XY-stage motion, whereas
+the Linux computer runs the robot controller, graphical interface, and GP
+prediction. A Flask HTTP interface connects the two computers and transfers
+stage commands, measured THz waveforms, and stage positions. This allows
+robot motion and contact prediction to be coordinated with the internal THz
+scan.
+
+The internal XY stage moves the THz spot across a $22\times22$-mm
+measurement field while the probe window remains against the skin. The spot
+diameter is approximately 3~mm in the present setup. A reflected THz waveform
+is recorded at each stage position. An air reference is acquired before
+contact so that subsequent measurements can be compared with the
+quartz--air response.
+
+During measurement, an operator selects a target point in the RGB image.
+The corresponding depth data provide its three-dimensional position and an
+<mark>estimate of the local surface normal. This pose is used as the initial target
+</mark>for the robot, which first moves to an approach position near the surface and
+<mark>then advances using the existing compliant impedance controller until
+contact is detected.
+</mark>
+We define the probe $z$ axis as normal to the quartz window, with $x$ and
+$y$ lying in the window plane. The force component $F_z$ is used to detect
+initial contact and is subsequently regulated by the existing force
+controller. Its operating range is 0--5~N; the correction experiments used
+a 3-N target with a 5-N safety cap. The components $F_x$ and $F_y$ describe
+forces parallel to the probe window.
+
+A separate evaluation of the camera-based pose estimate on a rigid PLA hand
+phantom gave a mean surface-normal error of $3.91^\circ$ over 300 estimates
+at five CAD-defined target locations. The reference normals were transformed
+into the camera frame using an ArUco marker. This provides a suitable initial
+alignment, but residual angular error, local surface curvature, and deformation
+under load can still affect contact across the
+probe window.
+
+Once contact is established, the stage can perform a complete THz scan.
+Waveforms are acquired during stage motion, and most of the measurement time
+is associated with moving the internal stage. The robot maintains the
+selected contact force throughout the scan. However, a stable $F_z$ only
+indicates that the probe is pressing against the surface; it does not
+guarantee contact across the full quartz window. Part of the window may still
+be separated from the skin by an air gap. The problem addressed in this work
+is therefore to detect and localise such gaps using only a partial THz scan,
+and then use the predicted gap location to correct the probe orientation.
+</pre></div><div><h3>修改后</h3><pre>\section{Problem Setup}
+\label{sec:setup}
+
+The experiments use the PicoBot platform, comprising a KUKA LBR Med14
+robot, an RGB-D camera, a force--torque sensor, and a THz probe with an
+internal XY scanning stage~\cite{Dogra2025PicoBot,Young2025PicoBotImaging}.
+As shown in Fig.~\ref{fig:hardware}, the THz optics are enclosed within the
+probe head, with the quartz window located at the distal end of the probe.
+The RGB-D camera is mounted on the probe and faces the measurement surface.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/picobot_setup.png}
+    \caption{PicoBot experimental setup and system architecture. The Linux
+    computer performs robot control and GP prediction, while the THz
+    computer controls waveform acquisition and XY-stage motion. The two
+    computers communicate through a Flask HTTP interface. The inset shows
+    the PicoBot probe head, with the THz optics enclosed inside the probe
+    and the quartz window at its distal end. Cables and optical fibres
+    connected to the probe can introduce motion-dependent mechanical
+    disturbance during robot movement, and therefore introduce noise to the force sensor.}
+    \label{fig:hardware}
+\end{figure}
+
+The THz computer handles waveform acquisition and XY-stage motion, whereas
+the Linux computer runs the robot controller, graphical interface, and GP
+prediction. A Flask HTTP interface connects the two computers and transfers
+stage commands, measured THz waveforms, and stage positions. This allows
+robot motion and contact prediction to be coordinated with the internal THz
+scan.
+
+The internal XY stage moves the THz spot across a $22\times22$-mm
+measurement field while the probe window remains against the skin. The spot
+diameter is approximately 3~mm in the present setup. A reflected THz waveform
+is recorded at each stage position. An air reference is acquired before
+contact so that subsequent measurements can be compared with the
+quartz--air response.
+
+During measurement, an operator selects a target point in the RGB image.
+The corresponding depth data provide its three-dimensional position and an
+<mark>estimate of the local surface normal, following the camera-guided
+positioning used in earlier PicoBot work~\cite{Dogra2025PicoBot,chakraborty2026markerless}.
+This pose is used as the initial target
+</mark>for the robot, which first moves to an approach position near the surface and
+<mark>then advances using the PicoBot compliant impedance controller until
+contact is detected~\cite{Dogra2025PicoBot}.
+</mark>
+We define the probe $z$ axis as normal to the quartz window, with $x$ and
+$y$ lying in the window plane. The force component $F_z$ is used to detect
+initial contact and is subsequently regulated by the existing force
+controller. Its operating range is 0--5~N; the correction experiments used
+a 3-N target with a 5-N safety cap. The components $F_x$ and $F_y$ describe
+forces parallel to the probe window.
+
+A separate evaluation of the camera-based pose estimate on a rigid PLA hand
+phantom gave a mean surface-normal error of $3.91^\circ$ over 300 estimates
+at five CAD-defined target locations. The reference normals were transformed
+into the camera frame using an ArUco marker. This provides a suitable initial
+alignment, but residual angular error, local surface curvature, and deformation
+under load can still affect contact across the
+probe window.
+
+Once contact is established, the stage can perform a complete THz scan.
+Waveforms are acquired during stage motion, and most of the measurement time
+is associated with moving the internal stage. The robot maintains the
+selected contact force throughout the scan. However, a stable $F_z$ only
+indicates that the probe is pressing against the surface; it does not
+guarantee contact across the full quartz window. Part of the window may still
+be separated from the skin by an air gap. The problem addressed in this work
+is therefore to detect and localise such gaps using only a partial THz scan,
+and then use the predicted gap location to correct the probe orientation.
+</pre></div></div></section><section><h2>sections/04_methods.tex</h2><button onclick="copyNew(2,this)">复制新版 LaTeX</button><textarea class="copy" id="src2">\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{contact_workflow_compact.pdf}
+    \caption{Method overview. Training uses sparse inputs extracted from
+    dense THz maps. During a scan, the learned GPs predict amplitude, phase
+    and uncertainty, with a force cue only when reliable. The robot keeps
+    a good contact, holds when the correction direction is unreliable,
+    or lifts, tilts and restores contact before checking again.
+    Feature maps in this diagram are schematic.}
+    \label{fig:workflow}
+\end{figure*}
+
+\section{Methods}
+\label{sec:methods}
+
+After contact, sparse THz measurements update a spatial contact estimate.
+Its uncertainty and stability determine when to stop scanning; the gap
+location then guides a small probe rotation. Contact is checked again
+after the probe returns to the surface (Fig.~\ref{fig:workflow}).
+Table~\ref{tab:settings} gives the numerical settings.
+
+\subsection{Predicting Contact from Sparse Measurements}
+
+Amplitude and phase both distinguished air from contact in our exploratory
+measurements, so we retain them separately. At stage position
+$\mathbf x=[x,y]^\top$, let $Z(f,\mathbf x)$ be the complex THz response
+relative to the air reference. Over $N_f$ frequency samples from 0.1 to
+1.0~THz, the features are
+\begin{align}
+e_A(\mathbf x)&amp;=\log\!\left[\sqrt{\frac{1}{N_f}\sum_f
+(|Z(f,\mathbf x)|-1)^2}+\epsilon\right],\\
+e_\phi(\mathbf x)&amp;=\log\!\left[\sqrt{\frac{1}{N_f}\sum_f
+\angle Z(f,\mathbf x)^2}+\epsilon\right],
+\end{align}
+where $\epsilon=10^{-12}$ prevents taking the logarithm of zero.
+Small values indicate a response close to air. We identify a gap when
+\begin{equation}
+e_A(\mathbf x)\leq\tau\quad\text{or}\quad e_\phi(\mathbf x)\leq\tau,
+\label{eq:threshold}
+\end{equation}
+using the empirical threshold $\tau=-1.5$ (Sec.~\ref{sec:settings}).
+
+A gap occupies an area, and the approximately 3-mm THz spot averages a
+local response. Nearby measurements can therefore describe the same gap.
+Two GPs use this spatial correlation to predict amplitude and phase,
+providing both feature estimates and their uncertainty. Each uses a
+Mat\&#x27;ern-$5/2$ kernel with separate $x$ and $y$ length scales and an
+observation noise variance $\sigma_{n,j}^2$, learned from the training
+scans~\cite{Rasmussen2006GPML}.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{runtime_gp_fields.pdf}
+    \caption{GP prediction in a recorded planar contact. (a),(b) Predicted
+    amplitude and phase; dashed contours mark the contact threshold.
+    (c) Uncertainty: the larger interval half-width divided by the
+    corresponding training feature standard deviation. (d) Contact map:
+    blue denotes contact, orange a gap, and gray uncertainty or an
+    unassessed region. The cross marks the field centre, the circle the
+    gap centroid, and the arrow the proposed correction direction.}
+    \label{fig:gp}
+\end{figure*}
+
+\emph{Learning.} Dense scans of the compliant planar surface
+(Sec.~\ref{sec:data}) supply training feature maps. We interpolate each map
+and extract observations along the sparse path. Only these observations
+are inputs to the GP; values elsewhere supply prediction targets.
+This training is self-supervised: the dense measurements supply targets
+without manual gap labels. Errors outside the measured spot footprint are
+weighted equally across scans and three distance ranges
+(Sec.~\ref{sec:settings}). A Gaussian prediction likelihood sets the
+variance scale, and training residuals determine the interval multipliers
+used below. At deployment, new sparse measurements update the predictions;
+the learned kernel parameters do not change.
+
+\emph{Force cue.} The change in transverse force after first touch can
+suggest a gap direction before much of the window has been scanned.
+Cable disturbance or a weak response can make this cue unreliable
+(Fig.~\ref{fig:hardware}). We first require a sustained axial force change
+to confirm contact. We then compare the transverse change with precontact
+noise and average its unit direction vectors. A mean vector length near
+one indicates a consistent direction. Only a sufficiently strong and
+consistent cue is used (Table~\ref{tab:settings}). It adds a small spatial
+variation to the \emph{prior mean}, the expected feature before THz data:
+\begin{equation}
+m_j(\mathbf x)=\bar e_j+\lambda b_j
+\bigl(r_f(\mathbf x)-\bar r_f\bigr).
+\label{eq:prior}
+\end{equation}
+For $j\in\{A,\phi\}$, $\bar e_j$ is the mean training feature. The ramp
+$r_f$ increases from zero to one towards the side suggested by force,
+and $\bar r_f$ is its field mean. The coefficient $b_j$ relates this
+direction to the training feature change; $\lambda$ sets the cue strength.
+If the cue fails the checks, $m_j=\bar e_j$ and prediction uses THz data
+alone. This choice is made at each new contact; axial force control
+remains active. Scanning does not start without confirmed contact.
+
+\emph{Updating the map.} Standard GP regression conditions each feature
+on the THz samples acquired so far~\cite{Rasmussen2006GPML}, giving a
+mean $\mu_j$ and standard deviation $s_j$ at each query point.
+The interface updates the feature and uncertainty maps, stage position,
+force status and stopping decision as measurements arrive
+(Fig.~\ref{fig:gp}). Applying Eq.~\eqref{eq:threshold} to the means gives
+the gap map. Correction also uses a continuous gap probability:
+\begin{equation}
+\begin{aligned}
+p_j(\mathbf x)&amp;=\Phi\!\left(\frac{\tau-\mu_j(\mathbf x)}
+{\sqrt{s_j^2(\mathbf x)+\sigma_{n,j}^2}}\right),\\
+p_g&amp;=1-(1-p_A)(1-p_\phi),
+\end{aligned}
+\label{eq:probability}
+\end{equation}
+where $\Phi$ is the standard normal cumulative distribution function.
+The second expression applies the same either-feature rule to the
+two independent GP models.
+
+\subsection{Deciding When to Stop Scanning}
+\label{sec:stopping}
+\label{sec:paths}
+
+The selected 80-mm path starts 4~mm inside the field boundary and proceeds
+inward with 4-mm spacing between loops (Fig.~\ref{fig:paths}). Sampling
+near several sides first helps reach gaps caused by tilt. The inset avoids
+tracing the outermost boundary when the gap extends inward. Route
+comparisons are described in Sec.~\ref{sec:scan_comparisons}.
+We stop before the route ends when additional measurements are unlikely
+to change the contact decision.
+
+The \emph{evaluated region} contains grid points within one nominal THz
+spot radius of an acquired sample. More distant predictions remain
+unassessed for control; the GP length scales do not set this distance limit.
+Let $a_t$ be the fraction of this region identified as a gap by the feature
+means after update $t$. We define \emph{good contact} as $a_t&lt;0.05$.
+This empirical criterion allows a small residual response when proceeding
+to skin measurements with the present approximately 3-mm spot.
+
+Uncertainty is checked using intervals $\mu_j\pm\beta_j s_j$, with
+multipliers $\beta_j$ selected from training data. A point confidently
+indicates a gap if either interval lies below $\tau$, and contact if both
+lie above it. Otherwise it is uncertain. For a detected gap, let $G_t$
+be its largest connected group of grid points. Its \emph{centroid}, the
+average position of these points, is
+\begin{equation}
+\mathbf c_t=\frac{1}{|G_t|}\sum_{\mathbf x\in G_t}\mathbf x.
+\label{eq:centroid}
+\end{equation}
+Stopping on a detected gap requires at least five directly measured gap
+samples; connectivity and displacement tolerances are given in
+Table~\ref{tab:settings}.
+
+After at least 40~mm, stopping requires a sufficiently small uncertain
+fraction and an unchanged contact decision over consecutive updates.
+For a localised gap, its side must remain unchanged and centroid movement
+must stay within tolerance. The stage stops at the end of the current
+straight segment; a contradictory update cancels the request. Otherwise,
+it completes the 80-mm route.
+
+\subsection{Probe Correction}
+\label{sec:correction}
+
+Correction lowers the side of the window separated from the skin.
+We estimate this direction from the map, choose a small rotation, and
+lift the probe before tilting to avoid dragging tissue.
+
+We fit a plane to $\log[p_g/(1-p_g)]$ over the evaluated region, weighting
+confident predictions more strongly. Its slope gives the direction in
+which gap probability increases. The unit direction
+$\mathbf d=[d_x,d_y]^\top$ identifies the side to lower. The fit is used
+only with sufficient measured coverage and a clear spatial change in the
+map. For a compact gap without a reliable slope, we point towards its
+centroid, weighted by gap probability and confidence, and use a smaller
+rotation limit. If neither direction is reliable, the probe holds its
+orientation.
+
+The rotation magnitude depends on gap fraction $a_t$ and map confidence
+$c\in[0,1]$:
+\begin{equation}
+\alpha=\operatorname{clip}
+\left(\alpha_{\min}+(\alpha_{\max}-\alpha_{\min})\sqrt{a_t}\,c,
+0,\alpha_{\max}\right).
+\label{eq:angle}
+\end{equation}
+Larger gaps receive larger steps at the same confidence. Confidence
+combines the variation in gap probability, direction quality and
+prediction uncertainty. We use $\alpha_{\min}=1^\circ$, select
+$\alpha_{\max}$ before each session, and also limit total rotation
+across corrections. Roll about the local $x$ axis and pitch about $y$ are
+$\Delta\theta_x=-\alpha d_y$ and $\Delta\theta_y=-\alpha d_x$;
+the signs follow the calibrated THz-to-probe mapping.
+
+The probe retracts 20~mm along its approach axis. We apply
+$R_y(\Delta\theta_y)R_x(\Delta\theta_x)$ to its current orientation
+about the modelled tip, keeping that lifted tip position fixed. This
+keeps the measurement site approximately unchanged. The probe approaches
+again, restores contact force and repeats the THz check. Up to two
+corrections are allowed, stopping at good contact or insufficient further
+improvement. Checking the new contact before another rotation is important
+because the intended application involves physical contact with patients.
+</textarea><div class="cols"><div><h3>修改前</h3><pre class="old"><mark></mark>\section{Methods}
+\label{sec:methods}
+
+<mark>The robot needs to answer three questions after touching the surface:
+where does a gap remain, is there enough evidence to stop scanning, and
+does that evidence support a correction. We first convert THz measurements
+into local contact features, then predict their spatial distribution and
+uncertainty as samples arrive. A stable contact estimate allows the scan
+to stop. Its gap location guides a small probe rotation, whose effect is
+checked after contact is restored.
+Figure~\ref{fig:workflow} separates learning before deployment from the
+contact decisions made during a scan. Numerical settings are collected in
+Table~\ref{tab:settings}; the validation procedure is described in
+Sec.~\ref{sec:experiments}.
+</mark>
+<mark>\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{contact_workflow.pdf}
+    \caption{Method overview. (A) Dense training maps provide sparse-path
+    inputs and prediction targets at other locations to learn the two GP
+    kernels. (B) After confirmed contact, reliable transverse force supplies
+    a weak directional prior; otherwise the GPs use THz measurements alone.
+    Predictions update as samples arrive. Scanning continues until the
+    decision is stable and sufficiently certain, or the route ends.
+    Good contact requires no rotation, an unreliable direction leads to
+    hold, and a reliable gap direction guides lifting, tilting and recontact.
+    Contact is checked again after correction.}
+    \label{fig:workflow}
+\end{figure*}
+</mark>
+<mark>\subsection{THz Features}
+
+Analysis of our THz measurements showed that amplitude and phase both changed reliably
+between air and contact. We retain the two features separately. At stage
+position $\mathbf x=[x,y]^\top$, let $Z(f,\mathbf x)$ be the complex THz
+response relative to the air reference. Over $N_f$ frequency samples from
+0.1 to 1.0~THz, the features are
+</mark>\begin{align}
+e_A(\mathbf x)&amp;=\log\!\left[\sqrt{\frac{1}{N_f}\sum_f
+(|Z(f,\mathbf x)|-1)^2}+\epsilon\right],\\
+e_\phi(\mathbf x)&amp;=\log\!\left[\sqrt{\frac{1}{N_f}\sum_f
+\angle Z(f,\mathbf x)^2}+\epsilon\right],
+\end{align}
+<mark>where $\epsilon=10^{-12}$ prevents taking the logarithm of zero. These
+features measure departure from the amplitude and phase of the air reference.
+Small values therefore indicate an air-like response. We identify a gap when
+</mark>\begin{equation}
+<mark>e_A(\mathbf x)\leq\tau\quad\text{or}\quad e_\phi(\mathbf x)\leq\tau.
+</mark>\label{eq:threshold}
+\end{equation}
+<mark>The threshold $\tau$ is an empirical separation in the normalised feature
+space. Its value and the operating settings used
+in the experiments are given in Sec.~\ref{sec:settings}.
+</mark>
+<mark>\subsection{Gaussian Process Prediction}
+
+A gap occupies an area of the window, and each THz measurement covers a
+finite spot. Nearby measurements can therefore contain information about
+the same gap. We use this correlation to predict the signal between measured
+positions. Estimating these values is only part of the task: the robot also
+needs to judge when the contact prediction is sufficiently certain to stop.
+GP supplies a feature estimate and its uncertainty at each query position.
+Amplitude and phase are modelled by separate GPs, each with spatial scales
+and a noise level learned from the training scans.
+Each feature has a Mat\&#x27;ern-$5/2$ covariance kernel $k_j$ with separate
+length scales in $x$ and $y$~\cite{Rasmussen2006GPML}. These scales describe
+how quickly the signal can change with position.
+</mark>
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{runtime_gp_fields.pdf}
+<mark>    \caption{GP prediction in a recorded planar-surface contact. (a),(b) Predicted
+    amplitude and phase features; dashed contours mark the contact threshold.
+    (c) Prediction uncertainty, shown as the larger interval half-width
+    divided by the corresponding training feature standard deviation.
+    (d) Contact decision: blue indicates contact, orange a gap, and gray
+    uncertainty or an unassessed region. The purple cross marks the field
+    centre, the circle marks the gap centroid, and the black arrow shows
+    the proposed correction direction.}
+</mark>    \label{fig:gp}
+\end{figure*}
+
+<mark>\subsubsection{Learning the kernel parameters}
+</mark>
+<mark>The GPs are trained before deployment using dense scans of the compliant
+planar surface described in Sec.~\ref{sec:data}. Each scan provides amplitude
+and phase over the measurement field. We interpolate these scalar feature
+maps and extract samples along the selected sparse path. Only these path
+samples are supplied to the GP as observations. Values at other locations
+are withheld from its input and used only as targets when computing
+prediction error. This recreates the limited information available during
+a sparse scan. Training is self-supervised because the dense measurements
+provide these targets without manual gap labels. During deployment, no
+dense field is available to the predictor.
+
+Kernel parameters are chosen to minimise prediction error at positions
+outside the measured spot footprint. Errors are averaged equally across
+scans and across three distance ranges specified in Sec.~\ref{sec:settings}.
+This prevents the many nearby targets from dominating training. A Gaussian
+prediction likelihood sets the variance scale, and interval multipliers
+are selected from the training residuals. The contact threshold is used
+only when interpreting predictions. During deployment,
+kernel parameters remain unchanged; new measurements update the prediction.
+
+\subsubsection{Prior from contact force}
+
+A \emph{prior} describes the expected signal before THz samples are used.
+The preliminary tests motivate using transverse force as a directional
+cue alongside THz prediction. When reliable, this cue can guide the initial THz
+predictions while only a small part of the window has been scanned.
+To limit the effect of cable and optical-fibre disturbances
+(Fig.~\ref{fig:hardware}), we check the cue before using it. Near uniform
+contact, the transverse response may simply be too small to give a useful
+direction. The checks therefore consider both strength and consistency.
+
+The change in $F_x$ and $F_y$ from before contact to shortly after first
+touch suggests a gap direction. A sustained axial force change must first
+confirm contact. The transverse change is then compared with the precontact
+noise. We also average its unit direction vectors: a mean vector with
+length near one indicates consistent directions, while cancellation gives
+a smaller value. Only a sufficiently strong and consistent response is
+used as a prior (Table~\ref{tab:settings}).
+
+For feature $j\in\{A,\phi\}$, this direction sets a small variation in
+the prior mean:
+</mark>\begin{equation}
+m_j(\mathbf x)=\bar e_j+\lambda b_j
+\bigl(r_f(\mathbf x)-\bar r_f\bigr).
+\label{eq:prior}
+\end{equation}
+<mark>Here $\bar e_j$ is the mean training feature, $r_f$ increases from zero to
+one towards the side suggested by force, $\bar r_f$ is its mean over the
+field, and $b_j$ relates this direction to the feature change in the training
+data. The coefficient $\lambda$ sets the strength of this initial cue.
+If the transverse cue fails these checks, $m_j=\bar e_j$ and contact
+prediction uses THz measurements alone. This choice is made for each new
+contact. Axial force feedback remains active to maintain contact. If a
+new contact cannot be confirmed, scanning does not start.
+</mark>
+<mark>\subsubsection{Posterior from THz measurements}
+
+After observing feature
+values $\mathbf y_j$ at locations $X$, the \emph{posterior} is the updated
+prediction conditioned on these measurements. At a query location $\mathbf x$,
+its mean and variance are
+\begin{align}
+\mu_j(\mathbf x)&amp;=m_j(\mathbf x)+\mathbf k_j^\top
+(K_j+\sigma_{n,j}^{2}I)^{-1}(\mathbf y_j-\mathbf m_j),\\
+s_j^2(\mathbf x)&amp;=k_j(\mathbf x,\mathbf x)-\mathbf k_j^\top
+(K_j+\sigma_{n,j}^{2}I)^{-1}\mathbf k_j.
+\label{eq:posterior}
+\end{align}
+$K_j$ contains covariances between measured positions, $\mathbf k_j$ relates
+the query to those positions, $\mathbf m_j=m_j(X)$, and $\sigma_{n,j}^2$
+is the observation noise variance. The mean supplies the feature map; the
+standard deviation $s_j$ describes uncertainty in that prediction.
+The interface updates these maps while scanning, alongside the current
+stage position, the force-prior status, and whether the stopping conditions
+have been met. Each prediction uses the THz samples acquired so far, so
+the robot can decide whether to continue as the stage advances.
+Figure~\ref{fig:gp} shows a saved view of the predicted features,
+uncertainty, and contact map.
+
+Applying Eq.~\eqref{eq:threshold} to the two posterior means gives an
+estimated gap map. For correction, we also retain a continuous probability:
+</mark>\begin{equation}
+\begin{aligned}
+p_j(\mathbf x)&amp;=\Phi\!\left(\frac{\tau-\mu_j(\mathbf x)}
+{\sqrt{s_j^2(\mathbf x)+\sigma_{n,j}^2}}\right),\\
+p_g&amp;=1-(1-p_A)(1-p_\phi),
+\end{aligned}
+\label{eq:probability}
+\end{equation}
+where $\Phi$ is the standard normal cumulative distribution function.
+<mark>The second expression combines the two independent feature models using
+the same ``either feature&#x27;&#x27; rule as Eq.~\eqref{eq:threshold}.
+</mark>
+\subsection{Deciding When to Stop Scanning}
+\label{sec:stopping}
+\label{sec:paths}
+
+<mark>The complete reference scan follows a zig-zag: the stage sweeps along
+parallel lines, reversing direction at each end. Its 22 lines across the
+22-mm field provide overlapping coverage with the approximately 3-mm THz
+spot. This dense map supplies the reference gap region and centroid.
+Repeating it before every correction is slow. A sparser zig-zag reduces
+travel, but still visits the field line by line. A path around the perimeter
+reaches several sides sooner, where tilt often leaves a gap.
+</mark>
+<mark>We compared these patterns during development, before GP training.
+Tests on simulated contact fields showed the advantage of sampling near
+the perimeter for edge gaps, although central gaps were reached later.
+Repeated exploratory scans informed the final 80-mm path, which begins
+4~mm inside the field boundary and proceeds inward with 4-mm spacing
+between loops (Fig.~\ref{fig:paths}). The inset avoids spending travel on
+the outermost boundary when an edge gap already extends into the window.
+The selected spacing balances short travel with sampling further into
+the contact region.
+Even this short path need not be completed if further measurements are
+unlikely to change the contact decision.
+</mark>
+<mark>\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{route_selection.pdf}
+    \caption{Scanning geometry. (a),(b) Zig-zag and perimeter-first
+    candidates after 200~mm of travel; gray lines show the remaining paths.
+    (c) The deployed 80-mm inset path. Black dots mark starting positions.}
+    \label{fig:paths}
+\end{figure}
+
+Predictions are evaluated on a regular grid. Only points within one nominal
+THz spot radius of an acquired sample contribute to the contact decision.
+We call this the \emph{evaluated region}. More distant points remain
+unassessed. This distance limit restricts where the robot uses the map;
+it is separate from the spatial correlation lengths learned by the GP.
+Let $a_t$ be the fraction of this region identified as a gap by
+the posterior means after update $t$. We define \emph{good contact} as
+$a_t&lt;0.05$, meaning that less than 5\% of the evaluated region is classified
+as a gap. This is an empirical acceptance criterion for proceeding to skin
+measurements with the present approximately 3-mm spot. It allows a small
+residual response instead of requiring every location to pass the contact
+threshold.
+
+Uncertainty is checked using feature intervals $\mu_j\pm\beta_j s_j$,
+with multipliers $\beta_j$ selected from training data. A point confidently
+</mark>indicates a gap if either interval lies below $\tau$, and contact if both
+<mark>lie above it. Otherwise it is uncertain. For a detected gap, let $G_t$ be
+its largest connected group of grid points. Its \emph{centroid}, the average
+position of those points, is
+</mark>\begin{equation}
+\mathbf c_t=\frac{1}{|G_t|}\sum_{\mathbf x\in G_t}\mathbf x.
+\label{eq:centroid}
+\end{equation}
+<mark>The feature means identify the gap region, while the prediction intervals
+indicate how certain that decision is. The centroid summarises its position
+within the window. The connectivity radius and minimum number of directly
+measured gap samples are specified in Table~\ref{tab:settings}.
+</mark>
+<mark>Stopping is considered only after an initial length of the path has been
+measured. The uncertain fraction must not exceed its limit, and the contact
+decision must remain unchanged over consecutive updates. For a localised
+gap, its side must also remain unchanged and its centroid must stay within
+a displacement tolerance. These checks prevent a single confident point
+or a shifting gap estimate from ending the scan. The settings are listed
+in Table~\ref{tab:settings}. The stage stops at the end of the current straight segment;
+a contradictory update cancels the request. If these conditions are not
+met, the stage completes the 80-mm path.
+</mark>
+\subsection{Probe Correction}
+\label{sec:correction}
+
+<mark>Correction lowers the side of the window that is separated from the skin.
+We first find this side in the predicted contact map, then choose a small
+rotation. The probe is lifted before rotating and contact is checked again
+after it returns to the surface.
+</mark>
+<mark>To find the direction, we fit a plane to $\log[p_g/(1-p_g)]$ over the
+evaluated region, giving more weight to confident predictions. The slope
+shows which way gap probability increases across the window. Its unit
+direction $\mathbf d=[d_x,d_y]^\top$ identifies the side to lower. We use
+the fit only when enough of the field has been measured and the map has
+a clear, consistent change across it. For a compact gap without a reliable
+slope, we instead point towards its centroid, weighted by gap probability
+and prediction confidence, and use a smaller rotation limit. If neither
+estimate provides a reliable direction, the probe holds its orientation.
+</mark>
+<mark>The rotation magnitude depends on the estimated gap fraction $a_t$ and
+map confidence $c\in[0,1]$:
+</mark>\begin{equation}
+\alpha=\operatorname{clip}
+\left(\alpha_{\min}+(\alpha_{\max}-\alpha_{\min})\sqrt{a_t}\,c,
+0,\alpha_{\max}\right).
+\label{eq:angle}
+\end{equation}
+<mark>Larger gaps receive larger steps at the same confidence, while uncertain
+maps reduce the step. Confidence combines the variation in gap probability,
+the quality of the direction estimate, and prediction uncertainty. We set
+$\alpha_{\min}=1^\circ$ and select $\alpha_{\max}$ before each session,
+also limiting the total rotation across repeated corrections.
+</mark>
+<mark>The direction determines how this step is shared between roll about the
+probe&#x27;s local $x$ axis and pitch about its local $y$ axis:
+$\Delta\theta_x=-\alpha d_y$ and $\Delta\theta_y=-\alpha d_x$.
+The signs follow the calibrated mapping from the THz image to the probe;
+a diagonal gap produces a change in both angles.
+
+We then retract the probe 20~mm along its approach axis and rotate about
+the modelled probe tip, keeping that lifted tip position fixed. The local
+rotation update is $R_y(\Delta\theta_y)R_x(\Delta\theta_x)$, applied to the
+current orientation. This keeps the measurement site approximately unchanged
+and avoids rotating against the skin, where sliding could drag tissue.
+The probe approaches again, restores the contact force, and repeats the THz
+check. Up to two corrections are allowed, stopping when good contact is
+reached or further improvement is insufficient. These checks are important because
+the intended application involves physical contact with patients.
+</mark></pre></div><div><h3>修改后</h3><pre><mark>\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{contact_workflow_compact.pdf}
+    \caption{Method overview. Training uses sparse inputs extracted from
+    dense THz maps. During a scan, the learned GPs predict amplitude, phase
+    and uncertainty, with a force cue only when reliable. The robot keeps
+    a good contact, holds when the correction direction is unreliable,
+    or lifts, tilts and restores contact before checking again.
+    Feature maps in this diagram are schematic.}
+    \label{fig:workflow}
+\end{figure*}
+
+</mark>\section{Methods}
+\label{sec:methods}
+
+<mark>After contact, sparse THz measurements update a spatial contact estimate.
+Its uncertainty and stability determine when to stop scanning; the gap
+location then guides a small probe rotation. Contact is checked again
+after the probe returns to the surface (Fig.~\ref{fig:workflow}).
+Table~\ref{tab:settings} gives the numerical settings.
+</mark>
+<mark>\subsection{Predicting Contact from Sparse Measurements}
+</mark>
+<mark>Amplitude and phase both distinguished air from contact in our exploratory
+measurements, so we retain them separately. At stage position
+$\mathbf x=[x,y]^\top$, let $Z(f,\mathbf x)$ be the complex THz response
+relative to the air reference. Over $N_f$ frequency samples from 0.1 to
+1.0~THz, the features are
+</mark>\begin{align}
+e_A(\mathbf x)&amp;=\log\!\left[\sqrt{\frac{1}{N_f}\sum_f
+(|Z(f,\mathbf x)|-1)^2}+\epsilon\right],\\
+e_\phi(\mathbf x)&amp;=\log\!\left[\sqrt{\frac{1}{N_f}\sum_f
+\angle Z(f,\mathbf x)^2}+\epsilon\right],
+\end{align}
+<mark>where $\epsilon=10^{-12}$ prevents taking the logarithm of zero.
+Small values indicate a response close to air. We identify a gap when
+</mark>\begin{equation}
+<mark>e_A(\mathbf x)\leq\tau\quad\text{or}\quad e_\phi(\mathbf x)\leq\tau,
+</mark>\label{eq:threshold}
+\end{equation}
+<mark>using the empirical threshold $\tau=-1.5$ (Sec.~\ref{sec:settings}).
+</mark>
+<mark>A gap occupies an area, and the approximately 3-mm THz spot averages a
+local response. Nearby measurements can therefore describe the same gap.
+Two GPs use this spatial correlation to predict amplitude and phase,
+providing both feature estimates and their uncertainty. Each uses a
+Mat\&#x27;ern-$5/2$ kernel with separate $x$ and $y$ length scales and an
+observation noise variance $\sigma_{n,j}^2$, learned from the training
+scans~\cite{Rasmussen2006GPML}.
+</mark>
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{runtime_gp_fields.pdf}
+<mark>    \caption{GP prediction in a recorded planar contact. (a),(b) Predicted
+    amplitude and phase; dashed contours mark the contact threshold.
+    (c) Uncertainty: the larger interval half-width divided by the
+    corresponding training feature standard deviation. (d) Contact map:
+    blue denotes contact, orange a gap, and gray uncertainty or an
+    unassessed region. The cross marks the field centre, the circle the
+    gap centroid, and the arrow the proposed correction direction.}
+</mark>    \label{fig:gp}
+\end{figure*}
+
+<mark>\emph{Learning.} Dense scans of the compliant planar surface
+(Sec.~\ref{sec:data}) supply training feature maps. We interpolate each map
+and extract observations along the sparse path. Only these observations
+are inputs to the GP; values elsewhere supply prediction targets.
+This training is self-supervised: the dense measurements supply targets
+without manual gap labels. Errors outside the measured spot footprint are
+weighted equally across scans and three distance ranges
+(Sec.~\ref{sec:settings}). A Gaussian prediction likelihood sets the
+variance scale, and training residuals determine the interval multipliers
+used below. At deployment, new sparse measurements update the predictions;
+the learned kernel parameters do not change.
+</mark>
+<mark>\emph{Force cue.} The change in transverse force after first touch can
+suggest a gap direction before much of the window has been scanned.
+Cable disturbance or a weak response can make this cue unreliable
+(Fig.~\ref{fig:hardware}). We first require a sustained axial force change
+to confirm contact. We then compare the transverse change with precontact
+noise and average its unit direction vectors. A mean vector length near
+one indicates a consistent direction. Only a sufficiently strong and
+consistent cue is used (Table~\ref{tab:settings}). It adds a small spatial
+variation to the \emph{prior mean}, the expected feature before THz data:
+</mark>\begin{equation}
+m_j(\mathbf x)=\bar e_j+\lambda b_j
+\bigl(r_f(\mathbf x)-\bar r_f\bigr).
+\label{eq:prior}
+\end{equation}
+<mark>For $j\in\{A,\phi\}$, $\bar e_j$ is the mean training feature. The ramp
+$r_f$ increases from zero to one towards the side suggested by force,
+and $\bar r_f$ is its field mean. The coefficient $b_j$ relates this
+direction to the training feature change; $\lambda$ sets the cue strength.
+If the cue fails the checks, $m_j=\bar e_j$ and prediction uses THz data
+alone. This choice is made at each new contact; axial force control
+remains active. Scanning does not start without confirmed contact.
+</mark>
+<mark>\emph{Updating the map.} Standard GP regression conditions each feature
+on the THz samples acquired so far~\cite{Rasmussen2006GPML}, giving a
+mean $\mu_j$ and standard deviation $s_j$ at each query point.
+The interface updates the feature and uncertainty maps, stage position,
+force status and stopping decision as measurements arrive
+(Fig.~\ref{fig:gp}). Applying Eq.~\eqref{eq:threshold} to the means gives
+the gap map. Correction also uses a continuous gap probability:
+</mark>\begin{equation}
+\begin{aligned}
+p_j(\mathbf x)&amp;=\Phi\!\left(\frac{\tau-\mu_j(\mathbf x)}
+{\sqrt{s_j^2(\mathbf x)+\sigma_{n,j}^2}}\right),\\
+p_g&amp;=1-(1-p_A)(1-p_\phi),
+\end{aligned}
+\label{eq:probability}
+\end{equation}
+where $\Phi$ is the standard normal cumulative distribution function.
+<mark>The second expression applies the same either-feature rule to the
+two independent GP models.
+</mark>
+\subsection{Deciding When to Stop Scanning}
+\label{sec:stopping}
+\label{sec:paths}
+
+<mark>The selected 80-mm path starts 4~mm inside the field boundary and proceeds
+inward with 4-mm spacing between loops (Fig.~\ref{fig:paths}). Sampling
+near several sides first helps reach gaps caused by tilt. The inset avoids
+tracing the outermost boundary when the gap extends inward. Route
+comparisons are described in Sec.~\ref{sec:scan_comparisons}.
+We stop before the route ends when additional measurements are unlikely
+to change the contact decision.
+</mark>
+<mark>The \emph{evaluated region} contains grid points within one nominal THz
+spot radius of an acquired sample. More distant predictions remain
+unassessed for control; the GP length scales do not set this distance limit.
+Let $a_t$ be the fraction of this region identified as a gap by the feature
+means after update $t$. We define \emph{good contact} as $a_t&lt;0.05$.
+This empirical criterion allows a small residual response when proceeding
+to skin measurements with the present approximately 3-mm spot.
+</mark>
+<mark>Uncertainty is checked using intervals $\mu_j\pm\beta_j s_j$, with
+multipliers $\beta_j$ selected from training data. A point confidently
+</mark>indicates a gap if either interval lies below $\tau$, and contact if both
+<mark>lie above it. Otherwise it is uncertain. For a detected gap, let $G_t$
+be its largest connected group of grid points. Its \emph{centroid}, the
+average position of these points, is
+</mark>\begin{equation}
+\mathbf c_t=\frac{1}{|G_t|}\sum_{\mathbf x\in G_t}\mathbf x.
+\label{eq:centroid}
+\end{equation}
+<mark>Stopping on a detected gap requires at least five directly measured gap
+samples; connectivity and displacement tolerances are given in
+Table~\ref{tab:settings}.
+</mark>
+<mark>After at least 40~mm, stopping requires a sufficiently small uncertain
+fraction and an unchanged contact decision over consecutive updates.
+For a localised gap, its side must remain unchanged and centroid movement
+must stay within tolerance. The stage stops at the end of the current
+straight segment; a contradictory update cancels the request. Otherwise,
+it completes the 80-mm route.
+</mark>
+\subsection{Probe Correction}
+\label{sec:correction}
+
+<mark>Correction lowers the side of the window separated from the skin.
+We estimate this direction from the map, choose a small rotation, and
+lift the probe before tilting to avoid dragging tissue.
+</mark>
+<mark>We fit a plane to $\log[p_g/(1-p_g)]$ over the evaluated region, weighting
+confident predictions more strongly. Its slope gives the direction in
+which gap probability increases. The unit direction
+$\mathbf d=[d_x,d_y]^\top$ identifies the side to lower. The fit is used
+only with sufficient measured coverage and a clear spatial change in the
+map. For a compact gap without a reliable slope, we point towards its
+centroid, weighted by gap probability and confidence, and use a smaller
+rotation limit. If neither direction is reliable, the probe holds its
+orientation.
+</mark>
+<mark>The rotation magnitude depends on gap fraction $a_t$ and map confidence
+$c\in[0,1]$:
+</mark>\begin{equation}
+\alpha=\operatorname{clip}
+\left(\alpha_{\min}+(\alpha_{\max}-\alpha_{\min})\sqrt{a_t}\,c,
+0,\alpha_{\max}\right).
+\label{eq:angle}
+\end{equation}
+<mark>Larger gaps receive larger steps at the same confidence. Confidence
+combines the variation in gap probability, direction quality and
+prediction uncertainty. We use $\alpha_{\min}=1^\circ$, select
+$\alpha_{\max}$ before each session, and also limit total rotation
+across corrections. Roll about the local $x$ axis and pitch about $y$ are
+$\Delta\theta_x=-\alpha d_y$ and $\Delta\theta_y=-\alpha d_x$;
+the signs follow the calibrated THz-to-probe mapping.
+</mark>
+<mark>The probe retracts 20~mm along its approach axis. We apply
+$R_y(\Delta\theta_y)R_x(\Delta\theta_x)$ to its current orientation
+about the modelled tip, keeping that lifted tip position fixed. This
+keeps the measurement site approximately unchanged. The probe approaches
+again, restores contact force and repeats the THz check. Up to two
+corrections are allowed, stopping at good contact or insufficient further
+improvement. Checking the new contact before another rotation is important
+because the intended application involves physical contact with patients.
+</mark></pre></div></div></section><section><h2>sections/05_experiments.tex</h2><button onclick="copyNew(3,this)">复制新版 LaTeX</button><textarea class="copy" id="src3">\section{Experiments and Results}
+\label{sec:experiments}
+
+The experiments examine whether sparse THz measurements can locate a gap,
+how soon they support a contact decision, and whether that decision can
+guide a useful probe adjustment. We used a compliant planar surface for
+controlled contacts and then tested the same model on volunteer skin. We first compare contact prediction and scan effort,
+then examine the physical correction results on each surface.
+
+\subsection{Training and Validation Procedure}
+\label{sec:data}
+
+We used the compliant planar surface of a hospital bed for data collection
+(Fig.~\ref{fig:bed}). It provides a repeatable contact geometry while
+allowing deformation under the probe load. We collected 32 dense training
+scans. Four contact series varied rotation about the
+probe&#x27;s $x$ or $y$ axis to produce gaps on different sides. The surface
+deforms under pressure but does not move spontaneously, allowing repeated
+contacts at controlled orientations. These scans supplied the training
+feature maps described in Sec.~\ref{sec:methods}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[height=2.1in]{setup_background_removed.png}
+    \caption{Compliant planar test surface, provided by a clinical mattress.
+    It supplied 32 dense training scans and separate validation contacts.
+    The mattress is the contact
+    surface used for training.}
+    \label{fig:bed}
+\end{figure}
+
+After training, we made 25 new contacts on the same planar surface, using
+random combinations of rotation about $x$ and $y$ within $0$--$14^\circ$.
+At each contact, the GP scan was followed by a square scan without GP
+prediction, the interpolation comparison scans, and a complete dense scan.
+The square scan follows the four sides of a single square and ends without
+continuing inward. The interpolation comparisons complete the 80-mm path
+using linear interpolation or nearest-neighbour prediction. We also tested
+GP with the force prior enabled and disabled at every orientation.
+These comparisons were part of the test procedure, with the probe
+orientation kept unchanged across the scans for each condition.
+If correction was needed, we applied
+the procedure in Sec.~\ref{sec:correction} and checked contact again,
+including a dense reference scan.
+
+The same procedure was then used on three volunteers,
+with six sites per person and 18 initial contacts in total. We deliberately
+included challenging regions: the forehead, cheek and zygomatic regions,
+skin near the nose, the volar forearm and its edge, and the anterior lower
+leg near bone or a surface edge. These geometries test contact beyond the
+comparatively simple planar surface. Informed consent was obtained from each
+participant. The laboratory study was approved by the Biomedical and
+Scientific Research Ethics Committee (BSREC 26/23-24).
+
+\subsection{Operating Settings}
+\label{sec:settings}
+
+Table~\ref{tab:settings} lists the operating values selected through
+repeated exploratory tests to balance scan effort and stable contact
+decisions. The 1.5-mm evaluated radius follows the nominal 3-mm THz spot
+diameter; it is not the GP kernel length scale. The feature threshold
+$\tau=-1.5$ was chosen empirically through repeated tests on the compliant
+planar surface, multiple volunteers and hospital recordings. The same
+threshold is used on the planar surface and skin to detect responses
+close to the air reference. The 5\% contact criterion is defined in
+Sec.~\ref{sec:stopping}.
+The initial travel requirement delays decisions based on a short path
+prefix, and the stability checks require the predicted gap location to
+persist as new samples arrive. 
+
+
+\begin{table}[t]
+    \caption{Contact prediction and stopping settings.}
+    \label{tab:settings}
+    \centering
+    \small
+    \begin{tabular}{@{}&gt;{\raggedright\arraybackslash}p{0.49\columnwidth}&gt;{\raggedright\arraybackslash}p{0.46\columnwidth}@{}}
+        \toprule
+        Setting &amp; Value\\
+        \midrule
+        THz feature threshold $\tau$ &amp; $-1.5$\\
+        Good-contact gap fraction &amp; $&lt;5\%$\\
+        Grid spacing / evaluated radius &amp; 0.5 / 1.5 mm\\
+        Axial contact confirmation &amp; $\geq1$ N for 100 ms\\
+        Transverse response window &amp; 20--150 ms after touch\\
+        Transverse strength / consistency &amp; $\geq2.5\times$ noise / $\geq0.92$\\
+        Force mean strength $\lambda$ &amp; 0.05\\
+        Minimum / maximum path length &amp; 40 / 80 mm\\
+        Maximum uncertain fraction &amp; 50\%\\
+        Decision stability &amp; 3 updates, 0.5 mm apart\\
+        Maximum centroid displacement &amp; 1.5 mm per update\\
+        Gap connectivity radius &amp; 1.5 mm\\
+        Minimum measured gap samples &amp; 5\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Training targets were grouped by distance from the sparse route into
+1.5--2.5~mm, 2.5--4~mm and above 4~mm. Equal weighting across these groups
+encouraged prediction beyond the immediate sample neighbourhood. Kernel
+parameters and interval multipliers were learned from the training scans;
+the force cue only adjusted the initial feature means during a new contact.
+
+\subsection{Scan Comparisons and Contact Measures}
+\label{sec:scan_comparisons}
+
+The reference scan follows a zig-zag: the stage sweeps along parallel
+lines, reversing direction at each end. Its 22 lines across the 22-mm
+field provide overlapping coverage with the approximately 3-mm THz spot.
+Before GP training, we compared dense and sparse zig-zags with paths
+starting near the perimeter. Simulated contact fields showed that
+perimeter sampling reached edge gaps sooner, although central gaps were
+reached later. Repeated exploratory scans informed the selected 80-mm
+inset path (Fig.~\ref{fig:paths}), which reaches several sides before
+continuing inward.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{route_selection.pdf}
+    \caption{Scanning geometry. (a),(b) Zig-zag and perimeter-first
+    candidates after 200~mm of travel; gray lines show the remaining paths.
+    (c) The deployed 80-mm inset path. Black dots mark starting positions.}
+    \label{fig:paths}
+\end{figure}
+
+The \emph{square scan} uses 75~mm of stage travel around one square, without
+GP prediction or further inward passes. It provides a fixed stopping
+location and a sparse timing comparator; it does not decide when to stop
+from the measurements. The \emph{complete sparse scan} is the
+80-mm path in Fig.~\ref{fig:paths} completed without early stopping.
+It shows the travel saved by stopping on the same route.
+The \emph{dense scan} covers the complete field using a 22-line zig-zag
+and provides the contact reference. The square scan is a fixed shorter
+route, while GP stopping depends on the measurements acquired during each
+contact. Additional comparisons below use the same 80-mm route to examine
+the spatial predictor and the force prior separately.
+
+Waveforms are acquired while the stage moves, so stage travel accounts for
+most of the scan time. We therefore can also report travel directly and estimate
+sparse scan time using the stage moving distance.
+It takes 47.6~s for the square scan for average and 50.8~s for the complete sparse scan.
+The dense scan had a measured mean duration of 252.9~s. 
+
+For gap location, we compare each predicted centroid with the centroid
+obtained from the complete dense scan. Both use the largest detected gap region
+and the same THz coordinate system. The centroid is the average position
+of the points in that region, as defined in Eq.~\eqref{eq:centroid}.
+Their separation is
+\begin{equation}
+E_c=\|\mathbf c_{\rm pred}-\mathbf c_{\rm dense}\|_2.
+\label{eq:offset}
+\end{equation}
+A smaller value means the two scans locate the gap more closely.
+Here, $\mathbf c_{\rm pred}$ is the centroid estimated by the method being
+tested. We report offsets as mean $\pm$ standard deviation.
+The 25 planar-surface contacts included eight with good contact, leaving 17 with a
+gap. The 18 human contacts included seven with good contact, leaving 11.
+Centroid offsets are calculated for these 17 and 11 gap contacts. The
+initially good contacts are not included in this localisation comparison.
+
+Before and after correction, we apply Eq.~\eqref{eq:threshold} to the
+complete dense scan and calculate the percentage of the measured field
+classified as a gap. We use the same definition of good contact: a gap
+fraction below 5\%. Applying this criterion to the dense field checks
+the final contact across the window after the sparse prediction has
+guided correction.
+
+\subsection{Contact Prediction and Scan Efficiency}
+
+Before using the map to move the probe, we first tested its localisation
+accuracy. We then examined how prediction and the force cue helped reduce
+the scanning needed for a decision.
+
+\subsubsection{Gap localisation}
+\label{sec:predictor_comparison}
+
+Sparse measurements can also be used to estimate contact through
+interpolation. To test whether GP offered better localisation, we compared
+it with two simple methods. Nearest-neighbour prediction assigns
+each query point the feature values at its closest measured point.
+Two-dimensional linear interpolation uses the measured points surrounding
+a query to interpolate each feature. Where the available points cannot
+form an enclosing triangle, it uses the nearest measured point instead.
+Both methods predict amplitude and phase features separately, then apply
+the same contact threshold and centroid calculation as the GP. Dense scans
+provide the reference locations and are not inputs to these predictions.
+
+For each of the 25 planar contact orientations, the two interpolation
+results were matched one-to-one to the corresponding GP result. Both
+interpolation methods completed the 80-mm route, with no early stopping,
+and agreed with the GP on which contacts had good contact. For the 17 gap
+contacts, mean centroid offsets were $2.24\pm1.03$~mm for linear
+interpolation, $2.33\pm1.57$~mm for nearest neighbour, and
+$1.44\pm0.93$~mm for the deployed GP procedure. The GP therefore
+located gaps more closely on average while
+using less travel. This comparison includes the GP stopping policy;
+the following comparison holds travel equal to examine prediction alone.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/predictor_comparison.pdf}
+    \caption{Centroid offset at equal travel on one planar contact and one
+    volunteer contact. Each method uses the same measured samples up to
+    the indicated distance. Offsets are measured from the complete dense
+    scan. Linear interpolation uses nearest-neighbour prediction where
+    an enclosing triangle is unavailable. These are individual examples.}
+    \label{fig:predictors}
+\end{figure*}
+
+For one planar contact and one volunteer contact, all three methods were
+evaluated after 40, 50, 60, 70 and 80~mm of the same scan
+(Fig.~\ref{fig:predictors}). At 60~mm, the planar offsets were 0.6~mm
+for GP, 2.1~mm for linear interpolation and 3.4~mm for nearest neighbour.
+On skin they were 1.0, 1.2 and 1.5~mm, respectively. GP had the smallest
+offset from 60~mm onwards in both examples, although nearest neighbour
+was closer at the first two distances in the volunteer example.
+
+
+Both interpolation methods provide feature estimates but no native
+predictive uncertainty. GP provides both, allowing the stopping decision
+to consider uncertainty as well as the predicted gap location. The
+interpolation methods were therefore evaluated over the complete 80-mm
+route, while GP could stop when the conditions in
+Sec.~\ref{sec:stopping} were met.
+
+\subsubsection{Early stopping}
+
+To measure the saving from these stopping decisions, we compared GP scan
+travel with both the complete 80-mm route and the fixed 75-mm square route.
+
+On the planar surface, early stopping occurred in 19 of 25 scans (76\%), after a mean of
+62.9~mm of travel. The other six completed the 80-mm route. Across all
+25 scans, mean travel was 67.0~mm. The estimated mean scan time was
+42.5~s, compared with 50.8~s for the complete sparse scan and 47.6~s
+for the square scan (Table~\ref{tab:time}). These correspond to time
+reductions of 16.3\% and 10.7\%, respectively. Within the early-stop group,
+the estimated mean time was 39.9~s.
+
+On skin, 15 of the 18 scans stopped early (83.3\%), averaging 58.0~mm of travel.
+The other three completed 80~mm. Mean travel over all 18 contacts was
+61.7~mm, giving an estimated mean scan time of 39.1~s. This is 22.9\%
+less than the complete sparse scan (50.8~s) and 17.8\% less than the
+square scan (47.6~s). The estimated mean time for the early stops was
+36.8~s.
+
+\begin{table}[t]
+    \caption{Sparse scan comparison.}
+    \label{tab:time}
+    \centering
+    \small
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Scan &amp; Travel (mm) &amp; Time (s)\\
+        \midrule
+        Complete sparse &amp; 80.0 &amp; 50.8\\
+        Square, no GP &amp; 75.0 &amp; 47.6\\
+        GP: planar ($n=25$) &amp; 67.0 &amp; 42.5\\
+        GP: human ($n=18$) &amp; 61.7 &amp; 39.1\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{Contribution of the force prior}
+\label{sec:force_comparison}
+
+The preceding results include the force cue when it passes the reliability
+checks. To test whether this cue helped reach a decision sooner, we disabled
+it for the corresponding contact configurations, keeping all other
+prediction and stopping settings unchanged.
+
+With the prior enabled, the force cue passed the checks in 16 of the 25
+planar contacts and 12 of the 18 volunteer contacts. The remaining nine
+and six contacts, respectively, used THz prediction alone.
+
+On the planar surface, enabling the prior when its reliability checks
+passed increased early stops from 12/25 to 19/25. Mean travel across all
+25 contacts fell from 72.1 to 67.0~mm, a reduction of 7.1\%.
+The corresponding estimated times were 45.8 and 42.5~s. Mean centroid
+offset for the same 17 gap contacts decreased from $1.67\pm0.97$ to
+$1.44\pm0.93$~mm. Decisions about good contact were unchanged.
+
+\begin{table}[t]
+    \caption{Effect of the force prior. The enabled procedure uses the
+    prior only when the force reliability checks pass. Offsets summarise
+    17 planar and 11 human gap contacts; travel includes all 25 planar contacts.}
+    \label{tab:force_comparison}
+    \centering
+    \small
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Measure &amp; Prior disabled &amp; Prior enabled\\
+        \midrule
+        Planar early stops &amp; 12/25 &amp; 19/25\\
+        Planar mean travel (mm) &amp; 72.1 &amp; 67.0\\
+        Planar mean offset (mm) &amp; 1.67 &amp; 1.44\\
+        Human early stops &amp; 12/18 &amp; 15/18\\
+        Human mean offset (mm) &amp; 1.44 &amp; 1.25\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+On the volunteer contacts, early stops increased from 12/18 without the
+prior to 15/18 with the reliability-checked prior
+(Table~\ref{tab:force_comparison}). Across the 11 human gap contacts,
+mean offset decreased from $1.44\pm0.80$ to $1.25\pm0.79$~mm.
+The force cue therefore helped the GP reach stable contact decisions with
+less scanning, while retaining the THz-only option for unreliable force.
+
+\subsection{Correction on the Compliant Planar Surface}
+
+Having assessed gap localisation and scan effort, we next tested whether
+the predicted locations could guide physical correction. All correction
+results below use the GP procedure with the force reliability checks.
+
+Eight of the 25 contacts already had good contact and required no correction.
+Correction restored good contact in all remaining 17.
+Figure~\ref{fig:validation_results}(b) shows every final value, with a mean
+gap fraction of 0.66\%. The compliant surface can
+deform under the maintained normal load, helping close a residual opening
+after the probe is realigned. Here, 0\% means no dense-scan points met the
+THz gap threshold.
+
+Before correction, the centroid offset was $1.44\pm0.93$~mm
+(mean $\pm$ standard deviation), with a median of 1.40~mm and a range of
+0.20--3.40~mm. These errors are shown in
+Fig.~\ref{fig:validation_results}(a). The mean is smaller than the nominal
+3-mm spot diameter. Together with the final contact results, this shows
+that the predicted location was useful for guiding correction.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{validation_results.pdf}
+    \caption{Gap localisation and correction. (a) Centroid offsets between
+    GP and dense scans; each dot is one contact and each short vertical line
+    is a group mean. V1--V3 denote the volunteers. (b) Final dense-scan gap
+    fractions for all 17 corrected planar-surface contacts. (c) Correction sequences
+    for all 11 human contacts with a gap. Gray lines show contacts receiving
+    one correction; orange highlights the contact receiving two.
+    The shaded regions in (b),(c) indicate good contact.}
+    \label{fig:validation_results}
+\end{figure*}
+
+\subsection{Correction on Volunteer Skin}
+
+The planar tests provide controlled contact geometry. Volunteer skin adds
+curvature and anatomical edges, allowing us to test the prediction and
+correction procedure on more varied contact surfaces.
+
+The three volunteers had gaps in four, three, and four contacts,
+respectively. The other seven already had good contact.
+Across the 11 gaps, the initial dense-scan gap fraction ranged from
+9\% to 43\%, with a mean of 22\%. All 11 improved, and correction restored
+good contact in ten of the eleven contacts. Nine reached good contact
+after one correction. One required a second correction, changing from
+33\% to 8\% to 0\%. The final mean gap fraction across all 11 contacts
+was 1.18\%. Figure~\ref{fig:validation_results}(c) shows the correction
+sequences.
+
+The mean centroid offset was $1.25\pm0.79$~mm, with a median of 1.10~mm
+and a range of 0.20--2.60~mm. Figure~\ref{fig:validation_results}(a) separates
+the results by volunteer. The model trained on the planar surface therefore
+provided useful gap locations on these skin sites.
+
+The mean offsets on both surfaces were smaller than the nominal 3-mm THz
+spot diameter, despite using only a partial scan to locate the gap.
+Together with the good-contact results after correction, this indicates
+that sparse prediction retained useful localisation accuracy relative to
+the dense reference while reducing the scanning needed for a decision.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figures/human_examples.png}
+    \caption{Contact correction on skin. (a),(b) Side views before and after
+    correction show the visible gap closing. (c),(d) Corresponding contact
+    maps with prediction uncertainty, before and after correction.
+    Blue indicates contact, orange a gap, and gray an uncertain or unassessed
+    region. The black line shows the sampled path and the arrow indicates
+    the correction direction. Axes are THz coordinates in millimetres.}
+    \label{fig:human}
+\end{figure*}
+
+Figure~\ref{fig:human} pairs the side views with contact maps before and
+after correction. The visible gap closes and the sampled region changes
+to contact. The probe is lifted before tilting and the contact force is
+restored for the next check.
+</textarea><div class="cols"><div><h3>修改前</h3><pre class="old">\section{Experiments and Results}
+\label{sec:experiments}
+
+The experiments examine whether sparse THz measurements can locate a gap,
+how soon they support a contact decision, and whether that decision can
+guide a useful probe adjustment. We used a compliant planar surface for
+controlled contacts and then tested the same model on volunteer skin. We first compare contact prediction and scan effort,
+then examine the physical correction results on each surface.
+
+\subsection{Training and Validation Procedure}
+\label{sec:data}
+
+<mark>We use the complaint planar surface of the hospital bed as  a scanning surface for our data collection
+</mark>(Fig.~\ref{fig:bed}). It provides a repeatable contact geometry while
+<mark>allowing deformation under the probe load. ITo validate our GP performance against ground truth inferred from the full scan data We collected
+32 dense training scans. Four contact series varied rotation about the
+</mark>probe&#x27;s $x$ or $y$ axis to produce gaps on different sides. The surface
+deforms under pressure but does not move spontaneously, allowing repeated
+contacts at controlled orientations. These scans supplied the training
+feature maps described in Sec.~\ref{sec:methods}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[height=2.1in]{setup_background_removed.png}
+    \caption{Compliant planar test surface, provided by a clinical mattress.
+    It supplied 32 dense training scans and separate validation contacts.
+    The mattress is the contact
+    surface used for training.}
+    \label{fig:bed}
+\end{figure}
+
+After training, we made 25 new contacts on the same planar surface, using
+random combinations of rotation about $x$ and $y$ within $0$--$14^\circ$.
+At each contact, the GP scan was followed by a square scan without GP
+prediction, the interpolation comparison scans, and a complete dense scan.
+The square scan follows the four sides of a single square and ends without
+continuing inward. The interpolation comparisons complete the 80-mm path
+using linear interpolation or nearest-neighbour prediction. We also tested
+GP with the force prior enabled and disabled at every orientation.
+These comparisons were part of the test procedure, with the probe
+orientation kept unchanged across the scans for each condition.
+If correction was needed, we applied
+the procedure in Sec.~\ref{sec:correction} and checked contact again,
+including a dense reference scan.
+
+The same procedure was then used on three volunteers,
+with six sites per person and 18 initial contacts in total. We deliberately
+included challenging regions: the forehead, cheek and zygomatic regions,
+skin near the nose, the volar forearm and its edge, and the anterior lower
+leg near bone or a surface edge. These geometries test contact beyond the
+comparatively simple planar surface. Informed consent was obtained from each
+participant. The laboratory study was approved by the Biomedical and
+Scientific Research Ethics Committee (BSREC 26/23-24).
+
+\subsection{Operating Settings}
+\label{sec:settings}
+
+Table~\ref{tab:settings} lists the operating values selected through
+repeated exploratory tests to balance scan effort and stable contact
+decisions. The 1.5-mm evaluated radius follows the nominal 3-mm THz spot
+diameter; it is not the GP kernel length scale. The feature threshold
+$\tau=-1.5$ was chosen empirically through repeated tests on the compliant
+planar surface, multiple volunteers and hospital recordings. The same
+threshold is used on the planar surface and skin to detect responses
+close to the air reference. The 5\% contact criterion is defined in
+Sec.~\ref{sec:stopping}.
+The initial travel requirement delays decisions based on a short path
+prefix, and the stability checks require the predicted gap location to
+persist as new samples arrive. 
+
+
+\begin{table}[t]
+    \caption{Contact prediction and stopping settings.}
+    \label{tab:settings}
+    \centering
+    \small
+    \begin{tabular}{@{}&gt;{\raggedright\arraybackslash}p{0.49\columnwidth}&gt;{\raggedright\arraybackslash}p{0.46\columnwidth}@{}}
+        \toprule
+        Setting &amp; Value\\
+        \midrule
+        THz feature threshold $\tau$ &amp; $-1.5$\\
+        Good-contact gap fraction &amp; $&lt;5\%$\\
+        Grid spacing / evaluated radius &amp; 0.5 / 1.5 mm\\
+        Axial contact confirmation &amp; $\geq1$ N for 100 ms\\
+        Transverse response window &amp; 20--150 ms after touch\\
+        Transverse strength / consistency &amp; $\geq2.5\times$ noise / $\geq0.92$\\
+        Force mean strength $\lambda$ &amp; 0.05\\
+        Minimum / maximum path length &amp; 40 / 80 mm\\
+        Maximum uncertain fraction &amp; 50\%\\
+        Decision stability &amp; 3 updates, 0.5 mm apart\\
+        Maximum centroid displacement &amp; 1.5 mm per update\\
+        Gap connectivity radius &amp; 1.5 mm\\
+        Minimum measured gap samples &amp; 5\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Training targets were grouped by distance from the sparse route into
+1.5--2.5~mm, 2.5--4~mm and above 4~mm. Equal weighting across these groups
+encouraged prediction beyond the immediate sample neighbourhood. Kernel
+parameters and interval multipliers were learned from the training scans;
+the force cue only adjusted the initial feature means during a new contact.
+
+\subsection{Scan Comparisons and Contact Measures}
+<mark></mark>
+The \emph{square scan} uses 75~mm of stage travel around one square, without
+GP prediction or further inward passes. It provides a fixed stopping
+location and a sparse timing comparator; it does not decide when to stop
+from the measurements. The \emph{complete sparse scan} is the
+80-mm path in Fig.~\ref{fig:paths} completed without early stopping.
+It shows the travel saved by stopping on the same route.
+The \emph{dense scan} covers the complete field using a 22-line zig-zag
+and provides the contact reference. The square scan is a fixed shorter
+route, while GP stopping depends on the measurements acquired during each
+contact. Additional comparisons below use the same 80-mm route to examine
+the spatial predictor and the force prior separately.
+
+Waveforms are acquired while the stage moves, so stage travel accounts for
+most of the scan time. We therefore can also report travel directly and estimate
+sparse scan time using the stage moving distance.
+It takes 47.6~s for the square scan for average and 50.8~s for the complete sparse scan.
+The dense scan had a measured mean duration of 252.9~s. 
+
+For gap location, we compare each predicted centroid with the centroid
+obtained from the complete dense scan. Both use the largest detected gap region
+and the same THz coordinate system. The centroid is the average position
+of the points in that region, as defined in Eq.~\eqref{eq:centroid}.
+Their separation is
+\begin{equation}
+E_c=\|\mathbf c_{\rm pred}-\mathbf c_{\rm dense}\|_2.
+\label{eq:offset}
+\end{equation}
+A smaller value means the two scans locate the gap more closely.
+Here, $\mathbf c_{\rm pred}$ is the centroid estimated by the method being
+tested. We report offsets as mean $\pm$ standard deviation.
+The 25 planar-surface contacts included eight with good contact, leaving 17 with a
+gap. The 18 human contacts included seven with good contact, leaving 11.
+Centroid offsets are calculated for these 17 and 11 gap contacts. The
+initially good contacts are not included in this localisation comparison.
+
+Before and after correction, we apply Eq.~\eqref{eq:threshold} to the
+complete dense scan and calculate the percentage of the measured field
+classified as a gap. We use the same definition of good contact: a gap
+fraction below 5\%. Applying this criterion to the dense field checks
+the final contact across the window after the sparse prediction has
+guided correction.
+
+\subsection{Contact Prediction and Scan Efficiency}
+
+Before using the map to move the probe, we first tested its localisation
+accuracy. We then examined how prediction and the force cue helped reduce
+the scanning needed for a decision.
+
+\subsubsection{Gap localisation}
+\label{sec:predictor_comparison}
+
+Sparse measurements can also be used to estimate contact through
+interpolation. To test whether GP offered better localisation, we compared
+it with two simple methods. Nearest-neighbour prediction assigns
+each query point the feature values at its closest measured point.
+Two-dimensional linear interpolation uses the measured points surrounding
+a query to interpolate each feature. Where the available points cannot
+form an enclosing triangle, it uses the nearest measured point instead.
+Both methods predict amplitude and phase features separately, then apply
+the same contact threshold and centroid calculation as the GP. Dense scans
+provide the reference locations and are not inputs to these predictions.
+
+For each of the 25 planar contact orientations, the two interpolation
+results were matched one-to-one to the corresponding GP result. Both
+interpolation methods completed the 80-mm route, with no early stopping,
+and agreed with the GP on which contacts had good contact. For the 17 gap
+contacts, mean centroid offsets were $2.24\pm1.03$~mm for linear
+interpolation, $2.33\pm1.57$~mm for nearest neighbour, and
+$1.44\pm0.93$~mm for the deployed GP procedure. The GP therefore
+located gaps more closely on average while
+using less travel. This comparison includes the GP stopping policy;
+the following comparison holds travel equal to examine prediction alone.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/predictor_comparison.pdf}
+    \caption{Centroid offset at equal travel on one planar contact and one
+    volunteer contact. Each method uses the same measured samples up to
+    the indicated distance. Offsets are measured from the complete dense
+    scan. Linear interpolation uses nearest-neighbour prediction where
+    an enclosing triangle is unavailable. These are individual examples.}
+    \label{fig:predictors}
+\end{figure*}
+
+For one planar contact and one volunteer contact, all three methods were
+evaluated after 40, 50, 60, 70 and 80~mm of the same scan
+(Fig.~\ref{fig:predictors}). At 60~mm, the planar offsets were 0.6~mm
+for GP, 2.1~mm for linear interpolation and 3.4~mm for nearest neighbour.
+On skin they were 1.0, 1.2 and 1.5~mm, respectively. GP had the smallest
+offset from 60~mm onwards in both examples, although nearest neighbour
+was closer at the first two distances in the volunteer example.
+
+
+Both interpolation methods provide feature estimates but no native
+predictive uncertainty. GP provides both, allowing the stopping decision
+to consider uncertainty as well as the predicted gap location. The
+interpolation methods were therefore evaluated over the complete 80-mm
+route, while GP could stop when the conditions in
+Sec.~\ref{sec:stopping} were met.
+
+\subsubsection{Early stopping}
+
+To measure the saving from these stopping decisions, we compared GP scan
+travel with both the complete 80-mm route and the fixed 75-mm square route.
+
+On the planar surface, early stopping occurred in 19 of 25 scans (76\%), after a mean of
+62.9~mm of travel. The other six completed the 80-mm route. Across all
+25 scans, mean travel was 67.0~mm. The estimated mean scan time was
+42.5~s, compared with 50.8~s for the complete sparse scan and 47.6~s
+for the square scan (Table~\ref{tab:time}). These correspond to time
+reductions of 16.3\% and 10.7\%, respectively. Within the early-stop group,
+the estimated mean time was 39.9~s.
+
+On skin, 15 of the 18 scans stopped early (83.3\%), averaging 58.0~mm of travel.
+The other three completed 80~mm. Mean travel over all 18 contacts was
+61.7~mm, giving an estimated mean scan time of 39.1~s. This is 22.9\%
+less than the complete sparse scan (50.8~s) and 17.8\% less than the
+square scan (47.6~s). The estimated mean time for the early stops was
+36.8~s.
+
+\begin{table}[t]
+    \caption{Sparse scan comparison.}
+    \label{tab:time}
+    \centering
+    \small
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Scan &amp; Travel (mm) &amp; Time (s)\\
+        \midrule
+        Complete sparse &amp; 80.0 &amp; 50.8\\
+        Square, no GP &amp; 75.0 &amp; 47.6\\
+        GP: planar ($n=25$) &amp; 67.0 &amp; 42.5\\
+        GP: human ($n=18$) &amp; 61.7 &amp; 39.1\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{Contribution of the force prior}
+\label{sec:force_comparison}
+
+The preceding results include the force cue when it passes the reliability
+checks. To test whether this cue helped reach a decision sooner, we disabled
+it for the corresponding contact configurations, keeping all other
+prediction and stopping settings unchanged.
+
+With the prior enabled, the force cue passed the checks in 16 of the 25
+planar contacts and 12 of the 18 volunteer contacts. The remaining nine
+and six contacts, respectively, used THz prediction alone.
+
+On the planar surface, enabling the prior when its reliability checks
+passed increased early stops from 12/25 to 19/25. Mean travel across all
+25 contacts fell from 72.1 to 67.0~mm, a reduction of 7.1\%.
+The corresponding estimated times were 45.8 and 42.5~s. Mean centroid
+offset for the same 17 gap contacts decreased from $1.67\pm0.97$ to
+$1.44\pm0.93$~mm. Decisions about good contact were unchanged.
+
+\begin{table}[t]
+    \caption{Effect of the force prior. The enabled procedure uses the
+    prior only when the force reliability checks pass. Offsets summarise
+    17 planar and 11 human gap contacts; travel includes all 25 planar contacts.}
+    \label{tab:force_comparison}
+    \centering
+    \small
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Measure &amp; Prior disabled &amp; Prior enabled\\
+        \midrule
+        Planar early stops &amp; 12/25 &amp; 19/25\\
+        Planar mean travel (mm) &amp; 72.1 &amp; 67.0\\
+        Planar mean offset (mm) &amp; 1.67 &amp; 1.44\\
+        Human early stops &amp; 12/18 &amp; 15/18\\
+        Human mean offset (mm) &amp; 1.44 &amp; 1.25\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+On the volunteer contacts, early stops increased from 12/18 without the
+prior to 15/18 with the reliability-checked prior
+(Table~\ref{tab:force_comparison}). Across the 11 human gap contacts,
+mean offset decreased from $1.44\pm0.80$ to $1.25\pm0.79$~mm.
+The force cue therefore helped the GP reach stable contact decisions with
+less scanning, while retaining the THz-only option for unreliable force.
+
+\subsection{Correction on the Compliant Planar Surface}
+
+Having assessed gap localisation and scan effort, we next tested whether
+the predicted locations could guide physical correction. All correction
+results below use the GP procedure with the force reliability checks.
+
+Eight of the 25 contacts already had good contact and required no correction.
+Correction restored good contact in all remaining 17.
+Figure~\ref{fig:validation_results}(b) shows every final value, with a mean
+gap fraction of 0.66\%. The compliant surface can
+deform under the maintained normal load, helping close a residual opening
+after the probe is realigned. Here, 0\% means no dense-scan points met the
+THz gap threshold.
+
+Before correction, the centroid offset was $1.44\pm0.93$~mm
+(mean $\pm$ standard deviation), with a median of 1.40~mm and a range of
+0.20--3.40~mm. These errors are shown in
+Fig.~\ref{fig:validation_results}(a). The mean is smaller than the nominal
+3-mm spot diameter. Together with the final contact results, this shows
+that the predicted location was useful for guiding correction.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{validation_results.pdf}
+    \caption{Gap localisation and correction. (a) Centroid offsets between
+    GP and dense scans; each dot is one contact and each short vertical line
+    is a group mean. V1--V3 denote the volunteers. (b) Final dense-scan gap
+    fractions for all 17 corrected planar-surface contacts. (c) Correction sequences
+    for all 11 human contacts with a gap. Gray lines show contacts receiving
+    one correction; orange highlights the contact receiving two.
+    The shaded regions in (b),(c) indicate good contact.}
+    \label{fig:validation_results}
+\end{figure*}
+
+\subsection{Correction on Volunteer Skin}
+
+The planar tests provide controlled contact geometry. Volunteer skin adds
+curvature and anatomical edges, allowing us to test the prediction and
+correction procedure on more varied contact surfaces.
+
+The three volunteers had gaps in four, three, and four contacts,
+respectively. The other seven already had good contact.
+Across the 11 gaps, the initial dense-scan gap fraction ranged from
+9\% to 43\%, with a mean of 22\%. All 11 improved, and correction restored
+good contact in ten of the eleven contacts. Nine reached good contact
+after one correction. One required a second correction, changing from
+33\% to 8\% to 0\%. The final mean gap fraction across all 11 contacts
+was 1.18\%. Figure~\ref{fig:validation_results}(c) shows the correction
+sequences.
+
+The mean centroid offset was $1.25\pm0.79$~mm, with a median of 1.10~mm
+and a range of 0.20--2.60~mm. Figure~\ref{fig:validation_results}(a) separates
+the results by volunteer. The model trained on the planar surface therefore
+provided useful gap locations on these skin sites.
+
+The mean offsets on both surfaces were smaller than the nominal 3-mm THz
+spot diameter, despite using only a partial scan to locate the gap.
+Together with the good-contact results after correction, this indicates
+that sparse prediction retained useful localisation accuracy relative to
+the dense reference while reducing the scanning needed for a decision.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figures/human_examples.png}
+    \caption{Contact correction on skin. (a),(b) Side views before and after
+    correction show the visible gap closing. (c),(d) Corresponding contact
+    maps with prediction uncertainty, before and after correction.
+    Blue indicates contact, orange a gap, and gray an uncertain or unassessed
+    region. The black line shows the sampled path and the arrow indicates
+    the correction direction. Axes are THz coordinates in millimetres.}
+    \label{fig:human}
+\end{figure*}
+
+Figure~\ref{fig:human} pairs the side views with contact maps before and
+after correction. The visible gap closes and the sampled region changes
+to contact. The probe is lifted before tilting and the contact force is
+restored for the next check.
+</pre></div><div><h3>修改后</h3><pre>\section{Experiments and Results}
+\label{sec:experiments}
+
+The experiments examine whether sparse THz measurements can locate a gap,
+how soon they support a contact decision, and whether that decision can
+guide a useful probe adjustment. We used a compliant planar surface for
+controlled contacts and then tested the same model on volunteer skin. We first compare contact prediction and scan effort,
+then examine the physical correction results on each surface.
+
+\subsection{Training and Validation Procedure}
+\label{sec:data}
+
+<mark>We used the compliant planar surface of a hospital bed for data collection
+</mark>(Fig.~\ref{fig:bed}). It provides a repeatable contact geometry while
+<mark>allowing deformation under the probe load. We collected 32 dense training
+scans. Four contact series varied rotation about the
+</mark>probe&#x27;s $x$ or $y$ axis to produce gaps on different sides. The surface
+deforms under pressure but does not move spontaneously, allowing repeated
+contacts at controlled orientations. These scans supplied the training
+feature maps described in Sec.~\ref{sec:methods}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[height=2.1in]{setup_background_removed.png}
+    \caption{Compliant planar test surface, provided by a clinical mattress.
+    It supplied 32 dense training scans and separate validation contacts.
+    The mattress is the contact
+    surface used for training.}
+    \label{fig:bed}
+\end{figure}
+
+After training, we made 25 new contacts on the same planar surface, using
+random combinations of rotation about $x$ and $y$ within $0$--$14^\circ$.
+At each contact, the GP scan was followed by a square scan without GP
+prediction, the interpolation comparison scans, and a complete dense scan.
+The square scan follows the four sides of a single square and ends without
+continuing inward. The interpolation comparisons complete the 80-mm path
+using linear interpolation or nearest-neighbour prediction. We also tested
+GP with the force prior enabled and disabled at every orientation.
+These comparisons were part of the test procedure, with the probe
+orientation kept unchanged across the scans for each condition.
+If correction was needed, we applied
+the procedure in Sec.~\ref{sec:correction} and checked contact again,
+including a dense reference scan.
+
+The same procedure was then used on three volunteers,
+with six sites per person and 18 initial contacts in total. We deliberately
+included challenging regions: the forehead, cheek and zygomatic regions,
+skin near the nose, the volar forearm and its edge, and the anterior lower
+leg near bone or a surface edge. These geometries test contact beyond the
+comparatively simple planar surface. Informed consent was obtained from each
+participant. The laboratory study was approved by the Biomedical and
+Scientific Research Ethics Committee (BSREC 26/23-24).
+
+\subsection{Operating Settings}
+\label{sec:settings}
+
+Table~\ref{tab:settings} lists the operating values selected through
+repeated exploratory tests to balance scan effort and stable contact
+decisions. The 1.5-mm evaluated radius follows the nominal 3-mm THz spot
+diameter; it is not the GP kernel length scale. The feature threshold
+$\tau=-1.5$ was chosen empirically through repeated tests on the compliant
+planar surface, multiple volunteers and hospital recordings. The same
+threshold is used on the planar surface and skin to detect responses
+close to the air reference. The 5\% contact criterion is defined in
+Sec.~\ref{sec:stopping}.
+The initial travel requirement delays decisions based on a short path
+prefix, and the stability checks require the predicted gap location to
+persist as new samples arrive. 
+
+
+\begin{table}[t]
+    \caption{Contact prediction and stopping settings.}
+    \label{tab:settings}
+    \centering
+    \small
+    \begin{tabular}{@{}&gt;{\raggedright\arraybackslash}p{0.49\columnwidth}&gt;{\raggedright\arraybackslash}p{0.46\columnwidth}@{}}
+        \toprule
+        Setting &amp; Value\\
+        \midrule
+        THz feature threshold $\tau$ &amp; $-1.5$\\
+        Good-contact gap fraction &amp; $&lt;5\%$\\
+        Grid spacing / evaluated radius &amp; 0.5 / 1.5 mm\\
+        Axial contact confirmation &amp; $\geq1$ N for 100 ms\\
+        Transverse response window &amp; 20--150 ms after touch\\
+        Transverse strength / consistency &amp; $\geq2.5\times$ noise / $\geq0.92$\\
+        Force mean strength $\lambda$ &amp; 0.05\\
+        Minimum / maximum path length &amp; 40 / 80 mm\\
+        Maximum uncertain fraction &amp; 50\%\\
+        Decision stability &amp; 3 updates, 0.5 mm apart\\
+        Maximum centroid displacement &amp; 1.5 mm per update\\
+        Gap connectivity radius &amp; 1.5 mm\\
+        Minimum measured gap samples &amp; 5\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Training targets were grouped by distance from the sparse route into
+1.5--2.5~mm, 2.5--4~mm and above 4~mm. Equal weighting across these groups
+encouraged prediction beyond the immediate sample neighbourhood. Kernel
+parameters and interval multipliers were learned from the training scans;
+the force cue only adjusted the initial feature means during a new contact.
+
+\subsection{Scan Comparisons and Contact Measures}
+<mark>\label{sec:scan_comparisons}
+
+The reference scan follows a zig-zag: the stage sweeps along parallel
+lines, reversing direction at each end. Its 22 lines across the 22-mm
+field provide overlapping coverage with the approximately 3-mm THz spot.
+Before GP training, we compared dense and sparse zig-zags with paths
+starting near the perimeter. Simulated contact fields showed that
+perimeter sampling reached edge gaps sooner, although central gaps were
+reached later. Repeated exploratory scans informed the selected 80-mm
+inset path (Fig.~\ref{fig:paths}), which reaches several sides before
+continuing inward.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{route_selection.pdf}
+    \caption{Scanning geometry. (a),(b) Zig-zag and perimeter-first
+    candidates after 200~mm of travel; gray lines show the remaining paths.
+    (c) The deployed 80-mm inset path. Black dots mark starting positions.}
+    \label{fig:paths}
+\end{figure}
+</mark>
+The \emph{square scan} uses 75~mm of stage travel around one square, without
+GP prediction or further inward passes. It provides a fixed stopping
+location and a sparse timing comparator; it does not decide when to stop
+from the measurements. The \emph{complete sparse scan} is the
+80-mm path in Fig.~\ref{fig:paths} completed without early stopping.
+It shows the travel saved by stopping on the same route.
+The \emph{dense scan} covers the complete field using a 22-line zig-zag
+and provides the contact reference. The square scan is a fixed shorter
+route, while GP stopping depends on the measurements acquired during each
+contact. Additional comparisons below use the same 80-mm route to examine
+the spatial predictor and the force prior separately.
+
+Waveforms are acquired while the stage moves, so stage travel accounts for
+most of the scan time. We therefore can also report travel directly and estimate
+sparse scan time using the stage moving distance.
+It takes 47.6~s for the square scan for average and 50.8~s for the complete sparse scan.
+The dense scan had a measured mean duration of 252.9~s. 
+
+For gap location, we compare each predicted centroid with the centroid
+obtained from the complete dense scan. Both use the largest detected gap region
+and the same THz coordinate system. The centroid is the average position
+of the points in that region, as defined in Eq.~\eqref{eq:centroid}.
+Their separation is
+\begin{equation}
+E_c=\|\mathbf c_{\rm pred}-\mathbf c_{\rm dense}\|_2.
+\label{eq:offset}
+\end{equation}
+A smaller value means the two scans locate the gap more closely.
+Here, $\mathbf c_{\rm pred}$ is the centroid estimated by the method being
+tested. We report offsets as mean $\pm$ standard deviation.
+The 25 planar-surface contacts included eight with good contact, leaving 17 with a
+gap. The 18 human contacts included seven with good contact, leaving 11.
+Centroid offsets are calculated for these 17 and 11 gap contacts. The
+initially good contacts are not included in this localisation comparison.
+
+Before and after correction, we apply Eq.~\eqref{eq:threshold} to the
+complete dense scan and calculate the percentage of the measured field
+classified as a gap. We use the same definition of good contact: a gap
+fraction below 5\%. Applying this criterion to the dense field checks
+the final contact across the window after the sparse prediction has
+guided correction.
+
+\subsection{Contact Prediction and Scan Efficiency}
+
+Before using the map to move the probe, we first tested its localisation
+accuracy. We then examined how prediction and the force cue helped reduce
+the scanning needed for a decision.
+
+\subsubsection{Gap localisation}
+\label{sec:predictor_comparison}
+
+Sparse measurements can also be used to estimate contact through
+interpolation. To test whether GP offered better localisation, we compared
+it with two simple methods. Nearest-neighbour prediction assigns
+each query point the feature values at its closest measured point.
+Two-dimensional linear interpolation uses the measured points surrounding
+a query to interpolate each feature. Where the available points cannot
+form an enclosing triangle, it uses the nearest measured point instead.
+Both methods predict amplitude and phase features separately, then apply
+the same contact threshold and centroid calculation as the GP. Dense scans
+provide the reference locations and are not inputs to these predictions.
+
+For each of the 25 planar contact orientations, the two interpolation
+results were matched one-to-one to the corresponding GP result. Both
+interpolation methods completed the 80-mm route, with no early stopping,
+and agreed with the GP on which contacts had good contact. For the 17 gap
+contacts, mean centroid offsets were $2.24\pm1.03$~mm for linear
+interpolation, $2.33\pm1.57$~mm for nearest neighbour, and
+$1.44\pm0.93$~mm for the deployed GP procedure. The GP therefore
+located gaps more closely on average while
+using less travel. This comparison includes the GP stopping policy;
+the following comparison holds travel equal to examine prediction alone.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/predictor_comparison.pdf}
+    \caption{Centroid offset at equal travel on one planar contact and one
+    volunteer contact. Each method uses the same measured samples up to
+    the indicated distance. Offsets are measured from the complete dense
+    scan. Linear interpolation uses nearest-neighbour prediction where
+    an enclosing triangle is unavailable. These are individual examples.}
+    \label{fig:predictors}
+\end{figure*}
+
+For one planar contact and one volunteer contact, all three methods were
+evaluated after 40, 50, 60, 70 and 80~mm of the same scan
+(Fig.~\ref{fig:predictors}). At 60~mm, the planar offsets were 0.6~mm
+for GP, 2.1~mm for linear interpolation and 3.4~mm for nearest neighbour.
+On skin they were 1.0, 1.2 and 1.5~mm, respectively. GP had the smallest
+offset from 60~mm onwards in both examples, although nearest neighbour
+was closer at the first two distances in the volunteer example.
+
+
+Both interpolation methods provide feature estimates but no native
+predictive uncertainty. GP provides both, allowing the stopping decision
+to consider uncertainty as well as the predicted gap location. The
+interpolation methods were therefore evaluated over the complete 80-mm
+route, while GP could stop when the conditions in
+Sec.~\ref{sec:stopping} were met.
+
+\subsubsection{Early stopping}
+
+To measure the saving from these stopping decisions, we compared GP scan
+travel with both the complete 80-mm route and the fixed 75-mm square route.
+
+On the planar surface, early stopping occurred in 19 of 25 scans (76\%), after a mean of
+62.9~mm of travel. The other six completed the 80-mm route. Across all
+25 scans, mean travel was 67.0~mm. The estimated mean scan time was
+42.5~s, compared with 50.8~s for the complete sparse scan and 47.6~s
+for the square scan (Table~\ref{tab:time}). These correspond to time
+reductions of 16.3\% and 10.7\%, respectively. Within the early-stop group,
+the estimated mean time was 39.9~s.
+
+On skin, 15 of the 18 scans stopped early (83.3\%), averaging 58.0~mm of travel.
+The other three completed 80~mm. Mean travel over all 18 contacts was
+61.7~mm, giving an estimated mean scan time of 39.1~s. This is 22.9\%
+less than the complete sparse scan (50.8~s) and 17.8\% less than the
+square scan (47.6~s). The estimated mean time for the early stops was
+36.8~s.
+
+\begin{table}[t]
+    \caption{Sparse scan comparison.}
+    \label{tab:time}
+    \centering
+    \small
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Scan &amp; Travel (mm) &amp; Time (s)\\
+        \midrule
+        Complete sparse &amp; 80.0 &amp; 50.8\\
+        Square, no GP &amp; 75.0 &amp; 47.6\\
+        GP: planar ($n=25$) &amp; 67.0 &amp; 42.5\\
+        GP: human ($n=18$) &amp; 61.7 &amp; 39.1\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{Contribution of the force prior}
+\label{sec:force_comparison}
+
+The preceding results include the force cue when it passes the reliability
+checks. To test whether this cue helped reach a decision sooner, we disabled
+it for the corresponding contact configurations, keeping all other
+prediction and stopping settings unchanged.
+
+With the prior enabled, the force cue passed the checks in 16 of the 25
+planar contacts and 12 of the 18 volunteer contacts. The remaining nine
+and six contacts, respectively, used THz prediction alone.
+
+On the planar surface, enabling the prior when its reliability checks
+passed increased early stops from 12/25 to 19/25. Mean travel across all
+25 contacts fell from 72.1 to 67.0~mm, a reduction of 7.1\%.
+The corresponding estimated times were 45.8 and 42.5~s. Mean centroid
+offset for the same 17 gap contacts decreased from $1.67\pm0.97$ to
+$1.44\pm0.93$~mm. Decisions about good contact were unchanged.
+
+\begin{table}[t]
+    \caption{Effect of the force prior. The enabled procedure uses the
+    prior only when the force reliability checks pass. Offsets summarise
+    17 planar and 11 human gap contacts; travel includes all 25 planar contacts.}
+    \label{tab:force_comparison}
+    \centering
+    \small
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Measure &amp; Prior disabled &amp; Prior enabled\\
+        \midrule
+        Planar early stops &amp; 12/25 &amp; 19/25\\
+        Planar mean travel (mm) &amp; 72.1 &amp; 67.0\\
+        Planar mean offset (mm) &amp; 1.67 &amp; 1.44\\
+        Human early stops &amp; 12/18 &amp; 15/18\\
+        Human mean offset (mm) &amp; 1.44 &amp; 1.25\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+On the volunteer contacts, early stops increased from 12/18 without the
+prior to 15/18 with the reliability-checked prior
+(Table~\ref{tab:force_comparison}). Across the 11 human gap contacts,
+mean offset decreased from $1.44\pm0.80$ to $1.25\pm0.79$~mm.
+The force cue therefore helped the GP reach stable contact decisions with
+less scanning, while retaining the THz-only option for unreliable force.
+
+\subsection{Correction on the Compliant Planar Surface}
+
+Having assessed gap localisation and scan effort, we next tested whether
+the predicted locations could guide physical correction. All correction
+results below use the GP procedure with the force reliability checks.
+
+Eight of the 25 contacts already had good contact and required no correction.
+Correction restored good contact in all remaining 17.
+Figure~\ref{fig:validation_results}(b) shows every final value, with a mean
+gap fraction of 0.66\%. The compliant surface can
+deform under the maintained normal load, helping close a residual opening
+after the probe is realigned. Here, 0\% means no dense-scan points met the
+THz gap threshold.
+
+Before correction, the centroid offset was $1.44\pm0.93$~mm
+(mean $\pm$ standard deviation), with a median of 1.40~mm and a range of
+0.20--3.40~mm. These errors are shown in
+Fig.~\ref{fig:validation_results}(a). The mean is smaller than the nominal
+3-mm spot diameter. Together with the final contact results, this shows
+that the predicted location was useful for guiding correction.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{validation_results.pdf}
+    \caption{Gap localisation and correction. (a) Centroid offsets between
+    GP and dense scans; each dot is one contact and each short vertical line
+    is a group mean. V1--V3 denote the volunteers. (b) Final dense-scan gap
+    fractions for all 17 corrected planar-surface contacts. (c) Correction sequences
+    for all 11 human contacts with a gap. Gray lines show contacts receiving
+    one correction; orange highlights the contact receiving two.
+    The shaded regions in (b),(c) indicate good contact.}
+    \label{fig:validation_results}
+\end{figure*}
+
+\subsection{Correction on Volunteer Skin}
+
+The planar tests provide controlled contact geometry. Volunteer skin adds
+curvature and anatomical edges, allowing us to test the prediction and
+correction procedure on more varied contact surfaces.
+
+The three volunteers had gaps in four, three, and four contacts,
+respectively. The other seven already had good contact.
+Across the 11 gaps, the initial dense-scan gap fraction ranged from
+9\% to 43\%, with a mean of 22\%. All 11 improved, and correction restored
+good contact in ten of the eleven contacts. Nine reached good contact
+after one correction. One required a second correction, changing from
+33\% to 8\% to 0\%. The final mean gap fraction across all 11 contacts
+was 1.18\%. Figure~\ref{fig:validation_results}(c) shows the correction
+sequences.
+
+The mean centroid offset was $1.25\pm0.79$~mm, with a median of 1.10~mm
+and a range of 0.20--2.60~mm. Figure~\ref{fig:validation_results}(a) separates
+the results by volunteer. The model trained on the planar surface therefore
+provided useful gap locations on these skin sites.
+
+The mean offsets on both surfaces were smaller than the nominal 3-mm THz
+spot diameter, despite using only a partial scan to locate the gap.
+Together with the good-contact results after correction, this indicates
+that sparse prediction retained useful localisation accuracy relative to
+the dense reference while reducing the scanning needed for a decision.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figures/human_examples.png}
+    \caption{Contact correction on skin. (a),(b) Side views before and after
+    correction show the visible gap closing. (c),(d) Corresponding contact
+    maps with prediction uncertainty, before and after correction.
+    Blue indicates contact, orange a gap, and gray an uncertain or unassessed
+    region. The black line shows the sampled path and the arrow indicates
+    the correction direction. Axes are THz coordinates in millimetres.}
+    \label{fig:human}
+\end{figure*}
+
+Figure~\ref{fig:human} pairs the side views with contact maps before and
+after correction. The visible gap closes and the sampled region changes
+to contact. The probe is lifted before tilting and the contact force is
+restored for the next check.
+</pre></div></div></section><section><h2>sections/06_discussion.tex</h2><button onclick="copyNew(4,this)">复制新版 LaTeX</button><textarea class="copy" id="src4">\section{Discussion}
+
+The experiments show that the contact maps can provide useful feedback
+for probe adjustment before a dense scan is complete. All 17 planar-surface
+contacts requiring correction and ten of eleven human contacts reached
+good contact, with final mean gap fractions of 0.66\% on the planar surface
+and 1.18\% on skin. Mean
+centroid offsets were 1.44~mm and 1.25~mm, respectively. The surfaces
+can deform under the normal load, so a small residual alignment error
+need not prevent good contact.
+
+In one forehead contact with pronounced curvature, the gap fraction
+decreased from 43\% to 13\% after the first correction. The next scan
+placed the mean gap location on the opposite side of the window.
+The controller returned a \emph{hold} decision, so no second rotation was
+commanded. A flat quartz window on a curved surface can close one edge
+while opening another. Reversing the tilt could therefore move the gap
+back to the original side. This contact improved but did not reach good
+contact; holding the orientation avoided an immediate opposing adjustment.
+The case illustrates the value of checking the updated gap location before
+repeating a physical correction.
+
+Contact decisions during scanning use predictions near the sampled path;
+the reported final gap fractions use complete dense scans. Both depend on
+the empirical THz threshold. Thirteen of the 17 corrected planar contacts
+and ten of the 11 human contacts reached a zero detected gap fraction.
+The 5\% acceptance criterion allows a small residual region. On skin,
+local dryness or hair may also contribute to residual responses; their
+contribution was not isolated in these tests.
+
+The mean scan times were 16.3\% shorter on the planar surface and 22.9\% shorter
+on skin than the complete sparse scan. Relative to the square scan, the
+reductions were 10.7\% and 17.8\%. Completing the route with linear
+interpolation or nearest-neighbour prediction gave larger mean planar
+centroid offsets than the GP procedure.
+The equal-travel examples also showed smaller GP offsets after 60~mm on
+both surfaces. These results support using local prediction to obtain a
+useful gap location before the route is complete.
+
+Disabling the force prior reduced early stopping in both cohorts. On the
+planar surface, the reliability-checked prior reduced mean travel by 7.1\%
+and mean centroid offset from 1.67 to 1.44~mm. Force information therefore
+helped the contact decision in these tests, while the THz-only option
+kept prediction available when cable disturbance or a weak transverse
+response made the cue unreliable. GP also provides predictive uncertainty
+alongside the feature estimates, supporting the decision to stop. The two
+interpolation methods do not provide this uncertainty directly; using them
+for early stopping would require a separate decision rule. A larger comparison
+of equal-travel predictions and alternative stopping rules would further
+test the trade-off between scan length and localisation accuracy.
+
+Clinical skin presents further challenges. Dryness and lesions can change
+the THz response as well as the contact geometry
+\cite{Young2025InVivo,Young2024Skin,Ding2024Hydration}.
+In exploratory replay of hospital recordings, complex skin responses could
+also resemble a gap. These recordings were collected with patient consent
+under TERABOTICS approval (HRA/HCRW; IRAS 270335). Future work will examine
+how to distinguish these responses before deciding to stop or rotate.
+Strong curvature, uneven skin, or a depression near the centre of the
+window can leave an opening that tilting a flat window cannot remove.
+Such cases may require another
+contact position or operator intervention. Larger prospective studies
+will test these decisions and measure the complete procedure, including
+repositioning and tissue imaging.
+</textarea><div class="cols"><div><h3>修改前</h3><pre class="old">\section{Discussion}
+
+The experiments show that the contact maps can provide useful feedback
+for probe adjustment before a dense scan is complete. All 17 planar-surface
+contacts requiring correction and ten of eleven human contacts reached
+good contact, with final mean gap fractions of 0.66\% on the planar surface
+and 1.18\% on skin. Mean
+centroid offsets were 1.44~mm and 1.25~mm, respectively. The surfaces
+can deform under the normal load, so a small residual alignment error
+need not prevent good contact.
+
+In one forehead contact with pronounced curvature, the gap fraction
+decreased from 43\% to 13\% after the first correction. The next scan
+placed the mean gap location on the opposite side of the window.
+The controller returned a \emph{hold} decision, so no second rotation was
+commanded. A flat quartz window on a curved surface can close one edge
+while opening another. Reversing the tilt could therefore move the gap
+back to the original side. This contact improved but did not reach good
+contact; holding the orientation avoided an immediate opposing adjustment.
+The case illustrates the value of checking the updated gap location before
+repeating a physical correction.
+
+Contact decisions during scanning use predictions near the sampled path;
+the reported final gap fractions use complete dense scans. Both depend on
+the empirical THz threshold. Thirteen of the 17 corrected planar contacts
+and ten of the 11 human contacts reached a zero detected gap fraction.
+The 5\% acceptance criterion allows a small residual region. On skin,
+local dryness or hair may also contribute to residual responses; their
+contribution was not isolated in these tests.
+
+The mean scan times were 16.3\% shorter on the planar surface and 22.9\% shorter
+on skin than the complete sparse scan. Relative to the square scan, the
+reductions were 10.7\% and 17.8\%. Completing the route with linear
+interpolation or nearest-neighbour prediction gave larger mean planar
+centroid offsets than the GP procedure.
+The equal-travel examples also showed smaller GP offsets after 60~mm on
+both surfaces. These results support using local prediction to obtain a
+useful gap location before the route is complete.
+
+Disabling the force prior reduced early stopping in both cohorts. On the
+planar surface, the reliability-checked prior reduced mean travel by 7.1\%
+and mean centroid offset from 1.67 to 1.44~mm. Force information therefore
+helped the contact decision in these tests, while the THz-only option
+kept prediction available when cable disturbance or a weak transverse
+response made the cue unreliable. GP also provides predictive uncertainty
+alongside the feature estimates, supporting the decision to stop. The two
+interpolation methods do not provide this uncertainty directly; using them
+for early stopping would require a separate decision rule. A larger comparison
+of equal-travel predictions and alternative stopping rules would further
+test the trade-off between scan length and localisation accuracy.
+
+Clinical skin presents further challenges. Dryness and lesions can change
+<mark>the THz response as well as the contact geometry~\cite{Young2025InVivo}.
+</mark>In exploratory replay of hospital recordings, complex skin responses could
+also resemble a gap. These recordings were collected with patient consent
+under TERABOTICS approval (HRA/HCRW; IRAS 270335). Future work will examine
+how to distinguish these responses before deciding to stop or rotate.
+Strong curvature, uneven skin, or a depression near the centre of the
+window can leave an opening that tilting a flat window cannot remove.
+Such cases may require another
+contact position or operator intervention. Larger prospective studies
+will test these decisions and measure the complete procedure, including
+repositioning and tissue imaging.
+</pre></div><div><h3>修改后</h3><pre>\section{Discussion}
+
+The experiments show that the contact maps can provide useful feedback
+for probe adjustment before a dense scan is complete. All 17 planar-surface
+contacts requiring correction and ten of eleven human contacts reached
+good contact, with final mean gap fractions of 0.66\% on the planar surface
+and 1.18\% on skin. Mean
+centroid offsets were 1.44~mm and 1.25~mm, respectively. The surfaces
+can deform under the normal load, so a small residual alignment error
+need not prevent good contact.
+
+In one forehead contact with pronounced curvature, the gap fraction
+decreased from 43\% to 13\% after the first correction. The next scan
+placed the mean gap location on the opposite side of the window.
+The controller returned a \emph{hold} decision, so no second rotation was
+commanded. A flat quartz window on a curved surface can close one edge
+while opening another. Reversing the tilt could therefore move the gap
+back to the original side. This contact improved but did not reach good
+contact; holding the orientation avoided an immediate opposing adjustment.
+The case illustrates the value of checking the updated gap location before
+repeating a physical correction.
+
+Contact decisions during scanning use predictions near the sampled path;
+the reported final gap fractions use complete dense scans. Both depend on
+the empirical THz threshold. Thirteen of the 17 corrected planar contacts
+and ten of the 11 human contacts reached a zero detected gap fraction.
+The 5\% acceptance criterion allows a small residual region. On skin,
+local dryness or hair may also contribute to residual responses; their
+contribution was not isolated in these tests.
+
+The mean scan times were 16.3\% shorter on the planar surface and 22.9\% shorter
+on skin than the complete sparse scan. Relative to the square scan, the
+reductions were 10.7\% and 17.8\%. Completing the route with linear
+interpolation or nearest-neighbour prediction gave larger mean planar
+centroid offsets than the GP procedure.
+The equal-travel examples also showed smaller GP offsets after 60~mm on
+both surfaces. These results support using local prediction to obtain a
+useful gap location before the route is complete.
+
+Disabling the force prior reduced early stopping in both cohorts. On the
+planar surface, the reliability-checked prior reduced mean travel by 7.1\%
+and mean centroid offset from 1.67 to 1.44~mm. Force information therefore
+helped the contact decision in these tests, while the THz-only option
+kept prediction available when cable disturbance or a weak transverse
+response made the cue unreliable. GP also provides predictive uncertainty
+alongside the feature estimates, supporting the decision to stop. The two
+interpolation methods do not provide this uncertainty directly; using them
+for early stopping would require a separate decision rule. A larger comparison
+of equal-travel predictions and alternative stopping rules would further
+test the trade-off between scan length and localisation accuracy.
+
+Clinical skin presents further challenges. Dryness and lesions can change
+<mark>the THz response as well as the contact geometry
+\cite{Young2025InVivo,Young2024Skin,Ding2024Hydration}.
+</mark>In exploratory replay of hospital recordings, complex skin responses could
+also resemble a gap. These recordings were collected with patient consent
+under TERABOTICS approval (HRA/HCRW; IRAS 270335). Future work will examine
+how to distinguish these responses before deciding to stop or rotate.
+Strong curvature, uneven skin, or a depression near the centre of the
+window can leave an opening that tilting a flat window cannot remove.
+Such cases may require another
+contact position or operator intervention. Larger prospective studies
+will test these decisions and measure the complete procedure, including
+repositioning and tissue imaging.
+</pre></div></div></section><section><h2>references.bib</h2><button onclick="copyNew(5,this)">复制新版 LaTeX</button><textarea class="copy" id="src5">@article{Camurri2017Contact,
+  author={Marco Camurri and Maurice Fallon and St{\&#x27;e}phane Bazeille and
+          Andreea Radulescu and Victor Barasuol and Darwin G. Caldwell and Claudio Semini},
+  title={Probabilistic Contact Estimation and Impact Detection for State
+         Estimation of Quadruped Robots},
+  journal={IEEE Robotics and Automation Letters},
+  volume={2}, number={2}, pages={1023--1030}, year={2017},
+  doi={10.1109/LRA.2017.2652491}
+}
+
+@article{Chatelain2017Confidence,
+  author  = {Pierre Chatelain and Alexandre Krupa and Nassir Navab},
+  title   = {Confidence-Driven Control of an Ultrasound Probe},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {33},
+  number  = {6},
+  pages   = {1410--1424},
+  year    = {2017},
+  doi     = {10.1109/TRO.2017.2723618}
+}
+
+@article{Dogra2025PicoBot,
+  author  = {Anubhav Dogra and Dominic Jones and Hernandez Serrano, Arturo Ignacio and Shruti Chakraborty and Jacob Joshua Young and Benjamin George Page and Joseph Hardwicke and Pietro Valdastri and Emma Pickwell-MacPherson},
+  title   = {Towards Autonomous Robotic {THz}-Based In Vivo Skin Sensing: The {PicoBot}},
+  journal = {Scientific Reports},
+  volume  = {15},
+  number  = {1},
+  pages   = {4568},
+  year    = {2025},
+  doi     = {10.1038/s41598-025-88718-6}
+}
+
+@article{Jiang2020NormalPositioning,
+  author  = {Zhongliang Jiang and Matthias Grimm and Mingchuan Zhou and
+             Javier Esteban and Walter Simson and Guillaume Zahnd and
+             Nassir Navab},
+  title   = {Automatic Normal Positioning of Robotic Ultrasound Probe Based
+             Only on Confidence Map Optimization and Force Measurement},
+  journal = {IEEE Robotics and Automation Letters},
+  volume  = {5},
+  number  = {2},
+  pages   = {1342--1349},
+  year    = {2020},
+  doi     = {10.1109/LRA.2020.2967682}
+}
+
+@article{Jiang2021ForcePositioning,
+  author={Zhongliang Jiang and Matthias Grimm and Mingchuan Zhou and Ying Hu
+          and Javier Esteban and Nassir Navab},
+  title={Automatic Force-Based Probe Positioning for Precise Robotic
+         Ultrasound Acquisition},
+  journal={IEEE Transactions on Industrial Electronics},
+  volume={68}, number={11}, pages={11200--11211}, year={2021},
+  doi={10.1109/TIE.2020.3036215}
+}
+
+@inproceedings{Karimi2025AirGaps,
+  author    = {Arash Karimi and Zachery B. Harris and M. Hassan Arbab},
+  title     = {Identification of Air Gaps in Terahertz Reflection Imaging and
+               Mitigation of Spectral Artifact Using Hilbert Transform},
+  booktitle = {Terahertz, RF, Millimeter, and Submillimeter-Wave Technology
+               and Applications XVIII},
+  series    = {Proc. SPIE},
+  volume    = {13365},
+  pages     = {133650K},
+  year      = {2025},
+  doi       = {10.1117/12.3044023}
+}
+
+@article{Krause2008SensorPlacement,
+  author  = {Andreas Krause and Ajit Singh and Carlos Guestrin},
+  title   = {Near-Optimal Sensor Placements in {Gaussian} Processes: Theory,
+             Efficient Algorithms and Empirical Studies},
+  journal = {Journal of Machine Learning Research},
+  volume  = {9},
+  pages   = {235--284},
+  year    = {2008}
+}
+
+@inproceedings{Marchant2014PathPlanning,
+  author    = {Roman Marchant and Fabio Ramos},
+  title     = {Bayesian Optimisation for Informative Continuous Path Planning},
+  booktitle = {Proc. IEEE Int. Conf. Robot. Autom.},
+  pages     = {6136--6143},
+  year      = {2014},
+  doi       = {10.1109/ICRA.2014.6907763}
+}
+
+@inproceedings{Pfrommer2021ContactNets,
+  author={Samuel Pfrommer and Mathew Halm and Michael Posa},
+  title={{ContactNets}: Learning Discontinuous Contact Dynamics with Smooth,
+         Implicit Representations},
+  booktitle={Proceedings of the 2020 Conference on Robot Learning},
+  series={Proceedings of Machine Learning Research},
+  volume={155}, pages={2279--2291}, year={2021}, publisher={PMLR},
+  url={https://proceedings.mlr.press/v155/pfrommer21a.html}
+}
+
+@article{Rajani2025AdaptiveOCT,
+  author  = {Dhyey Manish Rajani and Federico Seghizzi and Yang-Lun Lai and
+             Koerner Gray Buchta and Mark Draelos},
+  title   = {Dynamics-aware deep predictive adaptive scanning optical
+             coherence tomography},
+  journal = {Biomedical Optics Express},
+  volume  = {16},
+  number  = {1},
+  pages   = {186--207},
+  year    = {2025},
+  doi     = {10.1364/BOE.545165}
+}
+
+@book{Rasmussen2006GPML,
+  author    = {Carl Edward Rasmussen and Christopher K. I. Williams},
+  title     = {Gaussian Processes for Machine Learning},
+  publisher = {MIT Press},
+  address   = {Cambridge, MA, USA},
+  year      = {2006}
+}
+
+@article{Wang2018Pressure,
+  author  = {Jiarui Wang and Rayko I. Stantchev and Qiushuo Sun and Tor-Wo Chiu and Anil T. Ahuja and Emma Pickwell-MacPherson},
+  title   = {{THz} In Vivo Measurements: The Effects of Pressure on Skin Reflectivity},
+  journal = {Biomedical Optics Express},
+  volume  = {9},
+  number  = {12},
+  pages   = {6467--6476},
+  year    = {2018},
+  doi     = {10.1364/BOE.9.006467}
+}
+
+@article{Young2024Skin,
+  author  = {Jacob J. Young and Arturo I. Hernandez-Serrano and Joseph Hardwicke and Emma Pickwell-MacPherson},
+  title   = {In Vivo Terahertz Sensing of Psoriasis and Eczema Patients},
+  journal = {Scientific Reports},
+  volume  = {14},
+  number  = {1},
+  pages   = {17546},
+  year    = {2024},
+  doi     = {10.1038/s41598-024-68106-2}
+}
+
+@article{Young2025InVivo,
+  author  = {Jacob J. Young and Benjamin G. Page and Arturo I. Hernandez-Serrano
+             and Joseph Hardwicke and Emma Pickwell-MacPherson},
+  title   = {In Vivo Terahertz Sensing of Skin Cancer Patients},
+  journal = {Advanced Photonics Research},
+  volume  = {6},
+  number  = {6},
+  pages   = {2400195},
+  year    = {2025},
+  doi     = {10.1002/adpr.202400195}
+}
+
+@article{Young2025PicoBotImaging,
+  author  = {Jacob J. Young and Agrima Agarwal and Benjamin G. Page and
+             Anubhav Dogra and Arturo I. Hernandez-Serrano and
+             Joseph Hardwicke and Emma Pickwell-MacPherson},
+  title   = {Robotically Controlled Terahertz Probe for In Vivo Skin
+             Evaluation: Imaging with the {PicoBot}},
+  journal = {Journal of Infrared, Millimeter, and Terahertz Waves},
+  volume  = {46},
+  pages   = {36},
+  year    = {2025},
+  doi     = {10.1007/s10762-025-01055-7}
+}
+
+
+
+@article{chakraborty2026markerless,
+  title={Markerless Pose Estimation and Tracking on Facial Regions for in vivo Robot-assisted Terahertz Sensing},
+  author={Chakraborty, Shruti and Hernandez-Serrano, Arturo I and Dogra, Anubhav and Jones, Dominic and Agarwal, Agrima and Valdastri, Pietro and Pickwell-MacPherson, Emma},
+  journal={IEEE Transactions on Medical Robotics and Bionics},
+  volume={8}, number={2}, pages={877--884},
+  doi={10.1109/TMRB.2026.3680973},
+  year={2026},
+  publisher={IEEE}
+}
+
+@article{Wallace2006BCC,
+  author={Vincent P. Wallace and Anthony J. Fitzgerald and Emma Pickwell and
+          Richard J. Pye and Philip F. Taday and Niamh Flanagan and Thomas Ha},
+  title={Terahertz Pulsed Spectroscopy of Human Basal Cell Carcinoma},
+  journal={Applied Spectroscopy},
+  volume={60}, number={10}, pages={1127--1133}, year={2006},
+  doi={10.1366/000370206778664635}
+}
+
+@article{LindleyHatcher2021Hydration,
+  author={Hannah Lindley-Hatcher and Arturo I. Hernandez-Serrano and
+          Jiarui Wang and Juan Cebrian and Joseph Hardwicke and
+          Emma Pickwell-MacPherson},
+  title={Evaluation of In Vivo {THz} Sensing for Assessing Human Skin Hydration},
+  journal={Journal of Physics: Photonics},
+  volume={3}, number={1}, pages={014001}, year={2021},
+  doi={10.1088/2515-7647/abcb71}
+}
+
+@article{Hernandez2024Probe,
+  author={Arturo I. Hernandez-Serrano and Xuefei Ding and Jacob Young and
+          Goncalo Costa and Anubhav Dogra and Joseph Hardwicke and
+          Emma Pickwell-MacPherson},
+  title={Terahertz Probe for Real Time In Vivo Skin Hydration Evaluation},
+  journal={Advanced Photonics Nexus},
+  volume={3}, number={1}, pages={016012}, year={2024},
+  doi={10.1117/1.APN.3.1.016012}
+}
+
+@article{Sun2018Occlusion,
+  author={Qiushuo Sun and Edward P. J. Parrott and Yuezhi He and
+          Emma Pickwell-MacPherson},
+  title={In Vivo {THz} Imaging of Human Skin: Accounting for Occlusion Effects},
+  journal={Journal of Biophotonics},
+  volume={11}, number={2}, pages={e201700111}, year={2018},
+  doi={10.1002/jbio.201700111}
+}
+
+@article{Ding2024Hydration,
+  author={Xuefei Ding and Arturo I. Hernandez-Serrano and Jacob J. Young and
+          Emma Pickwell-MacPherson},
+  title={Variation of Skin Hydration Profile with Biophysical Factors and
+         Lifestyle Revealed by In Vivo Terahertz Sensing},
+  journal={Biomedical Optics Express},
+  volume={15}, number={9}, pages={5180--5198}, year={2024},
+  doi={10.1364/BOE.527731}
+}
+
+@inproceedings{Virga2016Ultrasound,
+  author={Salvatore Virga and Oliver Zettinig and Marco Esposito and
+          Karin Pfister and Benjamin Frisch and Thomas Neff and
+          Nassir Navab and Christoph Hennersperger},
+  title={Automatic Force-Compliant Robotic Ultrasound Screening of
+         Abdominal Aortic Aneurysms},
+  booktitle={Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst.},
+  pages={508--513}, year={2016}, doi={10.1109/IROS.2016.7759101}
+}
+
+@inproceedings{Welleweerd2020Ultrasound,
+  author={M. K. Welleweerd and A. G. de Groot and S. O. H. de Looijer and
+          F. J. Siepel and S. Stramigioli},
+  title={Automated Robotic Breast Ultrasound Acquisition Using Ultrasound Feedback},
+  booktitle={Proc. IEEE Int. Conf. Robot. Autom.},
+  pages={9946--9952}, year={2020}, doi={10.1109/ICRA40945.2020.9196736}
+}
+
+@inproceedings{Dragiev2011GPIS,
+  author={Stanimir Dragiev and Marc Toussaint and Michael Gienger},
+  title={{Gaussian} Process Implicit Surfaces for Shape Estimation and Grasping},
+  booktitle={Proc. IEEE Int. Conf. Robot. Autom.},
+  pages={2845--2850}, year={2011}, doi={10.1109/ICRA.2011.5980395}
+}
+
+@inproceedings{Driess2017QueryPaths,
+  author={Danny Driess and Peter Englert and Marc Toussaint},
+  title={Active Learning with Query Paths for Tactile Object Shape Exploration},
+  booktitle={Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst.},
+  pages={65--72}, year={2017}, doi={10.1109/IROS.2017.8202139}
+}
+</textarea><div class="cols"><div><h3>修改前</h3><pre class="old">@article{Camurri2017Contact,
+  author={Marco Camurri and Maurice Fallon and St{\&#x27;e}phane Bazeille and
+          Andreea Radulescu and Victor Barasuol and Darwin G. Caldwell and Claudio Semini},
+  title={Probabilistic Contact Estimation and Impact Detection for State
+         Estimation of Quadruped Robots},
+  journal={IEEE Robotics and Automation Letters},
+  volume={2}, number={2}, pages={1023--1030}, year={2017},
+  doi={10.1109/LRA.2017.2652491}
+}
+
+@article{Chatelain2017Confidence,
+  author  = {Pierre Chatelain and Alexandre Krupa and Nassir Navab},
+  title   = {Confidence-Driven Control of an Ultrasound Probe},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {33},
+  number  = {6},
+  pages   = {1410--1424},
+  year    = {2017},
+  doi     = {10.1109/TRO.2017.2723618}
+}
+
+@article{Dogra2025PicoBot,
+<mark>  author  = {Anubhav Dogra and Dominic Jones and Arturo Ignacio Hernandez Serrano and Shruti Chakraborty and Jacob Joshua Young and Benjamin George Page and Joseph Hardwicke and Pietro Valdastri and Emma Pickwell-MacPherson},
+</mark>  title   = {Towards Autonomous Robotic {THz}-Based In Vivo Skin Sensing: The {PicoBot}},
+  journal = {Scientific Reports},
+  volume  = {15},
+  number  = {1},
+  pages   = {4568},
+  year    = {2025},
+  doi     = {10.1038/s41598-025-88718-6}
+}
+
+@article{Jiang2020NormalPositioning,
+  author  = {Zhongliang Jiang and Matthias Grimm and Mingchuan Zhou and
+             Javier Esteban and Walter Simson and Guillaume Zahnd and
+             Nassir Navab},
+  title   = {Automatic Normal Positioning of Robotic Ultrasound Probe Based
+             Only on Confidence Map Optimization and Force Measurement},
+  journal = {IEEE Robotics and Automation Letters},
+  volume  = {5},
+  number  = {2},
+  pages   = {1342--1349},
+  year    = {2020},
+  doi     = {10.1109/LRA.2020.2967682}
+}
+
+@article{Jiang2021ForcePositioning,
+  author={Zhongliang Jiang and Matthias Grimm and Mingchuan Zhou and Ying Hu
+          and Javier Esteban and Nassir Navab},
+  title={Automatic Force-Based Probe Positioning for Precise Robotic
+         Ultrasound Acquisition},
+  journal={IEEE Transactions on Industrial Electronics},
+  volume={68}, number={11}, pages={11200--11211}, year={2021},
+  doi={10.1109/TIE.2020.3036215}
+}
+
+@inproceedings{Karimi2025AirGaps,
+  author    = {Arash Karimi and Zachery B. Harris and M. Hassan Arbab},
+  title     = {Identification of Air Gaps in Terahertz Reflection Imaging and
+               Mitigation of Spectral Artifact Using Hilbert Transform},
+  booktitle = {Terahertz, RF, Millimeter, and Submillimeter-Wave Technology
+               and Applications XVIII},
+  series    = {Proc. SPIE},
+  volume    = {13365},
+  pages     = {133650K},
+  year      = {2025},
+  doi       = {10.1117/12.3044023}
+}
+
+@article{Krause2008SensorPlacement,
+  author  = {Andreas Krause and Ajit Singh and Carlos Guestrin},
+  title   = {Near-Optimal Sensor Placements in {Gaussian} Processes: Theory,
+             Efficient Algorithms and Empirical Studies},
+  journal = {Journal of Machine Learning Research},
+  volume  = {9},
+  pages   = {235--284},
+  year    = {2008}
+}
+
+@inproceedings{Marchant2014PathPlanning,
+  author    = {Roman Marchant and Fabio Ramos},
+  title     = {Bayesian Optimisation for Informative Continuous Path Planning},
+  booktitle = {Proc. IEEE Int. Conf. Robot. Autom.},
+  pages     = {6136--6143},
+  year      = {2014},
+  doi       = {10.1109/ICRA.2014.6907763}
+}
+
+@inproceedings{Pfrommer2021ContactNets,
+  author={Samuel Pfrommer and Mathew Halm and Michael Posa},
+  title={{ContactNets}: Learning Discontinuous Contact Dynamics with Smooth,
+         Implicit Representations},
+  booktitle={Proceedings of the 2020 Conference on Robot Learning},
+  series={Proceedings of Machine Learning Research},
+  volume={155}, pages={2279--2291}, year={2021}, publisher={PMLR},
+  url={https://proceedings.mlr.press/v155/pfrommer21a.html}
+}
+
+@article{Rajani2025AdaptiveOCT,
+  author  = {Dhyey Manish Rajani and Federico Seghizzi and Yang-Lun Lai and
+             Koerner Gray Buchta and Mark Draelos},
+  title   = {Dynamics-aware deep predictive adaptive scanning optical
+             coherence tomography},
+  journal = {Biomedical Optics Express},
+  volume  = {16},
+  number  = {1},
+  pages   = {186--207},
+  year    = {2025},
+  doi     = {10.1364/BOE.545165}
+}
+
+@book{Rasmussen2006GPML,
+  author    = {Carl Edward Rasmussen and Christopher K. I. Williams},
+  title     = {Gaussian Processes for Machine Learning},
+  publisher = {MIT Press},
+  address   = {Cambridge, MA, USA},
+  year      = {2006}
+}
+
+@article{Wang2018Pressure,
+  author  = {Jiarui Wang and Rayko I. Stantchev and Qiushuo Sun and Tor-Wo Chiu and Anil T. Ahuja and Emma Pickwell-MacPherson},
+  title   = {{THz} In Vivo Measurements: The Effects of Pressure on Skin Reflectivity},
+  journal = {Biomedical Optics Express},
+  volume  = {9},
+  number  = {12},
+  pages   = {6467--6476},
+  year    = {2018},
+  doi     = {10.1364/BOE.9.006467}
+}
+
+@article{Young2024Skin,
+  author  = {Jacob J. Young and Arturo I. Hernandez-Serrano and Joseph Hardwicke and Emma Pickwell-MacPherson},
+  title   = {In Vivo Terahertz Sensing of Psoriasis and Eczema Patients},
+  journal = {Scientific Reports},
+  volume  = {14},
+  number  = {1},
+  pages   = {17546},
+  year    = {2024},
+  doi     = {10.1038/s41598-024-68106-2}
+}
+
+@article{Young2025InVivo,
+  author  = {Jacob J. Young and Benjamin G. Page and Arturo I. Hernandez-Serrano
+             and Joseph Hardwicke and Emma Pickwell-MacPherson},
+  title   = {In Vivo Terahertz Sensing of Skin Cancer Patients},
+  journal = {Advanced Photonics Research},
+  volume  = {6},
+  number  = {6},
+  pages   = {2400195},
+  year    = {2025},
+  doi     = {10.1002/adpr.202400195}
+}
+
+@article{Young2025PicoBotImaging,
+  author  = {Jacob J. Young and Agrima Agarwal and Benjamin G. Page and
+             Anubhav Dogra and Arturo I. Hernandez-Serrano and
+             Joseph Hardwicke and Emma Pickwell-MacPherson},
+  title   = {Robotically Controlled Terahertz Probe for In Vivo Skin
+             Evaluation: Imaging with the {PicoBot}},
+  journal = {Journal of Infrared, Millimeter, and Terahertz Waves},
+  volume  = {46},
+  pages   = {36},
+  year    = {2025},
+  doi     = {10.1007/s10762-025-01055-7}
+}
+
+
+
+@article{chakraborty2026markerless,
+  title={Markerless Pose Estimation and Tracking on Facial Regions for in vivo Robot-assisted Terahertz Sensing},
+  author={Chakraborty, Shruti and Hernandez-Serrano, Arturo I and Dogra, Anubhav and Jones, Dominic and Agarwal, Agrima and Valdastri, Pietro and Pickwell-MacPherson, Emma},
+  journal={IEEE Transactions on Medical Robotics and Bionics},
+<mark></mark>  year={2026},
+  publisher={IEEE}
+}
+<mark></mark></pre></div><div><h3>修改后</h3><pre>@article{Camurri2017Contact,
+  author={Marco Camurri and Maurice Fallon and St{\&#x27;e}phane Bazeille and
+          Andreea Radulescu and Victor Barasuol and Darwin G. Caldwell and Claudio Semini},
+  title={Probabilistic Contact Estimation and Impact Detection for State
+         Estimation of Quadruped Robots},
+  journal={IEEE Robotics and Automation Letters},
+  volume={2}, number={2}, pages={1023--1030}, year={2017},
+  doi={10.1109/LRA.2017.2652491}
+}
+
+@article{Chatelain2017Confidence,
+  author  = {Pierre Chatelain and Alexandre Krupa and Nassir Navab},
+  title   = {Confidence-Driven Control of an Ultrasound Probe},
+  journal = {IEEE Transactions on Robotics},
+  volume  = {33},
+  number  = {6},
+  pages   = {1410--1424},
+  year    = {2017},
+  doi     = {10.1109/TRO.2017.2723618}
+}
+
+@article{Dogra2025PicoBot,
+<mark>  author  = {Anubhav Dogra and Dominic Jones and Hernandez Serrano, Arturo Ignacio and Shruti Chakraborty and Jacob Joshua Young and Benjamin George Page and Joseph Hardwicke and Pietro Valdastri and Emma Pickwell-MacPherson},
+</mark>  title   = {Towards Autonomous Robotic {THz}-Based In Vivo Skin Sensing: The {PicoBot}},
+  journal = {Scientific Reports},
+  volume  = {15},
+  number  = {1},
+  pages   = {4568},
+  year    = {2025},
+  doi     = {10.1038/s41598-025-88718-6}
+}
+
+@article{Jiang2020NormalPositioning,
+  author  = {Zhongliang Jiang and Matthias Grimm and Mingchuan Zhou and
+             Javier Esteban and Walter Simson and Guillaume Zahnd and
+             Nassir Navab},
+  title   = {Automatic Normal Positioning of Robotic Ultrasound Probe Based
+             Only on Confidence Map Optimization and Force Measurement},
+  journal = {IEEE Robotics and Automation Letters},
+  volume  = {5},
+  number  = {2},
+  pages   = {1342--1349},
+  year    = {2020},
+  doi     = {10.1109/LRA.2020.2967682}
+}
+
+@article{Jiang2021ForcePositioning,
+  author={Zhongliang Jiang and Matthias Grimm and Mingchuan Zhou and Ying Hu
+          and Javier Esteban and Nassir Navab},
+  title={Automatic Force-Based Probe Positioning for Precise Robotic
+         Ultrasound Acquisition},
+  journal={IEEE Transactions on Industrial Electronics},
+  volume={68}, number={11}, pages={11200--11211}, year={2021},
+  doi={10.1109/TIE.2020.3036215}
+}
+
+@inproceedings{Karimi2025AirGaps,
+  author    = {Arash Karimi and Zachery B. Harris and M. Hassan Arbab},
+  title     = {Identification of Air Gaps in Terahertz Reflection Imaging and
+               Mitigation of Spectral Artifact Using Hilbert Transform},
+  booktitle = {Terahertz, RF, Millimeter, and Submillimeter-Wave Technology
+               and Applications XVIII},
+  series    = {Proc. SPIE},
+  volume    = {13365},
+  pages     = {133650K},
+  year      = {2025},
+  doi       = {10.1117/12.3044023}
+}
+
+@article{Krause2008SensorPlacement,
+  author  = {Andreas Krause and Ajit Singh and Carlos Guestrin},
+  title   = {Near-Optimal Sensor Placements in {Gaussian} Processes: Theory,
+             Efficient Algorithms and Empirical Studies},
+  journal = {Journal of Machine Learning Research},
+  volume  = {9},
+  pages   = {235--284},
+  year    = {2008}
+}
+
+@inproceedings{Marchant2014PathPlanning,
+  author    = {Roman Marchant and Fabio Ramos},
+  title     = {Bayesian Optimisation for Informative Continuous Path Planning},
+  booktitle = {Proc. IEEE Int. Conf. Robot. Autom.},
+  pages     = {6136--6143},
+  year      = {2014},
+  doi       = {10.1109/ICRA.2014.6907763}
+}
+
+@inproceedings{Pfrommer2021ContactNets,
+  author={Samuel Pfrommer and Mathew Halm and Michael Posa},
+  title={{ContactNets}: Learning Discontinuous Contact Dynamics with Smooth,
+         Implicit Representations},
+  booktitle={Proceedings of the 2020 Conference on Robot Learning},
+  series={Proceedings of Machine Learning Research},
+  volume={155}, pages={2279--2291}, year={2021}, publisher={PMLR},
+  url={https://proceedings.mlr.press/v155/pfrommer21a.html}
+}
+
+@article{Rajani2025AdaptiveOCT,
+  author  = {Dhyey Manish Rajani and Federico Seghizzi and Yang-Lun Lai and
+             Koerner Gray Buchta and Mark Draelos},
+  title   = {Dynamics-aware deep predictive adaptive scanning optical
+             coherence tomography},
+  journal = {Biomedical Optics Express},
+  volume  = {16},
+  number  = {1},
+  pages   = {186--207},
+  year    = {2025},
+  doi     = {10.1364/BOE.545165}
+}
+
+@book{Rasmussen2006GPML,
+  author    = {Carl Edward Rasmussen and Christopher K. I. Williams},
+  title     = {Gaussian Processes for Machine Learning},
+  publisher = {MIT Press},
+  address   = {Cambridge, MA, USA},
+  year      = {2006}
+}
+
+@article{Wang2018Pressure,
+  author  = {Jiarui Wang and Rayko I. Stantchev and Qiushuo Sun and Tor-Wo Chiu and Anil T. Ahuja and Emma Pickwell-MacPherson},
+  title   = {{THz} In Vivo Measurements: The Effects of Pressure on Skin Reflectivity},
+  journal = {Biomedical Optics Express},
+  volume  = {9},
+  number  = {12},
+  pages   = {6467--6476},
+  year    = {2018},
+  doi     = {10.1364/BOE.9.006467}
+}
+
+@article{Young2024Skin,
+  author  = {Jacob J. Young and Arturo I. Hernandez-Serrano and Joseph Hardwicke and Emma Pickwell-MacPherson},
+  title   = {In Vivo Terahertz Sensing of Psoriasis and Eczema Patients},
+  journal = {Scientific Reports},
+  volume  = {14},
+  number  = {1},
+  pages   = {17546},
+  year    = {2024},
+  doi     = {10.1038/s41598-024-68106-2}
+}
+
+@article{Young2025InVivo,
+  author  = {Jacob J. Young and Benjamin G. Page and Arturo I. Hernandez-Serrano
+             and Joseph Hardwicke and Emma Pickwell-MacPherson},
+  title   = {In Vivo Terahertz Sensing of Skin Cancer Patients},
+  journal = {Advanced Photonics Research},
+  volume  = {6},
+  number  = {6},
+  pages   = {2400195},
+  year    = {2025},
+  doi     = {10.1002/adpr.202400195}
+}
+
+@article{Young2025PicoBotImaging,
+  author  = {Jacob J. Young and Agrima Agarwal and Benjamin G. Page and
+             Anubhav Dogra and Arturo I. Hernandez-Serrano and
+             Joseph Hardwicke and Emma Pickwell-MacPherson},
+  title   = {Robotically Controlled Terahertz Probe for In Vivo Skin
+             Evaluation: Imaging with the {PicoBot}},
+  journal = {Journal of Infrared, Millimeter, and Terahertz Waves},
+  volume  = {46},
+  pages   = {36},
+  year    = {2025},
+  doi     = {10.1007/s10762-025-01055-7}
+}
+
+
+
+@article{chakraborty2026markerless,
+  title={Markerless Pose Estimation and Tracking on Facial Regions for in vivo Robot-assisted Terahertz Sensing},
+  author={Chakraborty, Shruti and Hernandez-Serrano, Arturo I and Dogra, Anubhav and Jones, Dominic and Agarwal, Agrima and Valdastri, Pietro and Pickwell-MacPherson, Emma},
+  journal={IEEE Transactions on Medical Robotics and Bionics},
+<mark>  volume={8}, number={2}, pages={877--884},
+  doi={10.1109/TMRB.2026.3680973},
+</mark>  year={2026},
+  publisher={IEEE}
+}
+<mark>
+@article{Wallace2006BCC,
+  author={Vincent P. Wallace and Anthony J. Fitzgerald and Emma Pickwell and
+          Richard J. Pye and Philip F. Taday and Niamh Flanagan and Thomas Ha},
+  title={Terahertz Pulsed Spectroscopy of Human Basal Cell Carcinoma},
+  journal={Applied Spectroscopy},
+  volume={60}, number={10}, pages={1127--1133}, year={2006},
+  doi={10.1366/000370206778664635}
+}
+
+@article{LindleyHatcher2021Hydration,
+  author={Hannah Lindley-Hatcher and Arturo I. Hernandez-Serrano and
+          Jiarui Wang and Juan Cebrian and Joseph Hardwicke and
+          Emma Pickwell-MacPherson},
+  title={Evaluation of In Vivo {THz} Sensing for Assessing Human Skin Hydration},
+  journal={Journal of Physics: Photonics},
+  volume={3}, number={1}, pages={014001}, year={2021},
+  doi={10.1088/2515-7647/abcb71}
+}
+
+@article{Hernandez2024Probe,
+  author={Arturo I. Hernandez-Serrano and Xuefei Ding and Jacob Young and
+          Goncalo Costa and Anubhav Dogra and Joseph Hardwicke and
+          Emma Pickwell-MacPherson},
+  title={Terahertz Probe for Real Time In Vivo Skin Hydration Evaluation},
+  journal={Advanced Photonics Nexus},
+  volume={3}, number={1}, pages={016012}, year={2024},
+  doi={10.1117/1.APN.3.1.016012}
+}
+
+@article{Sun2018Occlusion,
+  author={Qiushuo Sun and Edward P. J. Parrott and Yuezhi He and
+          Emma Pickwell-MacPherson},
+  title={In Vivo {THz} Imaging of Human Skin: Accounting for Occlusion Effects},
+  journal={Journal of Biophotonics},
+  volume={11}, number={2}, pages={e201700111}, year={2018},
+  doi={10.1002/jbio.201700111}
+}
+
+@article{Ding2024Hydration,
+  author={Xuefei Ding and Arturo I. Hernandez-Serrano and Jacob J. Young and
+          Emma Pickwell-MacPherson},
+  title={Variation of Skin Hydration Profile with Biophysical Factors and
+         Lifestyle Revealed by In Vivo Terahertz Sensing},
+  journal={Biomedical Optics Express},
+  volume={15}, number={9}, pages={5180--5198}, year={2024},
+  doi={10.1364/BOE.527731}
+}
+
+@inproceedings{Virga2016Ultrasound,
+  author={Salvatore Virga and Oliver Zettinig and Marco Esposito and
+          Karin Pfister and Benjamin Frisch and Thomas Neff and
+          Nassir Navab and Christoph Hennersperger},
+  title={Automatic Force-Compliant Robotic Ultrasound Screening of
+         Abdominal Aortic Aneurysms},
+  booktitle={Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst.},
+  pages={508--513}, year={2016}, doi={10.1109/IROS.2016.7759101}
+}
+
+@inproceedings{Welleweerd2020Ultrasound,
+  author={M. K. Welleweerd and A. G. de Groot and S. O. H. de Looijer and
+          F. J. Siepel and S. Stramigioli},
+  title={Automated Robotic Breast Ultrasound Acquisition Using Ultrasound Feedback},
+  booktitle={Proc. IEEE Int. Conf. Robot. Autom.},
+  pages={9946--9952}, year={2020}, doi={10.1109/ICRA40945.2020.9196736}
+}
+
+@inproceedings{Dragiev2011GPIS,
+  author={Stanimir Dragiev and Marc Toussaint and Michael Gienger},
+  title={{Gaussian} Process Implicit Surfaces for Shape Estimation and Grasping},
+  booktitle={Proc. IEEE Int. Conf. Robot. Autom.},
+  pages={2845--2850}, year={2011}, doi={10.1109/ICRA.2011.5980395}
+}
+
+@inproceedings{Driess2017QueryPaths,
+  author={Danny Driess and Peter Englert and Marc Toussaint},
+  title={Active Learning with Query Paths for Tactile Object Shape Exploration},
+  booktitle={Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst.},
+  pages={65--72}, year={2017}, doi={10.1109/IROS.2017.8202139}
+}
+</mark></pre></div></div></section><script>async function copyNew(i,b){const t=document.getElementById('src'+i);try{await navigator.clipboard.writeText(t.value)}catch(e){t.style.display='block';t.select();document.execCommand('copy');t.style.display='none'}b.textContent='已复制';setTimeout(()=>b.textContent='复制新版 LaTeX',1600)}</script></html>

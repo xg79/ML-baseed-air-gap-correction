@@ -1,0 +1,14 @@
+{
+  "source": "preview_source/preview_driver.tex",
+  "pdf": "preview_source/preview_driver.pdf",
+  "engine": "Tectonic 0.16.8 official x86_64 Linux musl release",
+  "font_wrapper": "T1 encoding for local preview only",
+  "success": true,
+  "pages": 10,
+  "undefined_references": 0,
+  "missing_characters": 0,
+  "overfull_boxes": 0,
+  "underfull_boxes": 0,
+  "warnings": ["Existing caption package: Unknown document class (or package)"],
+  "online_project_modified": false
+}

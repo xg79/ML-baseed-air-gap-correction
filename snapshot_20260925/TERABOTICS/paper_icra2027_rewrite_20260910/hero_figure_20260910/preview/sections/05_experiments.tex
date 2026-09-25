@@ -1,0 +1,194 @@
+\section{Experiments and Results}
+\label{sec:experiments}
+
+The experiments address three questions: whether the predicted gap agrees
+with a measurement-based detector, how much scanning is needed to make a
+decision, and whether the resulting robot motion improves contact. The bed
+surface provides a repeatable setting for these comparisons. Tests with
+volunteers then show how the procedure operates on skin.
+
+\subsection{Dataset}
+\label{sec:data}
+
+We collected 32 dense training scans on the compliant mattress of a clinical
+bed, shown in Fig.~\ref{fig:bed}. This surface deforms under the probe but
+does not move spontaneously. The robot can therefore repeat a contact and
+vary its approach angle while recording the pose. Four contact series varied
+rotation about the probe's $x$ or $y$ axis to open gaps towards different
+sides. This allowed the relationship between spatial THz response and probe
+inclination to be studied under controlled conditions. The surface was
+chosen for repeatable contact geometry, not as an electromagnetic replica
+of skin.
+
+The trained kernel parameters were then used without retraining in twelve
+new contacts on the same bed surface, covering five repeated approach
+orientations. All twelve initial scans contribute to the timing comparison.
+Physical correction is evaluated on the seven contacts recorded with the
+bounded controller in Sec.~\ref{sec:correction}; the earlier proportional
+controller is not included in these correction results. Each of these
+seven trials recorded an initial GP scan, the decision to hold or rotate,
+and a final contact check. A separate laboratory
+study comprised 12 trials with two volunteers at the volar forearm, cheek,
+forehead, and medial lower leg. Appropriate informed consent was obtained
+from each participant, and the laboratory study was approved by the
+Biomedical and Scientific Research Ethics Committee (BSREC 26/23-24).
+The per-step tilt limit was $4$--$7.5^\circ$ in the bed sessions and
+$4$--$6^\circ$ in the volunteer sessions. Cumulative rotation limits did
+not exceed $12^\circ$ and $10^\circ$, respectively.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[height=1.65in]{setup_background_removed.png}
+    \caption{Bed surface used to collect the 32 training scans and for
+    separate validation contacts. The head model shows the clinical
+    arrangement; contact data for GP training were collected on the mattress.}
+    \label{fig:bed}
+\end{figure}
+
+\subsection{Baselines and Metrics}
+
+We use two scan references for timing. The \emph{complete dense scan}
+follows a 22-line zig-zag across the field, requiring 484.5~mm of stage
+travel. The \emph{complete sparse scan} follows the same 80-mm path used by
+our method but reaches its endpoint. Comparing shortened and completed
+sparse scans describes the additional reduction from stopping early.
+
+For contact detection, we use the previous \emph{square detector}. It scans
+the four sides of a square with a 7-mm half-width, giving 56~mm of travel,
+and applies Eq.~\eqref{eq:threshold} to the measured samples without GP
+prediction. Any sample satisfying the threshold produces a gap decision.
+This detector was run after the GP scan in five bed trials without an
+intervening robot correction. It provides a paired check of the contact
+decision, not a comparison with another physical correction controller.
+
+Detection agreement is the number of paired gap/no-gap decisions that match.
+When both methods identify a localised gap, we compare its centroid, the
+average position of the largest detected gap region. Both positions are
+expressed in the same THz coordinates. Their distance is
+\begin{equation}
+E_c=\|\mathbf c_{\rm GP}-\mathbf c_{\rm square}\|_2.
+\label{eq:offset}
+\end{equation}
+This measures agreement between detectors; the square scan is not an
+independent measurement of the true gap boundary.
+
+For correction, we compare the estimated gap fraction $a$ before and after
+the robot moves. A smaller final value indicates less of the evaluated
+region is classified as a gap. A final value below 5\% meets the contact
+criterion used by the controller. Scan duration is measured from the start
+to the end of stage scanning, excluding robot positioning and correction.
+
+\subsection{Bed Experiments}
+
+The GP and square detector gave the same contact decision in four of the
+five paired initial checks. Two pairs identified localised gaps with
+centroid distances of 0.50 and 2.88~mm. Figure~\ref{fig:bed_results}(a)
+shows these positions directly. The measurements indicate how closely
+prediction agrees with the previous detector, but the number of paired
+localised gaps is too small to establish a general position error bound.
+
+\begin{table}[t]
+    \caption{Scanning time on the bed surface. Durations are medians of
+    the recorded groups, not paired reductions for individual contacts.}
+    \label{tab:time}
+    \centering
+    \small
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        Scan & Number & Travel (mm) & Time (s)\\
+        \midrule
+        Complete dense & 11 & 484.5 & 252.9\\
+        Complete sparse & 9 & 80 & 50.5\\
+        Stopped early & 3 & 52--77 & 33.6\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:time} separates the effect of a shorter route from early
+stopping. Three of the twelve initial GP scans stopped before completing
+the 80-mm path, at 52, 52, and 77~mm. Their median duration was 33.6~s,
+compared with 50.5~s for the nine completed sparse scans. This is a 33\%
+difference between group medians. Eleven separately recorded dense scans
+took a median of 252.9~s, giving an 87\% difference from the shortened
+group. The 77-mm scan took 51.0~s, illustrating that a small reduction in
+travel does not necessarily shorten recorded wall time. The stopping
+conditions reduce acquisition when sufficient evidence is available;
+otherwise the full sparse path remains available.
+
+The bounded controller applied a correction in four of its seven bed trials.
+Two finished with a smaller estimated gap fraction, including one below
+the 5\% contact criterion. Figure~\ref{fig:bed_results}(b) shows all four
+corrected contacts, including the result after the final round when more
+than one correction was made.
+For example, one trial decreased from 33.7\% to 0 after the probe was lifted,
+tilted, and returned to the 3-N load. The paired square scan also reported
+no gap after this correction. The robot held its position in the other
+three trials. These results demonstrate contact improvement on the bed
+surface while showing why the contact check is repeated after motion.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{bed_results.pdf}
+    \caption{Bed validation. (a) GP and square-detector centroids in the
+    two paired checks with localised gaps. Connecting lines show the
+    distances used in Eq.~\eqref{eq:offset}. (b) Estimated gap area before
+    and after each of the four corrected bed contacts, expressed as a
+    percentage of the evaluated region. Blue lines indicate decreases;
+    gray lines indicate increases. The shaded band marks the
+    below-5\% contact criterion.}
+    \label{fig:bed_results}
+\end{figure*}
+
+\subsection{Human Experiments}
+
+The same procedure was deployed with two volunteers without retraining.
+Figure~\ref{fig:human} shows photographs before and after probe correction,
+alongside contact maps from a separate recorded facial trial. In that
+trial, the estimated gap fraction decreased from 11.1\% to 0 after
+correction. The probe was lifted before changing its orientation and
+returned to the same 3-N load for the second check.
+
+These examples show how the contact check and correction can be carried
+out on skin. A larger participant study is needed to assess repeatability
+across body sites and contact geometries.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.94\textwidth]{human_examples.pdf}
+    \caption{Human contact examples. (a),(b) Photographs taken before and
+    after probe correction. (c),(d) Maps before and after a separate facial
+    correction, with estimated gap area decreasing from 11.1\% to 0.
+    Blue indicates contact, orange a gap, and gray an uncertain prediction
+    or a region not assessed by the scan. Map axes are THz $x$ and $y$
+    in millimetres; the arrow shows the proposed correction direction.}
+    \label{fig:human}
+\end{figure*}
+
+\subsection{Scanning Path}
+\label{sec:paths}
+
+The path was selected during development, before GP training and hardware
+validation. A zig-zag samples consecutive lines across the field. A path
+that follows the perimeter first visits several edges before moving inward.
+In preliminary tests on simulated contact fields, this order reached some
+edge gaps sooner but delayed central gaps. For example, a zig-zag starting
+at the top must cross most of the field before reaching a bottom-edge gap.
+The perimeter path visits this edge on its first loop.
+
+Figure~\ref{fig:paths} shows the compared geometry and the deployed path.
+The final path starts 4~mm inside the boundary because a gap caused by
+probe tilt can extend into the window. Its 4-mm spacing reduces repeated
+sampling of neighbouring positions and gives 80~mm total travel. This is
+a design choice for obtaining early evidence of uneven contact, not a
+claim that the path is optimal for every gap location. Predictions outside
+the region close to measured samples do not drive correction.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{route_selection.pdf}
+    \caption{Scanning geometry. (a),(b) Zig-zag and perimeter-first
+    candidates after 200~mm of travel; gray lines show their remaining
+    paths. (c) The deployed 80-mm inset path. Black dots mark the starting
+    positions.}
+    \label{fig:paths}
+\end{figure}

@@ -1,0 +1,12 @@
+<launch>
+<arg name="file" default="test_file"/>
+<arg name="time" default="10"/>
+
+  <node
+    pkg="picobot_control"
+    type="thz_ros.py"
+    name="thz_ros"
+    output="screen" 
+    args="$(arg file) $(arg time)"/>
+
+</launch>

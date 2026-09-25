@@ -1,0 +1,40 @@
+force: 4.0
+home:
+  orientation:
+    w: 0.0
+    x: 0.7
+    y: 0.7
+    z: 0.0
+  pos:
+    x: 0.525
+    y: 0.0
+    z: 0.35
+lauch_files_appendage:
+  contact_force_controller: /picobot_control/launch/force_orientation_controller.launch
+  detection: /picobot_control/launch/one_in_all.launch
+  force_controller: /picobot_control/launch/force_controller.launch
+  read_bag:
+  - /picobot_control/launch/read_bag.launch
+  - file:=test
+  record_bag:
+  - /picobot_control/launch/record_bag.launch
+  - file:=test
+  robot_motion: /picobot_control/launch/init_robot_motion.launch
+  send_pose: /picobot_control/launch/send_target_pose.launch
+  wrench: /picobot_control/launch/get_wrench.launch
+package_name: picobot_control
+server:
+  bind: 192.170.10.1
+  certfile: ''
+  keyfile: ''
+  port: 8282
+  secure: false
+service:
+  set_sensor_bias: /set_sensor_bias
+timeout:
+  default: 500.0
+  max: 1860.0
+topics:
+  current_pose: /tool_link_ee_pose
+  force_topic: /cartesian_wrench_tool_biased
+  robot_run: /cartesian_trajectory_generator/new_goal

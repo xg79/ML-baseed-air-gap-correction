@@ -1,0 +1,386 @@
+\section{Experiments and Results}
+\label{sec:experiments}
+
+The experiments examine whether sparse THz measurements can locate a gap,
+how soon they support a contact decision, and whether that decision can
+guide a useful probe adjustment. We used a compliant planar surface for
+controlled contacts and then tested the same model on volunteer skin. We first compare contact prediction and scan effort,
+then examine the physical correction results on each surface.
+
+\subsection{Training and Validation Procedure}
+\label{sec:data}
+
+We used the compliant planar surface of a hospital bed for data collection
+(Fig.~\ref{fig:bed}). It provides a repeatable contact geometry while
+allowing deformation under the probe load. We collected 32 dense scans
+to train the GP and compare its predictions with reference values from
+the complete maps during training. Four contact series varied rotation about the
+probe's $x$ or $y$ axis to produce gaps on different sides. The surface
+deforms under pressure but does not move spontaneously, allowing repeated
+contacts at controlled orientations. These scans supplied the training
+feature maps described in Sec.~\ref{sec:methods}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[height=2.1in]{setup_background_removed.png}
+    \caption{Compliant planar test surface, provided by a clinical mattress.
+    It supplied 32 dense training scans and separate validation contacts.
+    The mattress is the contact
+    surface used for training.}
+    \label{fig:bed}
+\end{figure}
+
+After training, we made 25 new contacts on the same planar surface, using
+random combinations of rotation about $x$ and $y$ within $0$--$14^\circ$.
+At each contact, the GP scan was followed by a square scan without GP
+prediction, the interpolation comparison scans, and a complete dense scan.
+The square scan follows the four sides of a single square and ends without
+continuing inward. The interpolation comparisons complete the 80-mm path
+using linear interpolation or nearest-neighbour prediction. We also tested
+GP with the force prior enabled and disabled at every orientation.
+These comparisons were part of the test procedure, with the probe
+orientation kept unchanged across the scans for each condition.
+If correction was needed, we applied
+the procedure in Sec.~\ref{sec:correction} and checked contact again,
+including a dense reference scan.
+
+The same procedure was then used on three volunteers,
+with six sites per person and 18 initial contacts in total. We deliberately
+included challenging regions: the forehead, cheek and zygomatic regions,
+skin near the nose, the volar forearm and its edge, and the anterior lower
+leg near bone or a surface edge. These geometries test contact beyond the
+comparatively simple planar surface. Informed consent was obtained from each
+participant. The laboratory study was approved by the Biomedical and
+Scientific Research Ethics Committee (BSREC 26/23-24).
+
+\subsection{Operating Settings}
+\label{sec:settings}
+
+Table~\ref{tab:settings} lists the operating values selected through
+repeated exploratory tests to balance scan effort and stable contact
+decisions. The 1.5-mm evaluated radius follows the nominal 3-mm THz spot
+diameter; it is not the GP kernel length scale. The feature threshold
+$\tau=-1.5$ was chosen empirically through repeated tests on the compliant
+planar surface, multiple volunteers and hospital recordings. The same
+threshold is used on the planar surface and skin to detect responses
+close to the air reference. The 5\% contact criterion is defined in
+Sec.~\ref{sec:stopping}.
+The initial travel requirement delays decisions based on a short path
+prefix, and the stability checks require the predicted gap location to
+persist as new samples arrive. 
+
+
+\begin{table}[t]
+    \caption{Contact prediction and stopping settings.}
+    \label{tab:settings}
+    \centering
+    \small
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.49\columnwidth}>{\raggedright\arraybackslash}p{0.46\columnwidth}@{}}
+        \toprule
+        Setting & Value\\
+        \midrule
+        THz feature threshold $\tau$ & $-1.5$\\
+        Good-contact gap fraction & $<5\%$\\
+        Grid spacing / evaluated radius & 0.5 / 1.5 mm\\
+        Axial contact confirmation & $\geq1$ N for 100 ms\\
+        Transverse response window & 20--150 ms after touch\\
+        Transverse strength / consistency & $\geq2.5\times$ noise / $\geq0.92$\\
+        Force mean strength $\lambda$ & 0.05\\
+        Minimum / maximum path length & 40 / 80 mm\\
+        Maximum uncertain fraction & 50\%\\
+        Decision stability & 3 updates, 0.5 mm apart\\
+        Maximum centroid displacement & 1.5 mm per update\\
+        Gap connectivity radius & 1.5 mm\\
+        Minimum measured gap samples & 5\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Training targets were grouped by distance from the sparse route into
+1.5--2.5~mm, 2.5--4~mm and above 4~mm. Equal weighting across these groups
+encouraged prediction beyond the immediate sample neighbourhood. Kernel
+parameters and interval multipliers were learned from the training scans;
+the force cue only adjusted the initial feature means during a new contact.
+
+\subsection{Scan Comparisons and Contact Measures}
+\label{sec:scan_comparisons}
+
+The reference scan follows a zig-zag: the stage sweeps along parallel
+lines, reversing direction at each end. Its 22 lines across the 22-mm
+field provide overlapping coverage with the approximately 3-mm THz spot.
+Before GP training, we compared dense and sparse zig-zags with paths
+starting near the perimeter. Simulated contact fields showed that
+perimeter sampling reached edge gaps sooner, although central gaps were
+reached later. Repeated exploratory scans informed the selected 80-mm
+inset path (Fig.~\ref{fig:paths}), which reaches several sides before
+continuing inward.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{route_selection.pdf}
+    \caption{Scanning geometry. (a),(b) Zig-zag and perimeter-first
+    candidates after 200~mm of travel; gray lines show the remaining paths.
+    (c) The deployed 80-mm inset path. Black dots mark starting positions.}
+    \label{fig:paths}
+\end{figure}
+
+The \emph{square scan} uses 75~mm of stage travel around one square, without
+GP prediction or further inward passes. It provides a fixed stopping
+location and a sparse timing comparator; it does not decide when to stop
+from the measurements. The \emph{complete sparse scan} is the
+80-mm path in Fig.~\ref{fig:paths} completed without early stopping.
+It shows the travel saved by stopping on the same route.
+The \emph{dense scan} covers the complete field using a 22-line zig-zag
+and provides the contact reference. The square scan is a fixed shorter
+route, while GP stopping depends on the measurements acquired during each
+contact. Additional comparisons below use the same 80-mm route to examine
+the spatial predictor and the force prior separately.
+
+Waveforms are acquired while the stage moves, so stage travel accounts for
+most of the scan time. We therefore can also report travel directly and estimate
+sparse scan time using the stage moving distance.
+It takes 47.6~s for the square scan for average and 50.8~s for the complete sparse scan.
+The dense scan had a measured mean duration of 252.9~s. 
+
+For gap location, we compare each predicted centroid with the centroid
+obtained from the complete dense scan. Both use the largest detected gap region
+and the same THz coordinate system. The centroid is the average position
+of the points in that region, as defined in Eq.~\eqref{eq:centroid}.
+Their separation is
+\begin{equation}
+E_c=\|\mathbf c_{\rm pred}-\mathbf c_{\rm dense}\|_2.
+\label{eq:offset}
+\end{equation}
+A smaller value means the two scans locate the gap more closely.
+Here, $\mathbf c_{\rm pred}$ is the centroid estimated by the method being
+tested. We report offsets as mean $\pm$ standard deviation.
+The 25 planar-surface contacts included eight with good contact, leaving 17 with a
+gap. The 18 human contacts included seven with good contact, leaving 11.
+Centroid offsets are calculated for these 17 and 11 gap contacts. The
+initially good contacts are not included in this localisation comparison.
+
+Before and after correction, we apply Eq.~\eqref{eq:threshold} to the
+complete dense scan and calculate the percentage of the measured field
+classified as a gap. We use the same definition of good contact: a gap
+fraction below 5\%. Applying this criterion to the dense field checks
+the final contact across the window after the sparse prediction has
+guided correction.
+
+\subsection{Contact Prediction and Scan Efficiency}
+
+Before using the map to move the probe, we first tested its localisation
+accuracy. We then examined how prediction and the force cue helped reduce
+the scanning needed for a decision.
+
+\subsubsection{Gap localisation}
+\label{sec:predictor_comparison}
+
+Sparse measurements can also be used to estimate contact through
+interpolation. To test whether GP offered better localisation, we compared
+it with two simple methods. Nearest-neighbour prediction assigns
+each query point the feature values at its closest measured point.
+Two-dimensional linear interpolation uses the measured points surrounding
+a query to interpolate each feature. Where the available points cannot
+form an enclosing triangle, it uses the nearest measured point instead.
+Both methods predict amplitude and phase features separately, then apply
+the same contact threshold and centroid calculation as the GP. Dense scans
+provide the reference locations and are not inputs to these predictions.
+
+For each of the 25 planar contact orientations, the two interpolation
+results were matched one-to-one to the corresponding GP result. Both
+interpolation methods completed the 80-mm route, with no early stopping,
+and agreed with the GP on which contacts had good contact. For the 17 gap
+contacts, mean centroid offsets were $2.24\pm1.03$~mm for linear
+interpolation, $2.33\pm1.57$~mm for nearest neighbour, and
+$1.44\pm0.93$~mm for the deployed GP procedure. The GP therefore
+located gaps more closely on average while
+using less travel. This comparison includes the GP stopping policy;
+the following comparison holds travel equal to examine prediction alone.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/predictor_comparison.pdf}
+    \caption{Centroid offset at equal travel on one planar contact and one
+    volunteer contact. Each method uses the same measured samples up to
+    the indicated distance. Offsets are measured from the complete dense
+    scan. Linear interpolation uses nearest-neighbour prediction where
+    an enclosing triangle is unavailable. These are individual examples.}
+    \label{fig:predictors}
+\end{figure*}
+
+For one planar contact and one volunteer contact, all three methods were
+evaluated after 40, 50, 60, 70 and 80~mm of the same scan
+(Fig.~\ref{fig:predictors}). At 60~mm, the planar offsets were 0.6~mm
+for GP, 2.1~mm for linear interpolation and 3.4~mm for nearest neighbour.
+On skin they were 1.0, 1.2 and 1.5~mm, respectively. GP had the smallest
+offset from 60~mm onwards in both examples, although nearest neighbour
+was closer at the first two distances in the volunteer example.
+
+
+Both interpolation methods provide feature estimates but no native
+predictive uncertainty. GP provides both, allowing the stopping decision
+to consider uncertainty as well as the predicted gap location. The
+interpolation methods were therefore evaluated over the complete 80-mm
+route, while GP could stop when the conditions in
+Sec.~\ref{sec:stopping} were met.
+
+\subsubsection{Early stopping}
+
+To measure the saving from these stopping decisions, we compared GP scan
+travel with both the complete 80-mm route and the fixed 75-mm square route.
+
+On the planar surface, early stopping occurred in 19 of 25 scans (76\%), after a mean of
+62.9~mm of travel. The other six completed the 80-mm route. Across all
+25 scans, mean travel was 67.0~mm. The estimated mean scan time was
+42.5~s, compared with 50.8~s for the complete sparse scan and 47.6~s
+for the square scan (Table~\ref{tab:time}). These correspond to time
+reductions of 16.3\% and 10.7\%, respectively. Within the early-stop group,
+the estimated mean time was 39.9~s.
+
+On skin, 15 of the 18 scans stopped early (83.3\%), averaging 58.0~mm of travel.
+The other three completed 80~mm. Mean travel over all 18 contacts was
+61.7~mm, giving an estimated mean scan time of 39.1~s. This is 22.9\%
+less than the complete sparse scan (50.8~s) and 17.8\% less than the
+square scan (47.6~s). The estimated mean time for the early stops was
+36.8~s.
+
+\begin{table}[t]
+    \caption{Sparse scan comparison.}
+    \label{tab:time}
+    \centering
+    \small
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Scan & Travel (mm) & Time (s)\\
+        \midrule
+        Complete sparse & 80.0 & 50.8\\
+        Square, no GP & 75.0 & 47.6\\
+        GP: planar ($n=25$) & 67.0 & 42.5\\
+        GP: human ($n=18$) & 61.7 & 39.1\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{Contribution of the force prior}
+\label{sec:force_comparison}
+
+The preceding results include the force cue when it passes the reliability
+checks. To test whether this cue helped reach a decision sooner, we disabled
+it for the corresponding contact configurations, keeping all other
+prediction and stopping settings unchanged.
+
+With the prior enabled, the force cue passed the checks in 16 of the 25
+planar contacts and 12 of the 18 volunteer contacts. The remaining nine
+and six contacts, respectively, used THz prediction alone.
+
+On the planar surface, enabling the prior when its reliability checks
+passed increased early stops from 12/25 to 19/25. Mean travel across all
+25 contacts fell from 72.1 to 67.0~mm, a reduction of 7.1\%.
+The corresponding estimated times were 45.8 and 42.5~s. Mean centroid
+offset for the same 17 gap contacts decreased from $1.67\pm0.97$ to
+$1.44\pm0.93$~mm. Decisions about good contact were unchanged.
+
+\begin{table}[t]
+    \caption{Effect of the force prior. The enabled procedure uses the
+    prior only when the force reliability checks pass. Offsets summarise
+    17 planar and 11 human gap contacts; travel includes all 25 planar contacts.}
+    \label{tab:force_comparison}
+    \centering
+    \small
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Measure & Prior disabled & Prior enabled\\
+        \midrule
+        Planar early stops & 12/25 & 19/25\\
+        Planar mean travel (mm) & 72.1 & 67.0\\
+        Planar mean offset (mm) & 1.67 & 1.44\\
+        Human early stops & 12/18 & 15/18\\
+        Human mean offset (mm) & 1.44 & 1.25\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+On the volunteer contacts, early stops increased from 12/18 without the
+prior to 15/18 with the reliability-checked prior
+(Table~\ref{tab:force_comparison}). Across the 11 human gap contacts,
+mean offset decreased from $1.44\pm0.80$ to $1.25\pm0.79$~mm.
+The force cue therefore helped the GP reach stable contact decisions with
+less scanning, while retaining the THz-only option for unreliable force.
+
+\subsection{Correction on the Compliant Planar Surface}
+
+Having assessed gap localisation and scan effort, we next tested whether
+the predicted locations could guide physical correction. All correction
+results below use the GP procedure with the force reliability checks.
+
+Eight of the 25 contacts already had good contact and required no correction.
+Correction restored good contact in all remaining 17.
+Figure~\ref{fig:validation_results}(b) shows every final value, with a mean
+gap fraction of 0.66\%. The compliant surface can
+deform under the maintained normal load, helping close a residual opening
+after the probe is realigned. Here, 0\% means no dense-scan points met the
+THz gap threshold.
+
+Before correction, the centroid offset was $1.44\pm0.93$~mm
+(mean $\pm$ standard deviation), with a median of 1.40~mm and a range of
+0.20--3.40~mm. These errors are shown in
+Fig.~\ref{fig:validation_results}(a). The mean is smaller than the nominal
+3-mm spot diameter. Together with the final contact results, this shows
+that the predicted location was useful for guiding correction.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{validation_results.pdf}
+    \caption{Gap localisation and correction. (a) Centroid offsets between
+    GP and dense scans; each dot is one contact and each short vertical line
+    is a group mean. V1--V3 denote the volunteers. (b) Final dense-scan gap
+    fractions for all 17 corrected planar-surface contacts. (c) Correction sequences
+    for all 11 human contacts with a gap. Gray lines show contacts receiving
+    one correction; orange highlights the contact receiving two.
+    The shaded regions in (b),(c) indicate good contact.}
+    \label{fig:validation_results}
+\end{figure*}
+
+\subsection{Correction on Volunteer Skin}
+
+The planar tests provide controlled contact geometry. Volunteer skin adds
+curvature and anatomical edges, allowing us to test the prediction and
+correction procedure on more varied contact surfaces.
+
+The three volunteers had gaps in four, three, and four contacts,
+respectively. The other seven already had good contact.
+Across the 11 gaps, the initial dense-scan gap fraction ranged from
+9\% to 43\%, with a mean of 22\%. All 11 improved, and correction restored
+good contact in ten of the eleven contacts. Nine reached good contact
+after one correction. One required a second correction, changing from
+33\% to 8\% to 0\%. The final mean gap fraction across all 11 contacts
+was 1.18\%. Figure~\ref{fig:validation_results}(c) shows the correction
+sequences.
+
+The mean centroid offset was $1.25\pm0.79$~mm, with a median of 1.10~mm
+and a range of 0.20--2.60~mm. Figure~\ref{fig:validation_results}(a) separates
+the results by volunteer. The model trained on the planar surface therefore
+provided useful gap locations on these skin sites.
+
+The mean offsets on both surfaces were smaller than the nominal 3-mm THz
+spot diameter, despite using only a partial scan to locate the gap.
+Together with the good-contact results after correction, this indicates
+that sparse prediction retained useful localisation accuracy relative to
+the dense reference while reducing the scanning needed for a decision.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figures/human_examples.png}
+    \caption{Contact correction on skin. (a),(b) Side views before and after
+    correction show the visible gap closing. (c),(d) Corresponding contact
+    maps with prediction uncertainty, before and after correction.
+    Blue indicates contact, orange a gap, and gray an uncertain or unassessed
+    region. The black line shows the sampled path and the arrow indicates
+    the correction direction. Axes are THz coordinates in millimetres.}
+    \label{fig:human}
+\end{figure*}
+
+Figure~\ref{fig:human} pairs the side views with contact maps before and
+after correction. The visible gap closes and the sampled region changes
+to contact. The probe is lifted before tilting and the contact force is
+restored for the next check.
